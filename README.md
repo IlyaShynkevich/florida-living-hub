@@ -162,6 +162,21 @@ Two things worth knowing:
 
 Point platform health checks and uptime monitors at `/`, which returns 200 unconditionally. Do **not** use `/api/live-data-status` – it returns 503 by design when the weather feed goes stale, which would make the platform restart an otherwise healthy server.
 
+### Uptime alerts
+
+`.github/workflows/uptime.yml` checks the website, the backend, the weather data and the NWS
+alerts feed every 15 minutes, for free. When something is still down after a second try, it
+opens one GitHub issue labeled `uptime` that mentions the owner, so GitHub sends an email.
+When everything works again, it comments "Recovered" and closes the issue.
+
+- Test the email: Actions tab, **Uptime check**, **Run workflow**, tick "Pretend the site is
+  down". The next normal run closes the test issue.
+- Run the same checks yourself:
+
+```bash
+cd backend && node scripts/uptime-check.js
+```
+
 ### Security
 
 - **Backend** (`backend/src/security.js`): helmet security headers, CORS limited to `CORS_ORIGINS` (GET/POST only), rate limits (300 requests / 15 min per IP on `/api`, 30 / min on the calculator), 10 KB JSON body limit, and an error handler that never sends stack traces to the browser. `CORS_ORIGINS` must be bare origins like `https://florida-living-hub.vercel.app`; a trailing slash is stripped, anything else fails at boot.

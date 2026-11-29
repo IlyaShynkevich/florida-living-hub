@@ -1,0 +1,107 @@
+name: Uptime check
+
+# Free uptime monitor. Every 15 minutes it checks the website, the backend,
+# the weather data and the NWS alerts feed (backend/scripts/uptime-check.js).
+# If something is still down after a second try, it opens ONE GitHub issue
+# labeled "uptime" and mentions the owner, so GitHub sends an email. While it
+# stays down, the same issue gets a short update at most every 6 hours. When
+# everything works again, it comments "Recovered" and closes the issue.
+#
+# Note: GitHub pauses scheduled workflows after 60 days with no commits.
+# If that happens, re-enable it on the Actions tab.
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Pretend the site is down, to test the alert email (the next normal run closes it)"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - ".github/workflows/uptime.yml"
+      - "backend/scripts/uptime-check.js"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+env:
+  OWNER_MENTION: "@IlyaShynkevich"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check site, backend and weather
+        id: check
+        env:
+          SITE_URL: ${{ inputs.test_alert && 'https://test-alert.invalid' || '' }}
+        run: |
+          if [ -z "$SITE_URL" ]; then unset SITE_URL; fi
+          if node backend/scripts/uptime-check.js > report.md; then
+            echo "down=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "First try failed, trying again in 60 s:"
+            cat report.md
+            sleep 60
+            if node backend/scripts/uptime-check.js > report.md; then
+              echo "down=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "down=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          cat report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the alert issue
+        # A pull request only runs the checks; it never opens or closes issues.
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DOWN: ${{ steps.check.outputs.down }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create uptime --color B60205 --description "Opened by the uptime check" --force >/dev/null
+          open=$(gh issue list --label uptime --state open --json number,updatedAt --jq '.[0] // empty')
+          number=$(echo "$open" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).number)}catch{console.log("")}})')
+          updated=$(echo "$open" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).updatedAt)}catch{console.log("")}})')
+
+          if [ "$DOWN" = "true" ]; then
+            if [ -z "$number" ]; then
+              {
+                echo "$OWNER_MENTION Something on Florida Living Hub is down."
+                echo
+                cat report.md
+                echo
+                echo "Checked twice, 1 minute apart. [Run log]($RUN_URL)"
+                echo
+                echo "This issue closes by itself when everything works again."
+              } > body.md
+              gh issue create --label uptime --title "Site problem: $(grep -c '❌' report.md) check(s) failing" --body-file body.md
+            else
+              age=$(( $(date +%s) - $(date -d "$updated" +%s) ))
+              if [ "$age" -gt 21600 ]; then
+                { echo "Still down."; echo; cat report.md; echo; echo "[Run log]($RUN_URL)"; } > body.md
+                gh issue comment "$number" --body-file body.md
+              else
+                echo "Issue #$number already open, updated ${age}s ago: no new comment."
+              fi
+            fi
+          elif [ -n "$number" ]; then
+            { echo "Recovered. Everything is working again."; echo; cat report.md; } > body.md
+            gh issue comment "$number" --body-file body.md
+            gh issue close "$number" --reason completed
+          else
+            echo "All up, no open alert."
+          fi
