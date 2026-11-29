@@ -18,6 +18,7 @@ const TermsPage = lazy(() => import('./pages/TermsPage'))
 const SafetyPage = lazy(() => import('./pages/SafetyPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const CompareBeachesPage = lazy(() => import('./pages/CompareBeachesPage'))
+const BeachMapPage = lazy(() => import('./pages/BeachMapPage'))
 
 export default function App() {
   return (
@@ -37,6 +38,7 @@ export default function App() {
               <Route path="/beaches" element={<Navigate to="/beach-finder" replace />} />
               <Route path="/beaches/:id" element={<BeachDetailPage />} />
               <Route path="/compare" element={<CompareBeachesPage />} />
+              <Route path="/map" element={<BeachMapPage />} />
               <Route path="/calculator" element={<UtilityCalculatorPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />

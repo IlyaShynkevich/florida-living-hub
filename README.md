@@ -230,10 +230,11 @@ cd backend && node scripts/uptime-check.js
 | `/beach-finder`   | Beach Finder (main)                |
 | `/beaches`        | Redirects to `/beach-finder`       |
 | `/beaches/:id`    | Beach Detail                       |
+| `/map`            | Beach map (OpenStreetMap + Leaflet) |
 | `/calculator`     | Utility Cost Calculator            |
 | `/about`          | About & Roadmap                    |
 
-Desktop navbar (>760px): **Home | Beach Finder [Beta] | Utility Calculator | About | Roadmap**
+Desktop navbar (>760px): **Home | Beach Finder [Beta] | Map | Utility Calculator | About | Roadmap**
 
 Mobile bottom nav (≤760px): **Home | Beaches | Utility | About | Roadmap**
 
@@ -379,7 +380,6 @@ Do not use any of this for real safety decisions – always check official local
 
 ### Beach Planner – Coming Soon
 - NOAA rip current and red tide feeds replacing the last demo condition fields
-- Interactive Gulf Coast beach map
 - East Coast and South Florida regions
 - Crowd and parking condition indicators
 
