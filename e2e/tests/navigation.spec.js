@@ -9,13 +9,15 @@ test("desktop navbar reaches every main page", async ({ page, isMobile }) => {
   for (const [name, h1] of [
     ["Beach Finder", "Beach Finder"],
     ["Map", "Beach map"],
-    ["Utility Calculator", "Florida Utility Cost Calculator"],
-    ["About", "A calm, honest guide to the Gulf Coast"],
+    ["Compare beaches", "Compare beaches"],
+    ["Utility costs", "Florida utility costs"],
+    ["About", "About Florida Living Hub"],
   ]) {
     await nav.getByRole("link", { name: new RegExp(`^${name}`) }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
   }
-  await nav.getByRole("link", { name: "Home", exact: true }).click();
+  // The logo is the way home.
+  await nav.getByRole("link", { name: /Florida Living Hub$/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Is your beach good today?");
 });
 
@@ -26,14 +28,18 @@ test("phone bottom tab bar is visible and works", async ({ page, isMobile }) => 
   await expect(tabs).toBeVisible();
   for (const [tab, h1] of [
     ["Beaches", "Beach Finder"],
-    ["Utility", "Florida Utility Cost Calculator"],
-    ["About", "A calm, honest guide to the Gulf Coast"],
-    ["Home", "Is your beach good today?"],
+    ["Map", "Beach map"],
+    ["Compare", "Compare beaches"],
+    ["Utility", "Florida utility costs"],
+    ["About", "About Florida Living Hub"],
   ]) {
     await tabs.getByRole("link", { name: tab }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
     await expect(tabs.getByRole("link", { name: tab })).toHaveAttribute("aria-current", "page");
   }
+  // The logo in the top bar is the way home.
+  await page.getByRole("link", { name: /Florida Living Hub$/ }).first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Is your beach good today?");
 });
 
 test("phone tab bar does not cover the footer", async ({ page, isMobile }) => {
@@ -52,7 +58,7 @@ test("footer links open each legal page and contact", async ({ page }) => {
   for (const [link, h1] of [
     ["Privacy", "Privacy Policy"],
     ["Terms", "Terms of Use"],
-    ["Beach Safety", "Beach Safety Disclaimer"],
+    ["Beach safety", "Beach safety disclaimer"],
     ["Contact", "Contact us"],
   ]) {
     await page.goto("/");

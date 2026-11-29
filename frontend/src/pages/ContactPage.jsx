@@ -34,7 +34,6 @@ export default function ContactPage() {
   return (
     <div className={styles.page}>
       <div className={styles.header}>
-        <span className="eyebrow">Contact</span>
         <h1 className={styles.title}>Contact us</h1>
         <p className={styles.lede}>We&rsquo;re setting up our contact details. Check back soon.</p>
       </div>

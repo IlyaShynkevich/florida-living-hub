@@ -38,12 +38,10 @@ export default function CompareBeachesPage() {
   return (
     <div className={styles.page}>
       <div className={styles.header}>
-        <span className="eyebrow">Side by side</span>
         <h1 className={styles.title}>Compare beaches</h1>
         <p className={styles.subtitle}>
-          Pick two or three beaches to see today&rsquo;s facts next to each other. In each row,
-          green marks the better value and red the worse one, so you can scan instead of reading
-          every line.
+          Pick two or three beaches. In each row, green marks the better value and red the worse
+          one.
         </p>
       </div>
 

@@ -8,10 +8,6 @@
   margin-bottom: 1.75rem;
   max-width: 640px;
 }
-.header .eyebrow {
-  margin-bottom: 0.8rem;
-}
-
 .title {
   font-size: clamp(2rem, 4vw, 2.7rem);
   font-weight: 600;
@@ -80,11 +76,9 @@
 
 .sectionCount {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--teal);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-light);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -178,14 +172,26 @@
   color: var(--white);
 }
 
+.headerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
 .compareLink {
   margin-right: var(--space-4);
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 0.6rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: 0.95rem;
   font-weight: 600;
-  color: var(--blue);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--blue-dark);
+  transition: background 0.15s;
+}
+.compareLink:hover {
+  background: var(--blue-light);
 }

@@ -92,13 +92,13 @@
 }
 .current .time {
   color: var(--blue-dark);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .nowTag {
   height: 14px;
   font-size: 0.65rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--blue);
 }
 .bar {
@@ -154,7 +154,7 @@
 }
 
 .temp {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
   color: var(--text-dark);
   font-variant-numeric: tabular-nums;
@@ -178,7 +178,7 @@
 .rainText {
   height: 14px;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #1f64a8;
 }
 .time {

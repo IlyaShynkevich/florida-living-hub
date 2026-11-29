@@ -9,7 +9,7 @@
 }
 @media (hover: hover) {
   .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-2px);
   }
 }
 
@@ -97,7 +97,7 @@
 }
 .demoBadge {
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   background: rgba(255, 255, 255, 0.92);
   color: var(--text-mid);
   border-radius: 5px;
@@ -159,9 +159,9 @@
   font-size: 0.8rem;
   color: var(--text-mid);
 }
-.metaIcon {
-  flex-shrink: 0;
-  line-height: 1.4;
+.metaLabel {
+  font-weight: 600;
+  color: var(--text-mid);
 }
 .parkingText {
   display: -webkit-box;
@@ -189,9 +189,7 @@
 .backKicker {
   display: block;
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--teal);
   margin-bottom: 0.2rem;
 }
@@ -211,9 +209,6 @@
   padding: 0.55rem 0.25rem;
   text-align: center;
 }
-.statIcon {
-  font-size: 1.1rem;
-}
 .statLabel {
   font-size: 0.75rem;
   color: var(--text-light);
@@ -221,7 +216,7 @@
 }
 .statValue {
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-dark);
 }
 
@@ -289,7 +284,7 @@
 }
 .detailsLink {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--coral-strong);
   white-space: nowrap;
 }

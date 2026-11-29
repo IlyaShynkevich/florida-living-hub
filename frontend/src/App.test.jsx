@@ -19,11 +19,11 @@ const PAGES = [
   ['/', /Is your beach good today\?/],
   ['/beach-finder', 'Beach Finder'],
   ['/beaches/siesta-key', 'Siesta Key Beach'],
-  ['/calculator', 'Florida Utility Cost Calculator'],
-  ['/about', 'A calm, honest guide to the Gulf Coast'],
+  ['/calculator', 'Florida utility costs'],
+  ['/about', 'About Florida Living Hub'],
   ['/privacy', 'Privacy Policy'],
   ['/terms', 'Terms of Use'],
-  ['/safety', 'Beach Safety Disclaimer'],
+  ['/safety', 'Beach safety disclaimer'],
   ['/contact', 'Contact us'],
 ]
 
@@ -53,7 +53,7 @@ describe('App routes', () => {
     const legal = within(footer).getByRole('navigation', { name: 'Legal' })
     expect(within(legal).getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy')
     expect(within(legal).getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms')
-    expect(within(legal).getByRole('link', { name: 'Beach Safety' })).toHaveAttribute(
+    expect(within(legal).getByRole('link', { name: 'Beach safety' })).toHaveAttribute(
       'href',
       '/safety'
     )
@@ -67,9 +67,11 @@ describe('App routes', () => {
     const user = userEvent.setup()
     renderApp('/')
     const nav = screen.getByRole('navigation', { name: 'Main navigation' })
+    // Compare is one tap away on phones, not hidden in the footer
+    expect(within(nav).getByRole('link', { name: 'Compare' })).toHaveAttribute('href', '/compare')
     await user.click(within(nav).getByRole('link', { name: 'Utility' }))
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Florida Utility Cost Calculator' })
+      await screen.findByRole('heading', { level: 1, name: 'Florida utility costs' })
     ).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'Utility' })).toHaveAttribute(
       'aria-current',

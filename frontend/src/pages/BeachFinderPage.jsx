@@ -41,21 +41,19 @@ export default function BeachFinderPage() {
   return (
     <div className={styles.page}>
       <div className={styles.header}>
-        <span className="eyebrow">
-          Gulf Coast Beta &middot; {beaches ? beaches.length : 17} beaches
-        </span>
         <h1 className={styles.title}>Beach Finder</h1>
         <p className={styles.subtitle}>
-          Browse Gulf Coast beaches by region and find the right fit for today&rsquo;s trip. Each
-          beach flies a flag &ndash; green to go, yellow for caution, red to stay out. Tap any card
-          to flip between the overview and today&rsquo;s conditions.
+          {beaches ? beaches.length : 17} Gulf Coast beaches, each with today&rsquo;s flag: green to
+          go, yellow for caution, red to stay out. Tap a card to see its conditions.
         </p>
-        <Link to="/compare" className={styles.compareLink}>
-          Compare beaches side by side
-        </Link>
-        <Link to="/map" className={styles.compareLink}>
-          See all beaches on a map
-        </Link>
+        <div className={styles.headerLinks}>
+          <Link to="/map" className={styles.compareLink}>
+            See all beaches on a map
+          </Link>
+          <Link to="/compare" className={styles.compareLink}>
+            Compare beaches side by side
+          </Link>
+        </div>
       </div>
 
       <div className={styles.filters} role="group" aria-label="Filter by region">
@@ -63,7 +61,7 @@ export default function BeachFinderPage() {
           className={`${styles.filterBtn} ${activeFilter === 'all' ? styles.active : ''}`}
           onClick={() => setActiveFilter('all')}
         >
-          All Regions
+          All regions
         </button>
         {REGION_GROUPS.map((g) => (
           <button

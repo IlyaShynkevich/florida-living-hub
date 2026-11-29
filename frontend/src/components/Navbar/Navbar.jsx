@@ -1,9 +1,17 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import styles from './Navbar.module.css'
 
-export default function Navbar() {
-  const navigate = useNavigate()
+// Five destinations, named for what is behind them. The logo is the way home,
+// as on most sites, so "Home" does not need its own link on desktop.
+const LINKS = [
+  { to: '/beach-finder', label: 'Beach Finder' },
+  { to: '/map', label: 'Map' },
+  { to: '/compare', label: 'Compare beaches' },
+  { to: '/calculator', label: 'Utility costs' },
+  { to: '/about', label: 'About' },
+]
 
+export default function Navbar() {
   return (
     <nav className={styles.navbar}>
       <NavLink to="/" className={styles.brand}>
@@ -25,42 +33,14 @@ export default function Navbar() {
       </NavLink>
 
       <ul className={styles.navLinks}>
-        <li>
-          <NavLink to="/" end className={({ isActive }) => (isActive ? styles.active : '')}>
-            Home
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/beach-finder" className={({ isActive }) => (isActive ? styles.active : '')}>
-            Beach Finder
-            <span className={styles.betaBadge}>Beta</span>
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/map" className={({ isActive }) => (isActive ? styles.active : '')}>
-            Map
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/calculator" className={({ isActive }) => (isActive ? styles.active : '')}>
-            Utility Calculator
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/about" className={({ isActive }) => (isActive ? styles.active : '')}>
-            About
-          </NavLink>
-        </li>
-        <li>
-          <Link to="/about#roadmap" className={styles.plain}>
-            Roadmap
-          </Link>
-        </li>
+        {LINKS.map(({ to, label }) => (
+          <li key={to}>
+            <NavLink to={to} className={({ isActive }) => (isActive ? styles.active : '')}>
+              {label}
+            </NavLink>
+          </li>
+        ))}
       </ul>
-
-      <button className={styles.ctaBtn} onClick={() => navigate('/beach-finder')}>
-        Find a Beach Today
-      </button>
     </nav>
   )
 }

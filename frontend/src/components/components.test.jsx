@@ -79,7 +79,7 @@ describe('BeachAlerts', () => {
   it('lists each active alert with what to do', () => {
     const siesta = beach('siesta-key')
     render(<BeachAlerts alerts={siesta.alerts} status="live" />)
-    expect(screen.getByText('⚠️ Rip Current Statement')).toBeInTheDocument()
+    expect(screen.getByText('Rip Current Statement')).toBeInTheDocument()
     expect(screen.getByText(/Swim near a lifeguard/)).toBeInTheDocument()
   })
   it('says so when alerts could not be checked', () => {

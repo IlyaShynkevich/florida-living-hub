@@ -8,8 +8,7 @@ export default function SafetyPage() {
   return (
     <div className={styles.page}>
       <div className={styles.header}>
-        <span className="eyebrow">Safety</span>
-        <h1 className={styles.title}>Beach Safety Disclaimer</h1>
+        <h1 className={styles.title}>Beach safety disclaimer</h1>
         <p className={styles.lede}>
           Florida Living Hub helps you plan. It cannot tell you whether the water is safe right now.
         </p>

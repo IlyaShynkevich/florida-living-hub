@@ -96,12 +96,12 @@ export default function BeachFlipCard({ beach }) {
 
             <div className={styles.meta}>
               <span className={styles.metaItem}>
-                <span className={styles.metaIcon}>{beach.familyFriendly ? '✅' : '⚠️'}</span>
                 {beach.familyFriendly ? 'Family-friendly' : 'Check suitability'}
               </span>
               <span className={styles.metaItem}>
-                <span className={styles.metaIcon}>🅿️</span>
-                <span className={styles.parkingText}>{beach.parkingNotes}</span>
+                <span className={styles.parkingText}>
+                  <span className={styles.metaLabel}>Parking:</span> {beach.parkingNotes}
+                </span>
               </span>
             </div>
 
@@ -112,7 +112,7 @@ export default function BeachFlipCard({ beach }) {
                 onClick={stop}
                 onKeyDown={stop}
               >
-                View Details →
+                View details →
               </Link>
               <span className={styles.flipHint}>
                 <span className={styles.flipIcon} aria-hidden="true">
@@ -137,24 +137,20 @@ export default function BeachFlipCard({ beach }) {
 
             <div className={styles.stats}>
               <div className={styles.stat}>
-                <span className={styles.statIcon}>🌡️</span>
                 <span className={styles.statLabel}>Air</span>
                 <span className={`${styles.statValue} tnum`}>{beach.airTemperature ?? '–'}°F</span>
               </div>
               <div className={styles.stat}>
-                <span className={styles.statIcon}>🌊</span>
                 <span className={styles.statLabel}>Water</span>
                 <span className={`${styles.statValue} tnum`}>
                   {beach.waterTemperature ?? '–'}°F
                 </span>
               </div>
               <div className={styles.stat}>
-                <span className={styles.statIcon}>💨</span>
                 <span className={styles.statLabel}>Wind</span>
                 <span className={`${styles.statValue} tnum`}>{beach.windSpeed ?? '–'} mph</span>
               </div>
               <div className={styles.stat}>
-                <span className={styles.statIcon}>☀️</span>
                 <span className={styles.statLabel}>UV</span>
                 <span className={`${styles.statValue} tnum`}>{beach.uvIndex ?? '–'}</span>
               </div>
@@ -162,21 +158,21 @@ export default function BeachFlipCard({ beach }) {
 
             {beach.liveDataError && (
               <p className={styles.liveError} role="alert">
-                ⚠ {beach.liveDataError}
+                {beach.liveDataError}
               </p>
             )}
 
             <div className={styles.risks}>
               <span className={`${styles.riskBadge} ${riskColor[beach.ripCurrentRisk] || ''}`}>
-                Rip Current: {beach.ripCurrent?.label ?? '–'}
+                Rip current: {beach.ripCurrent?.label ?? '–'}
               </span>
               <span className={`${styles.riskBadge} ${tideColor[beach.redTideStatus] || ''}`}>
-                Red Tide: {beach.redTideStatus ?? '–'}
+                Red tide: {beach.redTideStatus ?? '–'}
               </span>
             </div>
             {beach.alerts?.length > 0 && (
               <p className={styles.liveError} role="alert">
-                ⚠ {beach.alerts.map((a) => a.event).join(', ')}
+                {beach.alerts.map((a) => a.event).join(', ')}
               </p>
             )}
             <p className={styles.demoNote}>
@@ -192,7 +188,7 @@ export default function BeachFlipCard({ beach }) {
                 onClick={stop}
                 onKeyDown={stop}
               >
-                View Details →
+                View details →
               </Link>
               <span className={styles.flipHint}>
                 <span className={styles.flipIcon} aria-hidden="true">

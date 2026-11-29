@@ -7,10 +7,6 @@
 .header {
   margin-bottom: var(--space-10);
 }
-.header :global(.eyebrow) {
-  margin-bottom: 0.85rem;
-}
-
 .title {
   font-size: clamp(2rem, 4.5vw, 2.9rem);
   font-weight: 600;

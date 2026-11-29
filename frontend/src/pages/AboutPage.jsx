@@ -1,47 +1,45 @@
+import { Link } from 'react-router-dom'
 import styles from './AboutPage.module.css'
 
-const beachSoon = [
-  'Live red tide data from FWC replacing the last demo field',
-  'East Coast and South Florida beach regions',
-  'Crowd and parking condition indicators',
-  'Save favorite beaches',
-]
-
-const platformLater = [
+// The plan in three steps. This is the only place the roadmap lives, so the
+// home page and the navigation link here instead of repeating it.
+const plan = [
   {
-    icon: '🍽️',
-    title: 'Restaurants & Local Guides',
-    note: 'Curated dining by area, not paid placement.',
+    id: 'now',
+    title: 'Live now',
+    items: [
+      'Today’s flag, score and conditions for 17 Gulf Coast beaches',
+      'Live weather, UV and water temperature from Open-Meteo',
+      'Live rip current statements and weather alerts from the National Weather Service',
+      'Waves, tide times, sunrise, sunset and rain chance',
+      'A beach map with today’s flag on every beach',
+      'Side-by-side beach comparison',
+      'Parking, amenities and best time to go for each beach',
+      'Monthly utility cost estimates for Florida cities',
+    ],
   },
   {
-    icon: '🏨',
-    title: 'Hotels & Vacation Rentals',
-    note: 'Accommodation guides for Gulf Coast communities.',
+    id: 'next',
+    title: 'Next',
+    items: [
+      'Live red tide data from FWC, replacing the last demo field',
+      'East Coast and South Florida beaches',
+      'Crowd and parking indicators',
+      'Saved favorite beaches',
+    ],
   },
   {
-    icon: '📦',
-    title: 'Moving to Florida Guides',
-    note: 'Neighborhoods, cost of living, and what to expect.',
-  },
-  {
-    icon: '🌀',
-    title: 'Hurricane Preparation',
-    note: 'Checklists, supply lists, and evacuation zone basics.',
-  },
-  {
-    icon: '🏡',
-    title: 'Flood Zone & Insurance Basics',
-    note: 'Understanding flood maps and what to ask before buying.',
-  },
-  {
-    icon: '✅',
-    title: 'New Resident Checklist',
-    note: 'License, registration, utilities, and Florida admin in one place.',
-  },
-  {
-    icon: '🔧',
-    title: 'Local Service Providers',
-    note: 'Vetted contractor and service recommendations by region.',
+    id: 'later',
+    title: 'Later',
+    items: [
+      'Restaurants and local guides by area, with no paid placement',
+      'Hotels and vacation rentals',
+      'Moving to Florida: neighborhoods and cost of living',
+      'Hurricane preparation and evacuation zones',
+      'Flood zones and insurance basics',
+      'A checklist for new residents',
+      'Local service providers by region',
+    ],
   },
 ]
 
@@ -49,88 +47,50 @@ export default function AboutPage() {
   return (
     <div className={styles.page}>
       <div className={styles.header}>
-        <span className="eyebrow">About</span>
-        <h1 className={styles.title}>A calm, honest guide to the Gulf Coast</h1>
+        <h1 className={styles.title}>About Florida Living Hub</h1>
         <p className={styles.lede}>
-          Florida Living Hub answers one question well before it tries to do anything else &ndash;
-          which beach today, and what to watch out for.
+          A beach day planner for Florida&rsquo;s Gulf Coast. It answers one question: which beach
+          should I go to today, and what should I watch out for? We start with beaches and plan to
+          grow into a guide for visitors, new residents and locals.
         </p>
       </div>
 
-      <div className={styles.content}>
-        <section className={styles.section}>
-          <h2>What Is This?</h2>
-          <p>
-            Florida Living Hub is a Gulf Coast beach-day planner. It answers one question:
-            <strong> which beach should I go to today, and what should I watch out for?</strong>
-          </p>
-          <p style={{ marginTop: '0.6rem' }}>
-            We are launching first on the Gulf Coast, helping locals and visitors choose the best
-            beach based on weather, UV, red tide, rip-current risk, and practical local tips. The
-            longer-term goal is a full Florida living resource – for visitors, new residents, and
-            locals.
-          </p>
-        </section>
+      <section id="roadmap" className={styles.planSection} aria-labelledby="plan-title">
+        <h2 id="plan-title" className={styles.sectionTitle}>
+          What works now and what&rsquo;s next
+        </h2>
+        <div className={styles.plan}>
+          {plan.map((step) => (
+            <section
+              key={step.id}
+              className={`${styles.step} ${step.id === 'later' ? styles.later : ''}`}
+            >
+              <h3 className={styles.stepTitle}>{step.title}</h3>
+              <ul>
+                {step.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
 
-        <section className={styles.section}>
-          <h2>Current Features – Gulf Coast Beta</h2>
-          <ul>
-            <li>Beach conditions for 17 Gulf Coast beaches</li>
-            <li>Beach Day Score based on UV, rip current, red tide, wind, and heat</li>
-            <li>Best Time To Go guidance per beach</li>
-            <li>Parking difficulty and access notes per beach</li>
-            <li>Monthly utility cost estimator for Florida cities</li>
-          </ul>
-        </section>
-
-        <section className={styles.section}>
-          <h2>Beach Planner – Coming Soon</h2>
-          <p style={{ marginBottom: '0.75rem' }}>
-            Near-term improvements to the beach planning features:
-          </p>
-          <ul>
-            {beachSoon.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className={`${styles.section} ${styles.wide}`} id="roadmap">
-          <h2>Florida Living Platform – Planned</h2>
-          <p style={{ marginBottom: '1rem' }}>
-            After the beach planner is solid, Florida Living Hub will expand into a broader Florida
-            resource. These sections are <strong>not built yet</strong> – they are planned for
-            future phases.
-          </p>
-          <div className={styles.platformGrid}>
-            {platformLater.map((item) => (
-              <div key={item.title} className={styles.platformCard}>
-                <span className={styles.platformIcon}>{item.icon}</span>
-                <div className={styles.platformBody}>
-                  <div className={styles.platformHeader}>
-                    <div className={styles.platformTitle}>{item.title}</div>
-                    <span className={styles.plannedTag}>Planned</span>
-                  </div>
-                  <div className={styles.platformNote}>{item.note}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className={`${styles.section} ${styles.wide}`}>
-          <h2>Data Notice</h2>
-          <p>
-            Beach weather is live: air temperature, water temperature, wind speed, UV index and
-            weather condition, plus waves, tide times, sunrise/sunset and rain chance, come from the
-            Open-Meteo forecast and marine APIs, refreshed on the server every 60 minutes. Rip
-            current statements and weather alerts come live from the National Weather Service,
-            checked every 15 minutes. Red tide status and the utility cost estimates are still demo
-            data and are not live. Nothing here should be used for safety decisions – always check
-            official local sources and posted beach flags before swimming.
-          </p>
-        </section>
-      </div>
+      <section className={styles.section} aria-labelledby="data-title">
+        <h2 id="data-title" className={styles.sectionTitle}>
+          Where the data comes from
+        </h2>
+        <p>
+          Air and water temperature, wind, UV, weather, waves, tide times, sunrise, sunset and rain
+          chance come from the Open-Meteo forecast and marine APIs, refreshed every 60 minutes. Rip
+          current statements and weather alerts come from the National Weather Service, checked
+          every 15 minutes. Red tide status and the utility cost estimates are still demo data.
+        </p>
+        <p>
+          Nothing here replaces official warnings. Check posted beach flags and local sources before
+          swimming. <Link to="/safety">Beach safety</Link>
+        </p>
+      </section>
     </div>
   )
 }

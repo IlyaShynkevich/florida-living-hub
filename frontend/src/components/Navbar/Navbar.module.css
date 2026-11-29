@@ -20,7 +20,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--white);
   letter-spacing: -0.01em;
   flex-shrink: 0;
@@ -37,7 +37,7 @@
   display: flex;
   gap: 0.15rem;
   flex: 1;
-  justify-content: center;
+  justify-content: flex-end;
 }
 
 .navLinks a {
@@ -64,57 +64,7 @@
   font-weight: 600;
 }
 
-.plain {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.85rem;
-  border-radius: 8px;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.9rem;
-  transition:
-    background 0.15s,
-    color 0.15s;
-  white-space: nowrap;
-}
-.plain:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--white);
-}
-
-.betaBadge {
-  font-size: 0.58rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  background: var(--teal);
-  color: var(--white);
-  border-radius: 4px;
-  padding: 2px 5px;
-  line-height: 1;
-}
-
-.ctaBtn {
-  flex-shrink: 0;
-  padding: 0.45rem 1.1rem;
-  background: var(--white);
-  color: var(--blue-dark);
-  border: none;
-  border-radius: 50px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  white-space: nowrap;
-  transition:
-    opacity 0.15s,
-    transform 0.15s;
-}
-
-.ctaBtn:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-
-/* On mobile, links and CTA handled by BottomNav */
+/* On mobile, links are handled by BottomNav */
 @media (max-width: 760px) {
   .navbar {
     padding: 0 1rem;
@@ -128,9 +78,6 @@
     height: 24px;
   }
   .navLinks {
-    display: none;
-  }
-  .ctaBtn {
     display: none;
   }
 }
@@ -149,11 +96,8 @@
 
 /* ---- Tablet / small-laptop band ----
    Below 760px the BottomNav takes over. Above it the full desktop bar
-   (brand + 5 links + CTA) needs ~968px to lay out, so between those two
-   points the links and CTA were rendering past the right edge – invisible,
-   because html/body carry overflow-x:hidden. Tighten the links through the
-   band, and drop the CTA under 900px: it navigates to /beach-finder, which
-   is already a nav link, so nothing becomes unreachable. */
+   (brand + 4 links) needs room to lay out, so tighten the links through
+   the band instead of letting them run past the right edge. */
 @media (min-width: 761px) and (max-width: 1000px) {
   .navbar {
     padding: 0 1.25rem;
@@ -166,20 +110,13 @@
     gap: 0;
     min-width: 0;
   }
-  .navLinks a,
-  .plain {
+  .navLinks a {
     padding: 0.4rem 0.55rem;
     font-size: 0.84rem;
-  }
-  .betaBadge {
-    display: none;
   }
 }
 
 @media (min-width: 761px) and (max-width: 900px) {
-  .ctaBtn {
-    display: none;
-  }
 }
 
 /* ---- Tap feedback ---- */
@@ -190,14 +127,7 @@
   opacity: 0.72;
 }
 
-.navLinks a:active,
-.plain:active {
+.navLinks a:active {
   background: rgba(255, 255, 255, 0.26);
   opacity: 1;
-}
-
-.ctaBtn:active {
-  transform: scale(var(--tap-press));
-  background: var(--sand);
-  transition-duration: var(--tap-dur);
 }

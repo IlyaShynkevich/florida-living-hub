@@ -9,7 +9,6 @@ export default function TermsPage() {
   return (
     <div className={styles.page}>
       <div className={styles.header}>
-        <span className="eyebrow">Terms</span>
         <h1 className={styles.title}>Terms of Use</h1>
         <p className={styles.lede}>
           By using Florida Living Hub, you agree to these terms. They are written in plain language

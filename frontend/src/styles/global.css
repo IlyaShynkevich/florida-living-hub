@@ -184,30 +184,6 @@ img {
 
 /* ---- Shared structural system (used across every page) ---- */
 
-/* Eyebrow: the utility-face role – a tracked uppercase kicker that labels
-   a section without decorating it. Ties the whole site into one system. */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-.eyebrow::before {
-  content: '';
-  width: 26px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--coral);
-}
-.eyebrow.is-centered {
-  justify-content: center;
-}
-
 /* Data / numeric readouts line up and read as instrument values */
 .tnum {
   font-variant-numeric: tabular-nums;
@@ -234,7 +210,7 @@ img {
   color: var(--white);
   padding: 0.7rem 1.15rem;
   border-radius: 0 0 10px 10px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
   box-shadow: var(--shadow);
   transition: top 0.15s ease;
@@ -302,18 +278,6 @@ img {
   .shell {
     padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
     padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
-  }
-}
-
-@media (max-width: 480px) {
-  /* 0.16em tracking pushes the kicker onto a second line at 375px and strands
-     a single word. Tighten it just enough to hold one line. */
-  .eyebrow {
-    letter-spacing: 0.1em;
-    gap: 0.45rem;
-  }
-  .eyebrow::before {
-    width: 20px;
   }
 }
 

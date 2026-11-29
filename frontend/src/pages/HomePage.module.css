@@ -1,16 +1,9 @@
 .page {
 }
 
-/* ============ Shared section header rhythm ============ */
-.sectionHead {
-  max-width: 640px;
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
-}
-.sectionHead .eyebrow {
-  margin-bottom: 0.85rem;
-}
-
+/* ============ Section heading ============ */
 .sectionTitle {
+  margin-bottom: var(--space-8);
   font-size: clamp(1.6rem, 3.4vw, 2.35rem);
   font-weight: 600;
   color: var(--blue-dark);
@@ -18,19 +11,10 @@
   letter-spacing: -0.02em;
 }
 
-.sectionIntro {
-  margin-top: 0.85rem;
-  font-size: 1.02rem;
-  color: var(--text-mid);
-  line-height: 1.6;
-}
-
 /* ============ Hero ============ */
 .hero {
   position: relative;
-  background:
-    radial-gradient(1200px 520px at 82% -12%, rgba(23, 162, 184, 0.4), transparent 62%),
-    linear-gradient(158deg, var(--ocean-900) 0%, var(--blue-dark) 46%, #114a7d 100%);
+  background: linear-gradient(158deg, var(--ocean-900) 0%, var(--blue-dark) 46%, #114a7d 100%);
   color: var(--white);
   padding: clamp(3.5rem, 6vw, 5.5rem) var(--gutter) clamp(5rem, 8vw, 7rem);
   overflow: hidden;
@@ -56,182 +40,27 @@
 }
 
 /* ============ Features ============ */
-/* --page-maxw (content + gutters), so the cards line up with the hero and
-   roadmap content edges instead of sitting one gutter further in. */
+/* --page-maxw (content + gutters), so the cards line up with the hero
+   content edge instead of sitting one gutter further in. */
 .features {
   max-width: var(--page-maxw);
   margin: 0 auto;
-  padding: var(--section-y) var(--gutter) clamp(2.5rem, 5vw, 3.5rem);
+  padding: var(--section-y) var(--gutter);
 }
 .featureGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: var(--space-6);
 }
-
-/* ============ Roadmap timeline ============ */
-.roadmap {
-  background: linear-gradient(180deg, var(--cream) 0%, #efe6d5 100%);
-  padding: var(--section-y) var(--gutter);
-  border-top: 1px solid var(--sand-dark);
-}
-.roadmapInner {
-  max-width: var(--maxw);
-  margin: 0 auto;
-}
-/* Laptop and up: the section header sits beside the timeline instead of above
-   a 780px column that left the right half of the screen empty. */
-@media (min-width: 1024px) {
-  .roadmapInner {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-16);
-    align-items: start;
-  }
-  .roadmapInner > .sectionHead {
-    position: sticky;
-    top: calc(64px + var(--space-8));
-    margin-bottom: 0;
-  }
-  .timeline {
-    max-width: none;
-  }
-}
-
-.timeline {
-  list-style: none;
-  max-width: 780px;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.node {
-  position: relative;
-  display: grid;
-  grid-template-columns: 20px 1fr;
-  gap: 1.35rem;
-  padding-bottom: 2.25rem;
-}
-/* connecting line between markers */
-.node::before {
-  content: '';
-  position: absolute;
-  left: 9px;
-  top: 6px;
-  bottom: -6px;
-  width: 2px;
-  background: repeating-linear-gradient(var(--sand-dark) 0 6px, transparent 6px 12px);
-}
-.node:last-child {
-  padding-bottom: 0;
-}
-.node:last-child::before {
-  display: none;
-}
-
-.nodeMarker {
-  position: relative;
-  z-index: 1;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  margin-top: 3px;
-  background: var(--white);
-  border: 3px solid var(--sand-dark);
-}
-.live .nodeMarker {
-  border-color: var(--green);
-  background: var(--green);
-  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.15);
-}
-.soon .nodeMarker {
-  border-color: var(--coral);
-}
-.planned .nodeMarker {
-  border-color: var(--sand-dark);
-}
-
-.nodeContent {
-  background: var(--white);
-  border: 1px solid rgba(11, 48, 87, 0.08);
-  border-radius: var(--radius);
-  padding: 1.15rem 1.35rem 1.25rem;
-  box-shadow: 0 1px 3px rgba(9, 42, 74, 0.05);
-}
-.planned .nodeContent {
-  background: transparent;
-  box-shadow: none;
-  border-style: dashed;
-}
-
-.nodePhaseRow {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.35rem;
-}
-.nodePhase {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--blue-dark);
-}
-.nodeState {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-.live .nodeState {
-  background: var(--green-light);
-  color: var(--green);
-}
-.soon .nodeState {
-  background: #fde4dd;
-  color: var(--coral-strong);
-}
-.planned .nodeState {
-  background: var(--sand-dark);
+.next {
+  margin-top: var(--space-8);
   color: var(--text-mid);
 }
-
-.nodeHeading {
-  font-size: 1.2rem;
+.next a {
+  color: var(--blue);
   font-weight: 600;
-  color: var(--blue-dark);
-  margin-bottom: 0.6rem;
-  letter-spacing: -0.01em;
-}
-
-.nodeList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-.nodeList li {
-  position: relative;
-  padding-left: 1.2rem;
-  font-size: 0.92rem;
-  color: var(--text-mid);
-  line-height: 1.5;
-}
-.nodeList li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--teal);
-}
-.planned .nodeList li::before {
-  background: var(--text-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ============ Responsive ============ */
@@ -243,10 +72,5 @@
 @media (max-width: 620px) {
   .featureGrid {
     grid-template-columns: 1fr;
-  }
-  /* phase + state chips wrap rather than compressing the heading beside them */
-  .nodePhaseRow {
-    flex-wrap: wrap;
-    gap: 0.4rem 0.6rem;
   }
 }

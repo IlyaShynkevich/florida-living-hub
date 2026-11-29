@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import styles from './BottomNav.module.css'
 
 /*
@@ -8,8 +8,8 @@ import styles from './BottomNav.module.css'
  * --blue-dark when active) keep driving them with no extra styling.
  *
  * Each shape is drawn from the site's own vocabulary rather than a generic set:
- * Beaches reuses the brand's wave curve, and Roadmap is the rail-and-nodes
- * structure of the actual roadmap timeline.
+ * Beaches reuses the brand's wave curve, and Compare is two columns side by
+ * side, like the comparison table.
  */
 function Icon({ children }) {
   return (
@@ -28,14 +28,6 @@ function Icon({ children }) {
     </svg>
   )
 }
-
-const HomeIcon = () => (
-  <Icon>
-    <path d="M3.5 10.75 L12 4 L20.5 10.75" />
-    <path d="M5.75 9.5 V20 H18.25 V9.5" />
-    <path d="M9.75 20 V14.75 H14.25 V20" />
-  </Icon>
-)
 
 // Sun over the brand wave curve – same Q/T control points as the navbar mark,
 // scaled from its 32px grid to 24px. The sun sits off-centre: centred above the
@@ -62,22 +54,31 @@ const AboutIcon = () => (
   </Icon>
 )
 
-// The roadmap page is a rail with three phase nodes (Now / Next / Later).
-const RoadmapIcon = () => (
+// A folded paper map with a pin, the shape people already read as "map".
+const MapIcon = () => (
   <Icon>
-    <path d="M6.5 4.75 V19.25" />
-    <path d="M11 6.5 H19.5" />
-    <path d="M11 12 H19.5" />
-    <path d="M11 17.5 H16.25" />
-    <circle cx="6.5" cy="6.5" r="1.7" fill="currentColor" stroke="none" />
-    <circle cx="6.5" cy="12" r="1.7" fill="currentColor" stroke="none" />
-    <circle cx="6.5" cy="17.5" r="1.7" fill="currentColor" stroke="none" />
+    <path d="M3.5 6.5 L9 4.5 L15 6.5 L20.5 4.5 V17.5 L15 19.5 L9 17.5 L3.5 19.5 Z" />
+    <path d="M9 4.5 V17.5" />
+    <path d="M15 6.5 V19.5" />
   </Icon>
 )
 
+// Two columns side by side, the shape of the comparison table.
+const CompareIcon = () => (
+  <Icon>
+    <rect x="3.75" y="4.75" width="7" height="14.5" rx="1.5" />
+    <rect x="13.25" y="4.75" width="7" height="14.5" rx="1.5" />
+    <path d="M6 9 H8.5" />
+    <path d="M15.5 9 H18" />
+  </Icon>
+)
+
+// Five tabs at most (iOS and Material both cap a tab bar at five), one per
+// feature. The logo in the top bar is the way home, as on desktop.
 const tabs = [
-  { to: '/', end: true, Icon: HomeIcon, label: 'Home' },
   { to: '/beach-finder', end: false, Icon: BeachIcon, label: 'Beaches' },
+  { to: '/map', end: false, Icon: MapIcon, label: 'Map' },
+  { to: '/compare', end: false, Icon: CompareIcon, label: 'Compare' },
   { to: '/calculator', end: false, Icon: UtilityIcon, label: 'Utility' },
   { to: '/about', end: false, Icon: AboutIcon, label: 'About' },
 ]
@@ -96,10 +97,6 @@ export default function BottomNav() {
           <span className={styles.label}>{label}</span>
         </NavLink>
       ))}
-      <Link to="/about#roadmap" className={styles.tab}>
-        <RoadmapIcon />
-        <span className={styles.label}>Roadmap</span>
-      </Link>
     </nav>
   )
 }
