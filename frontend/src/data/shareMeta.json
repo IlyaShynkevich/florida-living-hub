@@ -1,0 +1,121 @@
+[
+  {
+    "id": "siesta-key",
+    "name": "Siesta Key Beach",
+    "place": "Sarasota, Sarasota County",
+    "description": "World-famous powdery white quartz sand, consistently ranked one of the best beaches in the US.",
+    "image": "/images/beaches/siesta-key.jpg"
+  },
+  {
+    "id": "lido-key",
+    "name": "Lido Key Beach",
+    "place": "Sarasota, Sarasota County",
+    "description": "Calm, accessible Gulf beach just across from downtown Sarasota with clear shallow water.",
+    "image": "/images/beaches/lido-key.jpg"
+  },
+  {
+    "id": "longboat-key",
+    "name": "Longboat Key Beach",
+    "place": "Longboat Key, Sarasota / Manatee County",
+    "description": "Quiet, upscale barrier island beach with wide stretches of sand and calm Gulf waters.",
+    "image": "/images/beaches/longboat-key.jpg"
+  },
+  {
+    "id": "anna-maria-island",
+    "name": "Anna Maria Island Beach",
+    "place": "Anna Maria, Manatee County",
+    "description": "Old-Florida charm on a laid-back barrier island with soft sand and crystal-clear Gulf water.",
+    "image": "/images/beaches/anna-maria-island.jpg"
+  },
+  {
+    "id": "bradenton-beach",
+    "name": "Bradenton Beach",
+    "place": "Anna Maria Island, Manatee County",
+    "description": "Relaxed Gulf-front beach on the south end of Anna Maria Island with a walkable historic Bridge Street.",
+    "image": "/images/beaches/bradenton-beach.jpg"
+  },
+  {
+    "id": "coquina-beach",
+    "name": "Coquina Beach",
+    "place": "Anna Maria Island, Manatee County",
+    "description": "The most amenity-rich beach on Anna Maria Island – largest parking lot, pavilion, and volleyball courts.",
+    "image": "/images/beaches/coquina-beach.jpg"
+  },
+  {
+    "id": "venice-beach",
+    "name": "Venice Beach",
+    "place": "Venice, Sarasota County",
+    "description": "The 'Shark Tooth Capital of the World' – great for fossil hunting along with classic Gulf swimming.",
+    "image": "/images/beaches/venice-beach.jpg"
+  },
+  {
+    "id": "nokomis-beach",
+    "name": "Nokomis Beach",
+    "place": "Nokomis, Sarasota County",
+    "description": "Low-key local favorite with reliable drum circles on Tuesday and Friday evenings at sunset.",
+    "image": "/images/beaches/nokomis-beach.jpg"
+  },
+  {
+    "id": "manasota-key",
+    "name": "Manasota Key Beach",
+    "place": "Englewood, Charlotte / Sarasota County",
+    "description": "Secluded, undeveloped Gulf beach on a quiet barrier island – excellent for shelling and solitude.",
+    "image": "/images/beaches/manasota-key.jpg"
+  },
+  {
+    "id": "englewood-beach",
+    "name": "Englewood Beach",
+    "place": "Englewood, Charlotte County",
+    "description": "Relaxed, affordable Gulf beach popular with locals – easier parking than Sarasota and great sunsets.",
+    "image": "/images/beaches/englewood-beach.jpg"
+  },
+  {
+    "id": "boca-grande",
+    "name": "Boca Grande Beach",
+    "place": "Boca Grande, Lee County (Gasparilla Island)",
+    "description": "Historic barrier island with pristine beaches, charming village, and world-class tarpon fishing.",
+    "image": "/images/beaches/boca-grande.jpg"
+  },
+  {
+    "id": "fort-myers-beach",
+    "name": "Fort Myers Beach",
+    "place": "Fort Myers Beach, Lee County",
+    "description": "Lively beachfront community on Estero Island with a pier, watersports, and a busy Times Square area.",
+    "image": "/images/beaches/fort-myers-beach.jpg"
+  },
+  {
+    "id": "naples-pier",
+    "name": "Naples Pier Area",
+    "place": "Naples, Collier County",
+    "description": "Iconic pier with calm Gulf water, upscale beach atmosphere, and stunning nightly sunsets.",
+    "image": "/images/beaches/naples-pier.jpg"
+  },
+  {
+    "id": "vanderbilt-beach",
+    "name": "Vanderbilt Beach",
+    "place": "Naples, Collier County",
+    "description": "Wide, uncrowded beach in North Naples with calm Gulf water – a quieter alternative to the pier area.",
+    "image": "/images/beaches/vanderbilt-beach.jpg"
+  },
+  {
+    "id": "clearwater-beach",
+    "name": "Clearwater Beach",
+    "place": "Clearwater, Pinellas County",
+    "description": "Award-winning beach with clear Gulf water and the famous Pier 60 nightly sunset celebration.",
+    "image": "/images/beaches/clearwater-beach.jpg"
+  },
+  {
+    "id": "st-pete-beach",
+    "name": "St. Pete Beach",
+    "place": "St. Pete Beach, Pinellas County",
+    "description": "Classic Gulf beach resort town with wide sandy shores and the historic pink Don CeSar hotel.",
+    "image": "/images/beaches/st-pete-beach.jpg"
+  },
+  {
+    "id": "fort-de-soto",
+    "name": "Fort De Soto Park Beach",
+    "place": "Tierra Verde, Pinellas County",
+    "description": "Consistently top-rated park in the US – multiple beaches, historic fort, nature trails, and dog beach.",
+    "image": "/images/beaches/fort-de-soto.jpg"
+  }
+]

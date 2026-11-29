@@ -14,7 +14,8 @@
     "fixture": "node scripts/make-fixture.js",
     "test:coverage": "node --test --test-force-exit --experimental-test-coverage",
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write . && eslint --fix ."
+    "format": "prettier --write . && eslint --fix .",
+    "share-meta": "node scripts/make-share-meta.js"
   },
   "dependencies": {
     "compression": "^1.8.2",
