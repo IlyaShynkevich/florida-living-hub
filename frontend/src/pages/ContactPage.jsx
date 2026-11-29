@@ -39,34 +39,37 @@ export default function ContactPage() {
         <p className={styles.lede}>We&rsquo;re setting up our contact details. Check back soon.</p>
       </div>
 
-      <div className={styles.content}>
-        <section className={styles.section} aria-labelledby="contact-general">
-          <h2 id="contact-general">General questions</h2>
-          <ul className={contact.list}>
-            <ContactRow
-              label="Email"
-              value={CONTACT.email}
-              href={CONTACT.email && `mailto:${CONTACT.email}`}
-            />
-            <ContactRow
-              label="Phone"
-              value={CONTACT.phone}
-              href={CONTACT.phone && `tel:${CONTACT.phone}`}
-            />
-            <ContactRow label="Hours" value={CONTACT.hours} />
-          </ul>
-        </section>
+      {/* Laptop and up: contact details on the left, the form on the right */}
+      <div className={contact.split}>
+        <div className={styles.content}>
+          <section className={styles.section} aria-labelledby="contact-general">
+            <h2 id="contact-general">General questions</h2>
+            <ul className={contact.list}>
+              <ContactRow
+                label="Email"
+                value={CONTACT.email}
+                href={CONTACT.email && `mailto:${CONTACT.email}`}
+              />
+              <ContactRow
+                label="Phone"
+                value={CONTACT.phone}
+                href={CONTACT.phone && `tel:${CONTACT.phone}`}
+              />
+              <ContactRow label="Hours" value={CONTACT.hours} />
+            </ul>
+          </section>
 
-        <section className={styles.section} aria-labelledby="contact-business">
-          <h2 id="contact-business">Business and partnerships</h2>
-          <ul className={contact.list}>
-            <ContactRow
-              label="Email"
-              value={CONTACT.businessEmail}
-              href={CONTACT.businessEmail && `mailto:${CONTACT.businessEmail}`}
-            />
-          </ul>
-        </section>
+          <section className={styles.section} aria-labelledby="contact-business">
+            <h2 id="contact-business">Business and partnerships</h2>
+            <ul className={contact.list}>
+              <ContactRow
+                label="Email"
+                value={CONTACT.businessEmail}
+                href={CONTACT.businessEmail && `mailto:${CONTACT.businessEmail}`}
+              />
+            </ul>
+          </section>
+        </div>
 
         <section className={styles.section} aria-labelledby="contact-form">
           <h2 id="contact-form">Send a message</h2>

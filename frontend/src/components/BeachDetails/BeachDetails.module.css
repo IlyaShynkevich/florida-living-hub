@@ -1,6 +1,27 @@
 .wrapper {
-  max-width: 860px;
   margin: 0 auto;
+}
+
+/* Two columns from 1024px (a common desktop breakpoint): main content
+   fluid, side column fixed at --aside-w. Below that, one column. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-6);
+  align-items: start;
+}
+.column {
+  min-width: 0;
+}
+/* Side column is a size container, so cards inside can switch to their
+   one-column layout when it is narrow (see NearbySection). */
+.aside {
+  container-type: inline-size;
+}
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  }
 }
 
 .back {
@@ -55,7 +76,7 @@
 .description {
   color: var(--text-mid);
   line-height: 1.6;
-  max-width: 480px;
+  max-width: 60ch;
   font-size: 1rem;
 }
 
@@ -208,8 +229,9 @@
   margin-bottom: 1rem;
 }
 
-.wrapper > section {
-  margin-bottom: 1rem;
+.wrapper > section,
+.column > section {
+  margin-bottom: var(--card-gap);
 }
 
 .section {

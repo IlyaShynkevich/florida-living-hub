@@ -1,12 +1,12 @@
 .page {
-  max-width: 920px;
+  max-width: var(--page-maxw);
   margin: 0 auto;
   padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter);
 }
 
 .header {
-  margin-bottom: 2rem;
-  max-width: 640px;
+  margin-bottom: var(--space-8);
+  max-width: 720px;
 }
 .header .eyebrow {
   margin-bottom: 0.8rem;
@@ -39,7 +39,7 @@
 }
 
 .context {
-  margin-top: 2.5rem;
+  margin-top: var(--space-10);
   background: var(--white);
   border-radius: var(--radius);
   padding: 1.4rem 1.6rem;
@@ -60,6 +60,7 @@
   font-size: 0.875rem;
   color: var(--text-mid);
   line-height: 1.65;
+  max-width: var(--measure);
 }
 
 @media (max-width: 660px) {

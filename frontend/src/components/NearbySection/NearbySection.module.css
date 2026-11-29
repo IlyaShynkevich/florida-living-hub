@@ -91,3 +91,15 @@
     margin-top: 1rem;
   }
 }
+
+/* In the beach page's side column (a size container) the two lists stack,
+   the same way they do on phones. */
+@container (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .column + .column {
+    margin-top: 0;
+  }
+}

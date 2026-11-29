@@ -1,11 +1,11 @@
 .page {
-  max-width: var(--maxw-read);
+  max-width: var(--page-maxw);
   margin: 0 auto;
   padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter);
 }
 
 .header {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-10);
 }
 .header :global(.eyebrow) {
   margin-bottom: 0.85rem;
@@ -24,7 +24,7 @@
   font-size: 1.1rem;
   color: var(--text-mid);
   line-height: 1.6;
-  max-width: 36rem;
+  max-width: 40rem;
 }
 
 .updated {
@@ -36,7 +36,65 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--space-6);
+  min-width: 0;
+}
+/* Phones and tablets: one column, at most a reading width */
+.body {
+  max-width: var(--maxw-read);
+}
+.content > section {
+  scroll-margin-top: calc(64px + var(--space-3));
+}
+
+/* "On this page" list (LegalBody). Hidden until there is room beside the text. */
+.toc {
+  display: none;
+}
+.tocTitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  margin-bottom: var(--space-3);
+}
+.tocList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-left: 1px solid var(--sand-dark);
+}
+.tocLink {
+  display: block;
+  padding: var(--space-1) var(--space-4);
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--text-mid);
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.tocLink:hover {
+  color: var(--blue-dark);
+  border-left-color: var(--coral);
+}
+
+/* Laptop and up: the section list on the left, the text on the right at a
+   readable width, both starting on the page's left edge. */
+@media (min-width: 1024px) {
+  .body {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 760px);
+    gap: var(--space-16);
+    align-items: start;
+  }
+  .toc {
+    display: block;
+    position: sticky;
+    top: calc(64px + var(--space-8));
+  }
 }
 
 .section {
@@ -63,6 +121,10 @@
 }
 .section p + p {
   margin-top: 0.6rem;
+}
+/* a paragraph after a list was sitting flush against the last bullet */
+.section ul + p {
+  margin-top: var(--space-3);
 }
 
 .section ul {

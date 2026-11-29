@@ -1,5 +1,5 @@
 .page {
-  max-width: var(--maxw);
+  max-width: var(--page-maxw);
   margin: 0 auto;
   padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter) 3rem;
 }
@@ -91,8 +91,10 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.25rem;
+  /* 272px floor: four cards a row on a 1440px laptop, three at 1280px,
+     one on phones (see the 660px block) */
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: var(--space-6);
 }
 
 @media (max-width: 660px) {

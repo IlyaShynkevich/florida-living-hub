@@ -57,16 +57,43 @@
     'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
 
-  /* --- Layout & rhythm --- */
-  /* 1120px through laptop widths, then ramps with the viewport up to 1320px so
-     large monitors are not left with ~400px of dead margin either side.
-     Below 1600px, 70vw is under the 1120px floor, so the clamp holds it there –
-     the measure grows continuously instead of snapping at a breakpoint.
-     Card grids keep their column count and let the cards themselves breathe. */
-  --maxw: clamp(1120px, 70vw, 1320px);
-  --maxw-read: 720px;
-  --section-y: clamp(3.5rem, 7vw, 6rem);
+  /* --- Spacing scale (4px grid) ---
+     Every new margin, padding and gap uses a step from this scale, so equal
+     things get equal space and groups read apart from each other. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* --- Layout & rhythm ---
+     --maxw is the CONTENT width: the line every page's left and right edge sits
+     on. It is 89vw on laptops (about 1280px at 1440px wide, the common
+     1200–1280px desktop content cap) and stops at 1320px on big monitors,
+     so a laptop is no longer left with a narrow phone-like column in the
+     middle. It never drops below 1120px; the gutter keeps phones and tablets
+     off the screen edge.
+     --page-maxw is the same width plus the side gutters, for containers that
+     carry their own side padding. Use it, not --maxw, on any padded page
+     wrapper so every page starts on the same left edge.
+     --maxw-read keeps long prose at about 70 characters per line (Baymard:
+     50–75 is the readable range), so text blocks stay narrow on purpose
+     even when the page around them is wide. */
+  --maxw: clamp(1120px, 89vw, 1320px);
   --gutter: clamp(1.25rem, 4vw, 2rem);
+  --page-maxw: calc(var(--maxw) + 2 * var(--gutter));
+  --maxw-read: 720px;
+  --measure: 68ch;
+  --section-y: clamp(3.5rem, 7vw, 6rem);
+  /* Space between stacked cards in a column, and between grid cells */
+  --card-gap: var(--space-4);
+  /* Shared desktop sidebar width for two-column pages */
+  --aside-w: 360px;
 
   /* --- Tap feedback ---
      All press movement is expressed as scale(var(--tap-press|--tap-sink)), so
@@ -189,7 +216,7 @@ img {
 
 /* Standard page container + header rhythm */
 .shell {
-  max-width: var(--maxw);
+  max-width: var(--page-maxw);
   margin: 0 auto;
   padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
 }

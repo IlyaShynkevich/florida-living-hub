@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import LegalBody from '../components/LegalBody/LegalBody'
 import styles from './LegalPage.module.css'
 
 const UPDATED = 'November 29, 2026'
@@ -15,7 +16,7 @@ export default function SafetyPage() {
         <p className={styles.updated}>Last updated: {UPDATED}</p>
       </div>
 
-      <div className={styles.content}>
+      <LegalBody>
         <div className={styles.callout} role="note">
           <strong>In an emergency, call 911.</strong> If someone is caught in a rip current,
           don&rsquo;t swim in after them. Call a lifeguard or 911 and throw them something that
@@ -73,7 +74,7 @@ export default function SafetyPage() {
             <Link to="/terms">Terms of Use</Link> for more.
           </p>
         </section>
-      </div>
+      </LegalBody>
     </div>
   )
 }

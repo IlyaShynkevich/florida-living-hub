@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import LegalBody from '../components/LegalBody/LegalBody'
 import styles from './LegalPage.module.css'
 
 const UPDATED = 'November 29, 2026'
@@ -17,7 +18,7 @@ export default function TermsPage() {
         <p className={styles.updated}>Last updated: {UPDATED}</p>
       </div>
 
-      <div className={styles.content}>
+      <LegalBody>
         <section className={styles.section}>
           <h2>What this site is</h2>
           <p>
@@ -114,7 +115,7 @@ export default function TermsPage() {
             . See also our <Link to="/privacy">Privacy Policy</Link>.
           </p>
         </section>
-      </div>
+      </LegalBody>
     </div>
   )
 }

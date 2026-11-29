@@ -95,36 +95,50 @@ export default function UtilityCalculator() {
         </button>
       </form>
 
-      {error && <p className={styles.error}>⚠️ {error}</p>}
+      {/* One output column: the error, the result, or a quiet placeholder, so
+          the space beside the form is never just empty on a laptop. */}
+      <div className={styles.output} aria-live="polite">
+        {error && <p className={styles.error}>⚠️ {error}</p>}
 
-      {result && (
-        <div className={styles.results}>
-          <h3 className={styles.resultsTitle}>
-            Estimated Monthly Utilities – {result.city}, {result.apartmentSize}
-          </h3>
-          <ul className={styles.breakdown}>
-            <li>
-              <span>⚡ Electricity</span>
-              <strong>${result.estimates.electricity}</strong>
-            </li>
-            <li>
-              <span>💧 Water</span>
-              <strong>${result.estimates.water}</strong>
-            </li>
-            {result.estimates.internet > 0 && (
+        {!error && !result && (
+          <div className={styles.empty}>
+            <h3 className={styles.resultsTitle}>Your monthly estimate</h3>
+            <p className={styles.emptyText}>
+              Pick a city, apartment size and household, then press Calculate Estimate. The
+              electricity, water and internet breakdown shows up here.
+            </p>
+          </div>
+        )}
+
+        {result && (
+          <div className={styles.results}>
+            <h3 className={styles.resultsTitle}>
+              Estimated Monthly Utilities – {result.city}, {result.apartmentSize}
+            </h3>
+            <ul className={styles.breakdown}>
               <li>
-                <span>🌐 Internet</span>
-                <strong>${result.estimates.internet}</strong>
+                <span>⚡ Electricity</span>
+                <strong>${result.estimates.electricity}</strong>
               </li>
-            )}
-            <li className={styles.total}>
-              <span>Total</span>
-              <strong>${result.estimates.total}/mo</strong>
-            </li>
-          </ul>
-          <p className={styles.disclaimer}>⚠️ {result.disclaimer}</p>
-        </div>
-      )}
+              <li>
+                <span>💧 Water</span>
+                <strong>${result.estimates.water}</strong>
+              </li>
+              {result.estimates.internet > 0 && (
+                <li>
+                  <span>🌐 Internet</span>
+                  <strong>${result.estimates.internet}</strong>
+                </li>
+              )}
+              <li className={styles.total}>
+                <span>Total</span>
+                <strong>${result.estimates.total}/mo</strong>
+              </li>
+            </ul>
+            <p className={styles.disclaimer}>⚠️ {result.disclaimer}</p>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
