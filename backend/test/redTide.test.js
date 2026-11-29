@@ -48,6 +48,7 @@ test("uses the latest sample per site and the worst site nearby", () => {
   assert.equal(r.level, "low");
   assert.equal(r.scoreStatus, "Medium");
   assert.equal(r.maxCellsPerLiter, 20000);
+  assert.equal(r.sampledOn, "2026-11-27");
   assert.equal(r.location, "North site");
   assert.equal(r.sites, 2);
   assert.ok(r.nearestKm < 1);
