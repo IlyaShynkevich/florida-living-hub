@@ -14,6 +14,7 @@ A Gulf Coast beach-day planner that helps locals and visitors choose the right F
 - **Beach Day Score** – 0–100 score calculated from safety and comfort factors
 - **Safety Status** – Go / Caution / Avoid per beach, derived from the same score
 - **Best Time To Go** – recommended visit window based on live UV and heat
+- **Your beach day** – hour-by-hour daylight timeline per beach (great / OK / poor from rain, storms, wind, UV and heat) with the best upcoming window, from the same Open-Meteo call (NWS backup hours when Open-Meteo is down)
 - **Parking & Access** – parking difficulty rating, arrival tip, and directions per beach
 - **Nearby Food & Activities** – curated suggestions with auto-detected icons
 - **Safety Disclaimer** – visible live-vs-demo provenance label, live-feed health indicator, and official advisory reminder on all condition pages

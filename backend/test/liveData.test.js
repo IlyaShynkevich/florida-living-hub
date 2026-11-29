@@ -138,6 +138,14 @@ test("/api/beaches merges weather extras and NWS alerts", async () => {
     assert.equal(t.rainChanceMaxToday, 70);
     assert.ok(Array.isArray(t.tides));
     assert.deepEqual(t.missing, []);
+
+    // Beach day timeline: the daylight hours 7 am to 5 pm, rain from 3 pm rated poor.
+    assert.ok(t.timeline, "timeline is present");
+    assert.equal(t.timeline.hours.length, 11);
+    assert.equal(t.timeline.hours[0].at, "2026-11-29T12:00:00.000Z");
+    const threePm = t.timeline.hours.find((h) => h.at === "2026-11-29T20:00:00.000Z");
+    assert.equal(threePm.rain, 70);
+    assert.equal(threePm.quality, "poor");
   } finally {
     server.close();
   }

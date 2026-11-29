@@ -58,3 +58,18 @@ test("an unknown beach shows a clear error", async ({ page }) => {
   await page.goto("/beaches/atlantis");
   await expect(page.getByText(/Could not load beach: Request failed: 404/)).toBeVisible();
 });
+
+test("beach page shows today's hour-by-hour beach day timeline", async ({ page }) => {
+  await page.goto("/beaches/lido-key");
+  const card = page.getByRole("region", { name: "Your beach day" });
+  await expect(card).toBeVisible();
+  // Fake forecast: sunrise 7:02 am, sunset 5:38 pm -> the 7 am to 5 pm hours.
+  const hours = card.getByRole("list", { name: "Hour by hour" }).getByRole("listitem");
+  await expect(hours).toHaveCount(11);
+  await expect(hours.first()).toHaveAttribute("aria-label", /^7a: /);
+  // The fake 3-4 pm rain shows as poor hours.
+  await expect(hours.nth(8)).toHaveAttribute("data-quality", "poor");
+  await expect(card.getByTestId("best-time")).toHaveText(
+    /^(Best time today: \d{1,2} (am|pm) – \d{1,2} (am|pm)|No good beach hours left today\.|Daylight is over\. Check back tomorrow\.)$/
+  );
+});

@@ -46,7 +46,11 @@ function forecastPayload(now = new Date()) {
     },
     hourly: {
       time: h,
-      precipitation_probability: h.map(() => 10),
+      precipitation_probability: h.map((_, i) => (i % 24 >= 15 && i % 24 <= 16 ? 60 : 10)),
+      temperature_2m: h.map((_, i) => 70 + Math.min(i % 24, 14)),
+      uv_index: h.map((_, i) => Math.max(0, 9 - Math.abs((i % 24) - 13) * 1.5)),
+      wind_speed_10m: h.map(() => 7.2),
+      weather_code: h.map((_, i) => (i % 24 >= 15 && i % 24 <= 16 ? 61 : 1)),
     },
   }));
 }

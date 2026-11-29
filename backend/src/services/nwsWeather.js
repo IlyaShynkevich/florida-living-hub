@@ -97,6 +97,25 @@ function conditionsFromHourly(json, now = new Date()) {
     }))
     .filter((h) => h.chance !== null);
 
+  const hours = periods
+    .filter((p) => beachDay(p.startTime) === today)
+    .map((p) => ({
+      at: new Date(p.startTime).toISOString(),
+      temp:
+        typeof p.temperature === "number"
+          ? p.temperatureUnit === "C"
+            ? (p.temperature * 9) / 5 + 32
+            : p.temperature
+          : null,
+      uv: null, // NWS has no UV
+      wind: parseWindMph(p.windSpeed),
+      rain:
+        p.probabilityOfPrecipitation && typeof p.probabilityOfPrecipitation.value === "number"
+          ? p.probabilityOfPrecipitation.value
+          : null,
+      sky: shortForecastToCondition(p.shortForecast),
+    }));
+
   return {
     source: "nws",
     airTemperature,
@@ -114,6 +133,7 @@ function conditionsFromHourly(json, now = new Date()) {
       wavePeriodSeconds: null,
       rainChanceMaxToday: rainHours.length ? Math.max(...rainHours.map((h) => h.chance)) : null,
       rainHours,
+      hours,
       tides: [],
       missing: ["sunrise/sunset", "wave height", "tides", "UV", "water temperature"],
     },
