@@ -40,6 +40,11 @@ const os = require("os");
 const path = require("path");
 const beaches = require("../data/beaches");
 const nwsBackup = require("./nwsWeather");
+const { typicalFor } = require("../data/typicalConditions");
+
+// How long an old Open-Meteo reading is still worth showing as "last known"
+// (clearly labelled with its age) when nothing fresher is available.
+const LAST_KNOWN_MAX_MS = 7 * 24 * 60 * 60 * 1000;
 
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const MARINE_URL = "https://marine-api.open-meteo.com/v1/marine";
@@ -142,8 +147,8 @@ function loadCache() {
     }
     if (!data.fetchedAt || !Array.isArray(data.snapshot)) return null;
     const age = Date.now() - Date.parse(data.fetchedAt);
-    // Older than the staleness window is useless — don't pretend otherwise.
-    if (!(age >= 0 && age < STALE_AFTER_MS)) return null;
+    // Kept up to a week as a labelled "last known" reading; older is dropped.
+    if (!(age >= 0 && age < LAST_KNOWN_MAX_MS)) return null;
     snapshot = new Map(data.snapshot);
     fetchedAt = new Date(data.fetchedAt);
     lastSuccessAt = fetchedAt;
@@ -607,7 +612,13 @@ function stop() {
   }
 }
 
-/** Overall pipeline health: "live" | "stale" | "fallback" | "unavailable". */
+/**
+ * Overall pipeline health. Never "unavailable" to users any more:
+ *   "live"     fresh Open-Meteo
+ *   "stale"    Open-Meteo reading kept while refreshes fail (age is reported)
+ *   "fallback" NWS backup forecast
+ *   "typical"  nothing live or cached — monthly typical values, clearly labelled
+ */
 function getStatus() {
   const ageMs = fetchedAt ? Date.now() - fetchedAt.getTime() : null;
   let status;
@@ -615,10 +626,10 @@ function getStatus() {
     status = lastError ? "stale" : "live";
   } else if (nwsBackup.hasData()) {
     status = "fallback";
-  } else if (snapshot) {
+  } else if (snapshot && ageMs <= LAST_KNOWN_MAX_MS) {
     status = "stale";
   } else {
-    status = "unavailable";
+    status = "typical";
   }
 
   return {
@@ -637,6 +648,7 @@ function getStatus() {
     error: lastError,
     rateLimitedUntil: rateLimitedUntil > Date.now() ? new Date(rateLimitedUntil).toISOString() : null,
     backup: status === "fallback" ? nwsBackup.getStatus() : null,
+    typicalMonth: status === "typical" ? typicalFor().month : null,
   };
 }
 
@@ -646,12 +658,40 @@ function getStatus() {
  * accompanied by `issues` describing exactly what the upstream API withheld.
  */
 function getConditions(beachId) {
-  if (openMeteoIsFresh()) return snapshot.get(beachId) || null;
-  // Open-Meteo is too old or missing: prefer the current NWS backup over an
-  // outdated Open-Meteo reading.
+  // 1. Fresh Open-Meteo (or under 90 min old while a refresh is failing).
+  if (openMeteoIsFresh()) {
+    const c = snapshot.get(beachId);
+    if (c) return { source: "open-meteo", ...c };
+  }
+  // 2. The NWS backup: current, but fewer fields.
   const backup = nwsBackup.getConditions(beachId);
   if (backup) return backup;
-  return snapshot ? snapshot.get(beachId) || null : null;
+  // 3. The last Open-Meteo reading we had, up to a week old, with its age.
+  if (snapshot && snapshotAgeMs() <= LAST_KNOWN_MAX_MS) {
+    const c = snapshot.get(beachId);
+    if (c) {
+      return {
+        ...c,
+        source: "last-known",
+        ageMinutes: Math.round(snapshotAgeMs() / 60000),
+        fetchedAt: fetchedAt.toISOString(),
+      };
+    }
+  }
+  // 4. Last resort: typical values for this month. Never presented as today's weather.
+  const t = typicalFor();
+  return {
+    source: "typical",
+    typicalMonth: t.month,
+    airTemperature: t.airTemperature,
+    waterTemperature: t.waterTemperature,
+    windSpeed: t.windSpeed,
+    uvIndex: t.uvIndex,
+    weatherCondition: null,
+    observedAt: null,
+    issues: [`No live or cached weather — showing typical ${t.month} values`],
+    extras: null,
+  };
 }
 
 module.exports = {

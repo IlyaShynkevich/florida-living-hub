@@ -21,7 +21,7 @@ export default function BeachScore({ score }) {
       <div className={styles.bar}>
         <div className={`${styles.fill} ${colorClass}`} style={{ width: `${pct}%` }} />
       </div>
-      {unscored && <div className={styles.unscoredNote}>Live weather unavailable</div>}
+      {unscored && <div className={styles.unscoredNote}>Waiting for live weather</div>}
     </div>
   )
 }

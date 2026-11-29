@@ -105,7 +105,11 @@ export default function BeachDetails({ beach }) {
           <div className={styles.recHeader}>
             <h2 className={styles.sectionTitle}>Weather Conditions</h2>
             <span className={styles.demoTag}>
-              {beach.dataStatus === 'backup-weather' ? 'Backup · NWS forecast' : 'Live · Open-Meteo'}
+              {{
+                'backup-weather': 'Backup · NWS forecast',
+                'last-known': 'Last known reading',
+                typical: `Typical for ${beach.typicalMonth}`,
+              }[beach.dataStatus] ?? 'Live · Open-Meteo'}
             </span>
           </div>
           <ul className={styles.detailList}>
@@ -117,7 +121,9 @@ export default function BeachDetails({ beach }) {
           </ul>
           {beach.liveDataError && (
             <div className={styles.cautionBox} role="alert">
-              ⚠️ {beach.liveDataError} Values above are shown as “—” rather than estimated.
+              ⚠️ {beach.liveDataError}
+              {['degraded', 'unavailable', 'backup-weather'].includes(beach.dataStatus) &&
+                ' Missing values are shown as “—” rather than estimated.'}
             </div>
           )}
         </section>
@@ -244,8 +250,7 @@ export default function BeachDetails({ beach }) {
         </p>
         {beach.liveDataError && (
           <p className={styles.disclaimerText} role="alert">
-            <strong>⚠ Live weather is currently unavailable for this beach.</strong> {beach.liveDataError}{' '}
-            Missing values are shown as “—” rather than filled in with estimates.
+            <strong>⚠ Live weather is not current for this beach.</strong> {beach.liveDataError}
           </p>
         )}
         <ul className={styles.disclaimerList}>

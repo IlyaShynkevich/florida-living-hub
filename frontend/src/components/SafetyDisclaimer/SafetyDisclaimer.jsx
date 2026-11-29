@@ -33,6 +33,9 @@ export default function SafetyDisclaimer({ showDataStatus = true, liveData = nul
     broken = true
     statusText =
       'Main weather feed is temporarily unavailable — showing the National Weather Service forecast instead. UV, water temperature, waves and tides are missing until it returns. Red tide is demo data.'
+  } else if (status === 'typical') {
+    broken = true
+    statusText = `Live weather is temporarily paused. Numbers shown are typical for ${liveData.typicalMonth ?? 'this month'}, not today — check a current forecast. Rip current and alerts are live from NWS.`
   } else if (status === 'unavailable') {
     broken = true
     statusText =
