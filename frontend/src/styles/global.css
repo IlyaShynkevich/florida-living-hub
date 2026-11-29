@@ -53,7 +53,7 @@
   /* --- Layout & rhythm --- */
   /* 1120px through laptop widths, then ramps with the viewport up to 1320px so
      large monitors are not left with ~400px of dead margin either side.
-     Below 1600px, 70vw is under the 1120px floor, so the clamp holds it there —
+     Below 1600px, 70vw is under the 1120px floor, so the clamp holds it there –
      the measure grows continuously instead of snapping at a breakpoint.
      Card grids keep their column count and let the cards themselves breathe. */
   --maxw:      clamp(1120px, 70vw, 1320px);
@@ -64,7 +64,7 @@
   /* --- Tap feedback ---
      All press movement is expressed as scale(var(--tap-press|--tap-sink)), so
      the reduced-motion block can neutralise every one of them by setting the
-     two tokens to 1 — no !important, and nothing else has to change. */
+     two tokens to 1 – no !important, and nothing else has to change. */
   --tap-dur:   90ms;
   --tap-press: 0.97;   /* buttons, pills, links */
   --tap-sink:  0.985;  /* large surfaces: cards */
@@ -76,7 +76,7 @@ html {
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
   /* Kill the default blue/grey tap flash. Every interactive element gets a
-     brand-coloured :active state instead — see "Tap feedback" below. */
+     brand-coloured :active state instead – see "Tap feedback" below. */
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -93,13 +93,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Distinctive display face for headings — set family only, so each
+/* Distinctive display face for headings – set family only, so each
    component keeps its own size/weight. */
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.015em;
-  /* body's 1.6 is a reading measure, not a display one — headings that wrap
+  /* body's 1.6 is a reading measure, not a display one – headings that wrap
      to two or three lines on a phone were drifting far apart. Components that
      set their own line-height still win (class beats element). */
   line-height: 1.2;
@@ -129,7 +129,7 @@ ul { list-style: none; }
 img { max-width: 100%; }
 
 /* Visible keyboard focus for every interactive element. Never removed
-   without a replacement — components may override the color, not remove it. */
+   without a replacement – components may override the color, not remove it. */
 :where(a, button, [role="button"], input, select, textarea, [tabindex]):focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
@@ -138,7 +138,7 @@ img { max-width: 100%; }
 
 /* ---- Shared structural system (used across every page) ---- */
 
-/* Eyebrow: the utility-face role — a tracked uppercase kicker that labels
+/* Eyebrow: the utility-face role – a tracked uppercase kicker that labels
    a section without decorating it. Ties the whole site into one system. */
 .eyebrow {
   display: inline-flex;
@@ -167,7 +167,7 @@ img { max-width: 100%; }
 .shell { max-width: var(--maxw); margin: 0 auto; padding: clamp(2.5rem, 5vw, 4rem) var(--gutter); }
 .shell-read { max-width: var(--maxw-read); }
 
-/* Skip to main content — hidden until focused by keyboard users */
+/* Skip to main content – hidden until focused by keyboard users */
 .skip-link {
   position: fixed;
   left: 12px;
@@ -200,13 +200,13 @@ img { max-width: 100%; }
    only. An earlier version set a bare `transition-duration` here, which is a
    blunt instrument: :where() contributes 0 specificity but :active contributes
    (0,1,0), so the rule tied with component selectors like `.inner` and won on
-   source order — silently retiming their own animations. That shortened the
+   source order – silently retiming their own animations. That shortened the
    flip card's 0.55s rotation to 90ms for as long as a finger was down, which
    read as the flip snapping on touch devices while looking fine with a mouse
    (mouseup clears :active before click, so the desktop path never hit it).
 
-   [role="button"] is excluded on purpose. The two in this app — the flip card
-   inner and the feature card — both own their transform and their own :active
+   [role="button"] is excluded on purpose. The two in this app – the flip card
+   inner and the feature card – both own their transform and their own :active
    rule, so the baseline has nothing to add and everything to break. */
 :where(a):active {
   opacity: 0.72;

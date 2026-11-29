@@ -1,5 +1,5 @@
 /**
- * BACKUP weather source — National Weather Service hourly forecast.
+ * BACKUP weather source – National Weather Service hourly forecast.
  *
  * Used only when Open-Meteo is blocked (e.g. HTTP 429 "Daily API request limit
  * exceeded", which happens on hosts like Render where many apps share one
@@ -10,7 +10,7 @@
  *                            hourly rain chance.
  * What it CANNOT give us:    UV index, water temperature, waves, tides,
  *                            sunrise/sunset. Those stay null and the UI shows
- *                            "—" — never an estimate.
+ *                            "–" – never an estimate.
  *
  * Two requests per beach:
  *   1. GET /points/{lat},{lon}  -> the beach's hourly-forecast URL (cached for
@@ -69,7 +69,7 @@ function conditionsFromHourly(json, now = new Date()) {
   const periods = (json && json.properties && json.properties.periods) || [];
   const nowMs = now.getTime();
   const current = periods.find((p) => Date.parse(p.endTime) > nowMs) || null;
-  const issues = ["Backup source: NWS forecast (Open-Meteo unavailable) — no UV, water temperature, waves or tides"];
+  const issues = ["Backup source: NWS forecast (Open-Meteo unavailable) – no UV, water temperature, waves or tides"];
 
   const airTemperature =
     current && typeof current.temperature === "number"

@@ -1,8 +1,8 @@
-# Render blueprint — backend only.
+# Render blueprint – backend only.
 #
 #   florida-living-hub-api : Express backend (Node web service)
 #
-# The frontend is NOT deployed here — it is hosted on Vercel (see the
+# The frontend is NOT deployed here – it is hosted on Vercel (see the
 # Deployment section in README.md and frontend/vercel.json).
 #
 # No secret values live in this file. Every var marked `sync: false` must be
@@ -18,13 +18,13 @@ services:
     buildCommand: npm ci
     startCommand: npm start
     # `/` returns 200 JSON unconditionally. Do NOT point the health check at
-    # /api/live-data-status — that endpoint returns 503 by design when the
+    # /api/live-data-status – that endpoint returns 503 by design when the
     # Open-Meteo feed is stale, which would make Render cycle a healthy server.
     healthCheckPath: /
     envVars:
       - key: NODE_ENV
         value: production
-      # Comma-separated list of allowed frontend origins — the Vercel
+      # Comma-separated list of allowed frontend origins – the Vercel
       # deployment URL, e.g. https://florida-living-hub.vercel.app
       # Required in production: the server throws at boot if it is unset.
       - key: CORS_ORIGINS

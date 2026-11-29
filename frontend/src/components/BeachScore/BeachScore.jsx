@@ -1,7 +1,7 @@
 import styles from './BeachScore.module.css'
 
-// score is null when live weather was unavailable — the backend withholds the
-// number rather than publishing an incomplete one. Render "—", not a fake 0.
+// score is null when live weather was unavailable – the backend withholds the
+// number rather than publishing an incomplete one. Render "–", not a fake 0.
 export default function BeachScore({ score }) {
   const unscored = score == null
   const pct = unscored ? 0 : Math.max(0, Math.min(100, score))
@@ -15,7 +15,7 @@ export default function BeachScore({ score }) {
     <div className={styles.wrapper}>
       <div className={styles.label}>Beach Score</div>
       <div className={styles.scoreRow}>
-        <span className={`${styles.number} ${colorClass}`}>{unscored ? '—' : score}</span>
+        <span className={`${styles.number} ${colorClass}`}>{unscored ? '–' : score}</span>
         {!unscored && <span className={styles.outOf}>/100</span>}
       </div>
       <div className={styles.bar}>

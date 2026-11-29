@@ -2,8 +2,8 @@ import { formatBeachTime } from '../../utils/formatTime'
 import styles from './TodayAtBeach.module.css'
 
 /**
- * Sun, waves, tides and rain for today — all live from Open-Meteo.
- * Missing values show as "—", never as an estimate.
+ * Sun, waves, tides and rain for today – all live from Open-Meteo.
+ * Missing values show as "–", never as an estimate.
  */
 export default function TodayAtBeach({ today }) {
   if (!today) {
@@ -23,7 +23,7 @@ export default function TodayAtBeach({ today }) {
   const rain = today.rainOutlook || {}
   const waves =
     today.waveHeightFt == null
-      ? '—'
+      ? '–'
       : `${today.waveHeightFt} ft${today.wavePeriodSeconds ? ` · every ${today.wavePeriodSeconds}s` : ''}`
 
   const items = [
@@ -33,19 +33,19 @@ export default function TodayAtBeach({ today }) {
     {
       icon: '⬆️',
       label: 'Next high tide',
-      value: today.nextHighTide ? `${formatBeachTime(today.nextHighTide.at)}` : '—',
+      value: today.nextHighTide ? `${formatBeachTime(today.nextHighTide.at)}` : '–',
     },
     {
       icon: '⬇️',
       label: 'Next low tide',
-      value: today.nextLowTide ? `${formatBeachTime(today.nextLowTide.at)}` : '—',
+      value: today.nextLowTide ? `${formatBeachTime(today.nextLowTide.at)}` : '–',
     },
     {
       icon: '🌧️',
       label: 'Rain chance (rest of day)',
-      value: rain.maxChanceRestOfDay == null ? '—' : `${rain.maxChanceRestOfDay}%`,
+      value: rain.maxChanceRestOfDay == null ? '–' : `${rain.maxChanceRestOfDay}%`,
     },
-    { icon: '☀️', label: 'Peak UV today', value: today.uvIndexMax ?? '—' },
+    { icon: '☀️', label: 'Peak UV today', value: today.uvIndexMax ?? '–' },
   ]
 
   return (
@@ -67,7 +67,7 @@ export default function TodayAtBeach({ today }) {
 
       <p className={styles.footer}>
         Tide times are model estimates from Open-Meteo sea level data, accurate to roughly an hour.
-        Not for boating or navigation — use NOAA tide tables for that.
+        Not for boating or navigation – use NOAA tide tables for that.
       </p>
     </section>
   )

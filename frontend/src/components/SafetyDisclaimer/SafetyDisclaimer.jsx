@@ -24,10 +24,10 @@ export default function SafetyDisclaimer({ showDataStatus = true, liveData = nul
     const age = liveData.ageMinutes
     const freshness =
       age === 0 ? 'updated just now' : age === 1 ? 'updated 1 min ago' : `updated ${age} min ago`
-    statusText = `Live weather, UV and water temperature from Open-Meteo (${freshness}). Rip current and alerts live from NWS. Red tide is demo data — not live.`
+    statusText = `Live weather, UV and water temperature from Open-Meteo (${freshness}). Rip current and alerts live from NWS. Red tide is demo data – not live.`
   } else if (status === 'stale') {
     broken = true
-    statusText = `Live weather feed is not refreshing — showing the last values received${
+    statusText = `Live weather feed is not refreshing – showing the last values received${
       liveData.lastSuccessAt ? ` (${new Date(liveData.lastSuccessAt).toLocaleString()})` : ''
     }. They may be out of date. Red tide is demo data.`
   } else if (status === 'fallback') {
@@ -36,15 +36,15 @@ export default function SafetyDisclaimer({ showDataStatus = true, liveData = nul
       'Live weather from the National Weather Service. UV, water temperature, waves and tides are not included in this source right now. Rip current and alerts are live from NWS. Red tide is demo data.'
   } else if (status === 'typical') {
     broken = true
-    statusText = `Live weather is temporarily paused. Numbers shown are typical for ${liveData.typicalMonth ?? 'this month'}, not today — check a current forecast. Rip current and alerts are live from NWS.`
+    statusText = `Live weather is temporarily paused. Numbers shown are typical for ${liveData.typicalMonth ?? 'this month'}, not today – check a current forecast. Rip current and alerts are live from NWS.`
   } else if (status === 'unavailable') {
     broken = true
     statusText =
-      'Live weather feed is unavailable — temperature, wind and UV are missing for this session. Red tide is demo data.'
+      'Live weather feed is unavailable – temperature, wind and UV are missing for this session. Red tide is demo data.'
   } else {
     // No meta from the API (e.g. still loading, or an older endpoint).
     statusText =
-      'Weather, UV and water temperature are live from Open-Meteo. Rip current and alerts live from NWS. Red tide is demo data — not live.'
+      'Weather, UV and water temperature are live from Open-Meteo. Rip current and alerts live from NWS. Red tide is demo data – not live.'
   }
 
   return (

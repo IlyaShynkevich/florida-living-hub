@@ -1,6 +1,6 @@
 // Official, free places to double-check a beach before going. Built per beach
 // from its coordinates and county, so nothing here is a guess about today's
-// conditions — these are where the real, authoritative answers live.
+// conditions – these are where the real, authoritative answers live.
 //
 // NWS forecast office: Collier County beaches are covered by NWS Miami (MFL);
 // every other beach in this app is covered by NWS Tampa Bay (TBW).

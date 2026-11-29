@@ -110,7 +110,7 @@
 
   /*
    * minmax(0, 1fr) instead of 1fr:
-   * `1fr` = `minmax(auto, 1fr)` — the auto floor lets the grid track expand
+   * `1fr` = `minmax(auto, 1fr)` – the auto floor lets the grid track expand
    * to fit a card's min-content (e.g. a nowrap badge), pushing past the viewport.
    * `minmax(0, 1fr)` forces the floor to 0 so the track never overflows its container.
    */
@@ -147,7 +147,7 @@
   color: var(--blue-dark);
   transition-duration: var(--tap-dur);
 }
-/* the selected pill is already navy — deepen rather than lighten it */
+/* the selected pill is already navy – deepen rather than lighten it */
 .filterBtn.active:active {
   background: var(--ocean-900);
   border-color: var(--ocean-900);

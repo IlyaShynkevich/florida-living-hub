@@ -41,7 +41,7 @@ export default function BeachFinderPage() {
         <h1 className={styles.title}>Beach Finder</h1>
         <p className={styles.subtitle}>
           Browse Gulf Coast beaches by region and find the right fit for today&rsquo;s trip.
-          Each beach flies a flag &mdash; green to go, yellow for caution, red to stay out.
+          Each beach flies a flag &ndash; green to go, yellow for caution, red to stay out.
           Tap any card to flip between the overview and today&rsquo;s conditions.
         </p>
       </div>

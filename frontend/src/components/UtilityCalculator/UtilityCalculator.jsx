@@ -96,7 +96,7 @@ export default function UtilityCalculator() {
       {result && (
         <div className={styles.results}>
           <h3 className={styles.resultsTitle}>
-            Estimated Monthly Utilities — {result.city}, {result.apartmentSize}
+            Estimated Monthly Utilities – {result.city}, {result.apartmentSize}
           </h3>
           <ul className={styles.breakdown}>
             <li><span>⚡ Electricity</span><strong>${result.estimates.electricity}</strong></li>

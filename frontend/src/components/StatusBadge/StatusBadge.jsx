@@ -6,8 +6,8 @@ const statusMap = {
   'Avoid': styles.danger,
 }
 
-// The badge is a lifeguard beach-warning flag — the real Gulf Coast signal
-// for "is it a good day to get in the water?" — so status reads as safety
+// The badge is a lifeguard beach-warning flag – the real Gulf Coast signal
+// for "is it a good day to get in the water?" – so status reads as safety
 // guidance, not a generic colored chip.
 export default function StatusBadge({ status, showLabel = true }) {
   if (!status) return null

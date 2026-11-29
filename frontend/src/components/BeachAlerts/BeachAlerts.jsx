@@ -33,7 +33,7 @@ export default function BeachAlerts({ alerts = [], status }) {
         </details>
       ))}
       {status === 'stale' && (
-        <p className={styles.stale}>Alerts may be out of date — the NWS feed is not refreshing.</p>
+        <p className={styles.stale}>Alerts may be out of date – the NWS feed is not refreshing.</p>
       )}
     </section>
   )

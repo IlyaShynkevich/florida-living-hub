@@ -100,7 +100,7 @@
 }
 
 @media (max-width: 760px) {
-  /* brand measured 177x27 — stretch it to the full 56px bar so the whole
+  /* brand measured 177x27 – stretch it to the full 56px bar so the whole
      header block is tappable, not just the text run */
   .brand { min-height: 44px; }
   .brandIcon { width: 26px; height: 26px; }
@@ -109,7 +109,7 @@
 /* ---- Tablet / small-laptop band ----
    Below 760px the BottomNav takes over. Above it the full desktop bar
    (brand + 5 links + CTA) needs ~968px to lay out, so between those two
-   points the links and CTA were rendering past the right edge — invisible,
+   points the links and CTA were rendering past the right edge – invisible,
    because html/body carry overflow-x:hidden. Tighten the links through the
    band, and drop the CTA under 900px: it navigates to /beach-finder, which
    is already a nav link, so nothing becomes unreachable. */

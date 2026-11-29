@@ -1,5 +1,5 @@
 /**
- * Beach Day Score — the single source of truth for beach scoring.
+ * Beach Day Score – the single source of truth for beach scoring.
  * Returns a 0–100 score, a Go/Caution/Avoid label, an explanation,
  * a list of warning reasons, and a list of positive reasons.
  *
@@ -8,7 +8,7 @@
  * via services/weatherService.js); ripCurrentRisk/ripCurrentStatus and alerts
  * are LIVE (NWS, via services/alertsService.js); redTideStatus is still demo.
  *
- * When a live weather input is missing (null), it is NOT defaulted — the factor
+ * When a live weather input is missing (null), it is NOT defaulted – the factor
  * is skipped, a visible warning is added, and the label is capped at "Caution"
  * so a partial score is never presented as a confident "Go".
  *
@@ -41,15 +41,15 @@ function calculateBeachScore(beach) {
   // --- Rip current (major safety factor, live from NWS statements) ---
   if (ripCurrentRisk === "High") {
     score -= 40;
-    warnings.push("NWS warns of a high rip current risk — swimming is not recommended. Check flags and stay out of the water.");
+    warnings.push("NWS warns of a high rip current risk – swimming is not recommended. Check flags and stay out of the water.");
   } else if (ripCurrentRisk === "Moderate") {
     score -= 18;
-    warnings.push("NWS beach hazards statement for rip currents — swim near a lifeguard and stay close to shore.");
+    warnings.push("NWS beach hazards statement for rip currents – swim near a lifeguard and stay close to shore.");
   } else if (ripCurrentStatus === "no-alert") {
-    // No statement is not the same as "low risk" — say only what is true.
+    // No statement is not the same as "low risk" – say only what is true.
     positives.push("No NWS rip current warning in effect. Still check the beach flags.");
   } else if (ripCurrentStatus === "unavailable") {
-    warnings.push("Rip current alerts could not be checked right now — look at the beach flags before swimming.");
+    warnings.push("Rip current alerts could not be checked right now – look at the beach flags before swimming.");
   }
 
   // --- Other active NWS alerts (storms, tropical, flood, heat, marine...) ---
@@ -61,11 +61,11 @@ function calculateBeachScore(beach) {
   const minor = otherAlerts.filter((a) => a.severity === "Minor");
   if (severe.length > 0) {
     score -= 45;
-    warnings.push(`${severe.map((a) => a.event).join(", ")} in effect — follow official instructions and avoid the beach.`);
+    warnings.push(`${severe.map((a) => a.event).join(", ")} in effect – follow official instructions and avoid the beach.`);
   }
   if (moderate.length > 0) {
     score -= 12;
-    warnings.push(`${moderate.map((a) => a.event).join(", ")} in effect — read the alert before going.`);
+    warnings.push(`${moderate.map((a) => a.event).join(", ")} in effect – read the alert before going.`);
   }
   if (minor.length > 0) {
     score -= 4;
@@ -75,39 +75,39 @@ function calculateBeachScore(beach) {
   // --- Red tide (major safety factor) ---
   if (redTideStatus === "High") {
     score -= 40;
-    warnings.push("High red tide — respiratory irritation likely near the water. Most people should avoid the beach area.");
+    warnings.push("High red tide – respiratory irritation likely near the water. Most people should avoid the beach area.");
   } else if (redTideStatus === "Medium") {
     score -= 22;
-    warnings.push("Medium red tide detected — sensitive individuals may experience irritation. Check local advisories.");
+    warnings.push("Medium red tide detected – sensitive individuals may experience irritation. Check local advisories.");
   } else if (redTideStatus === "Low") {
     score -= 10;
-    warnings.push("Low red tide levels — sensitive individuals should take precautions.");
+    warnings.push("Low red tide levels – sensitive individuals should take precautions.");
   } else if (redTideStatus === "None") {
-    positives.push("No red tide listed (demo data — confirm with FWC).");
+    positives.push("No red tide listed (demo data – confirm with FWC).");
   }
 
   // --- Weather ---
   if (weatherCondition === "Stormy") {
     score -= 45;
-    warnings.push("Stormy conditions — do not enter the water. Lightning and strong surf are serious hazards.");
+    warnings.push("Stormy conditions – do not enter the water. Lightning and strong surf are serious hazards.");
   } else if (weatherCondition === "Rainy") {
     score -= 25;
-    warnings.push("Rainy conditions expected — reduced visibility and comfort.");
+    warnings.push("Rainy conditions expected – reduced visibility and comfort.");
   } else if (weatherCondition === "Cloudy") {
     score -= 5;
   } else if (weatherCondition === "Sunny") {
     positives.push("Sunny skies.");
   } else if (weatherCondition === "Partly Cloudy") {
-    positives.push("Partly cloudy — good beach weather.");
+    positives.push("Partly cloudy – good beach weather.");
   }
 
   // --- UV index ---
   if (uvIndex >= 11) {
     score -= 12;
-    warnings.push("Extreme UV index — SPF 50+ required. Seek shade at midday and reapply sunscreen every 90 min.");
+    warnings.push("Extreme UV index – SPF 50+ required. Seek shade at midday and reapply sunscreen every 90 min.");
   } else if (uvIndex >= 8) {
     score -= 6;
-    warnings.push("High UV index — sunscreen and hat recommended, especially 10 am – 4 pm.");
+    warnings.push("High UV index – sunscreen and hat recommended, especially 10 am – 4 pm.");
   } else if (uvIndex != null && uvIndex <= 5) {
     positives.push("Mild UV levels.");
   }
@@ -115,10 +115,10 @@ function calculateBeachScore(beach) {
   // --- Heat risk ---
   if (heatRisk === "Extreme") {
     score -= 18;
-    warnings.push("Extreme heat — stay hydrated, limit midday exposure, and take regular shade breaks.");
+    warnings.push("Extreme heat – stay hydrated, limit midday exposure, and take regular shade breaks.");
   } else if (heatRisk === "High") {
     score -= 8;
-    warnings.push("High heat — drink water frequently and take breaks in shade.");
+    warnings.push("High heat – drink water frequently and take breaks in shade.");
   } else if (heatRisk === "Low") {
     positives.push("Comfortable air temperature.");
   }
@@ -126,39 +126,39 @@ function calculateBeachScore(beach) {
   // --- Wind speed ---
   if (windSpeed >= 25) {
     score -= 15;
-    warnings.push("Strong winds — blowing sand and rough surf likely.");
+    warnings.push("Strong winds – blowing sand and rough surf likely.");
   } else if (windSpeed >= 20) {
     score -= 8;
-    warnings.push("Elevated wind — expect choppy water and blowing sand.");
+    warnings.push("Elevated wind – expect choppy water and blowing sand.");
   } else if (windSpeed >= 15) {
     score -= 4;
-    warnings.push("Moderate wind — some chop in the water.");
+    warnings.push("Moderate wind – some chop in the water.");
   } else if (windSpeed != null && windSpeed < 10) {
-    positives.push("Light winds — calm water conditions.");
+    positives.push("Light winds – calm water conditions.");
   }
 
   // --- Waves (live, Open-Meteo marine) ---
   if (waveHeightFt >= 6) {
     score -= 15;
-    warnings.push(`Rough surf — waves around ${waveHeightFt} ft. Swimming is risky.`);
+    warnings.push(`Rough surf – waves around ${waveHeightFt} ft. Swimming is risky.`);
   } else if (waveHeightFt >= 4) {
     score -= 6;
-    warnings.push(`Choppy surf — waves around ${waveHeightFt} ft.`);
+    warnings.push(`Choppy surf – waves around ${waveHeightFt} ft.`);
   } else if (waveHeightFt != null && waveHeightFt < 2) {
-    positives.push("Small waves — calm water for swimming.");
+    positives.push("Small waves – calm water for swimming.");
   }
 
   // --- Rain later today (live, Open-Meteo hourly) ---
   // Only when it is not already raining; the weather factor covers that case.
   if (rainChanceRestOfDay >= 60 && weatherCondition !== "Rainy" && weatherCondition !== "Stormy") {
     score -= 5;
-    warnings.push(`Rain likely later today (up to ${rainChanceRestOfDay}% chance) — plan around it.`);
+    warnings.push(`Rain likely later today (up to ${rainChanceRestOfDay}% chance) – plan around it.`);
   }
 
-  // --- Parking (convenience only — small impact) ---
+  // --- Parking (convenience only – small impact) ---
   if (parkingDifficulty === "Difficult") {
     score -= 6;
-    warnings.push("Parking is very limited — arrive early or use rideshare / trolley if available.");
+    warnings.push("Parking is very limited – arrive early or use rideshare / trolley if available.");
   } else if (parkingDifficulty === "Moderate") {
     score -= 2;
   } else if (parkingDifficulty === "Easy") {
@@ -170,7 +170,7 @@ function calculateBeachScore(beach) {
   if (airTemperature == null) missingLive.push("air temperature");
   if (uvIndex == null && !uvNotProvided) missingLive.push("UV index");
   if (uvIndex == null && uvNotProvided) {
-    warnings.push("UV index isn't included in today's weather source — in Florida, assume strong midday sun and use SPF 30+.");
+    warnings.push("UV index isn't included in today's weather source – in Florida, assume strong midday sun and use SPF 30+.");
   }
   if (windSpeed == null) missingLive.push("wind speed");
   if (weatherCondition == null) missingLive.push("weather condition");
@@ -191,10 +191,10 @@ function calculateBeachScore(beach) {
 
   if (missingLive.length > 0) {
     // Live weather is missing for this beach. Those factors were skipped rather
-    // than defaulted, so the score is incomplete — say so loudly and refuse to
+    // than defaulted, so the score is incomplete – say so loudly and refuse to
     // present it as a confident "Go".
     warnings.unshift(
-      `Live weather data unavailable (${missingLive.join(", ")}) — this score does not reflect current conditions. Check official local forecasts before going.`
+      `Live weather data unavailable (${missingLive.join(", ")}) – this score does not reflect current conditions. Check official local forecasts before going.`
     );
     if (label === "Go") {
       label = "Caution";
@@ -202,7 +202,7 @@ function calculateBeachScore(beach) {
     }
     // Null the number rather than publish it. Skipped factors deduct nothing, so
     // a partial score reads misleadingly high (e.g. "100" next to "Caution").
-    // Callers render null as "—". The label still carries the verdict.
+    // Callers render null as "–". The label still carries the verdict.
     score = null;
   }
 
@@ -232,7 +232,7 @@ function deriveHeatRisk(airTemperature) {
 
 /**
  * Derives parking difficulty from free-text parking notes.
- * Conservative — defaults to Moderate when uncertain.
+ * Conservative – defaults to Moderate when uncertain.
  */
 function deriveParkingDifficulty(parkingNotes) {
   if (!parkingNotes) return "Moderate";

@@ -4,7 +4,7 @@
  * Costs: 2 Open-Meteo calls (17 locations each), ~51 small NWS calls.
  * Exits non-zero if NWS alerts or the NWS backup fail. An Open-Meteo 429 is
  * reported but not fatal: on shared IPs (CI runners, Render) the free daily
- * quota may already be used up by others — that is exactly what the backup is for.
+ * quota may already be used up by others – that is exactly what the backup is for.
  */
 process.env.WEATHER_CACHE_FILE = "off";
 process.env.WEATHER_MIRROR_URL = "off";
@@ -46,7 +46,7 @@ const alerts = require("../src/services/alertsService");
       failed = true;
     }
   } else {
-    console.log(`Open-Meteo: ${w.status} — ${w.error && w.error.message}`);
+    console.log(`Open-Meteo: ${w.status} – ${w.error && w.error.message}`);
     if (!(w.error && /HTTP 429/.test(w.error.message))) failed = true;
   }
   weather.stop();

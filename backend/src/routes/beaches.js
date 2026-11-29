@@ -5,6 +5,7 @@ const { calculateBeachScore } = require("../utils/beachScore");
 const weatherService = require("../services/weatherService");
 const alertsService = require("../services/alertsService");
 const { officialSourcesFor } = require("../data/officialSources");
+const { amenitiesFor } = require("../data/beachAmenities");
 
 const RIP_LABEL = {
   alert: null, // filled with the risk itself ("High" / "Moderate")
@@ -51,7 +52,7 @@ const LIVE_FIELDS = [
 /**
  * Merges live Open-Meteo conditions into a static beach record and scores it.
  *
- * Missing live values stay null — they are never replaced with a default or a
+ * Missing live values stay null – they are never replaced with a default or a
  * previous demo number. Whatever is missing is reported on the beach itself via
  * `dataStatus` / `liveDataError` / `liveDataIssues`, and again at the top level
  * in `meta.liveData`.
@@ -76,7 +77,7 @@ function enrichBeach(beach, now = new Date()) {
     rainChanceRestOfDay: today ? today.rainOutlook.maxChanceRestOfDay : null,
   };
   // Typical monthly values are shown to users but never scored as if they
-  // were today's weather: the scorer sees nulls, so the score reads "—".
+  // were today's weather: the scorer sees nulls, so the score reads "–".
   const isTypical = live && live.source === "typical";
   const isNws = live && live.source === "nws";
   const scoringInput = isTypical
@@ -92,7 +93,7 @@ function enrichBeach(beach, now = new Date()) {
   const ageText = isLastKnown ? formatAge(live.ageMinutes) : null;
   if (isLastKnown) {
     // Old weather can still be useful, but never as a confident "Go".
-    warnings.unshift(`Based on the last weather reading, ${ageText} old — conditions may have changed.`);
+    warnings.unshift(`Based on the last weather reading, ${ageText} old – conditions may have changed.`);
     if (label === "Go") {
       label = "Caution";
       explanation = `Looked good ${ageText} ago, but the weather feed hasn't updated since. Check a current forecast before going.`;
@@ -113,17 +114,17 @@ function enrichBeach(beach, now = new Date()) {
     dataStatus = "typical";
     liveDataError =
       `Live weather is temporarily unavailable. Showing typical ${live.typicalMonth} values ` +
-      "for this coast — not today's conditions.";
+      "for this coast – not today's conditions.";
   } else if (isLastKnown) {
     dataStatus = "last-known";
     liveDataError = `Weather feed is paused. Showing the last reading, from ${ageText} ago.`;
   } else if (live && live.source === "nws") {
     // Backup source: real, but fewer fields. Say exactly what is missing.
-    // Real, current data — just from a different source with fewer fields.
+    // Real, current data – just from a different source with fewer fields.
     dataStatus = "backup-weather";
     liveDataError =
       "Weather is live from the National Weather Service right now. It doesn't include UV, " +
-      "water temperature, waves or tides, so those show “—” for now.";
+      "water temperature, waves or tides, so those show “–” for now.";
   } else if (!live) {
     dataStatus = "unavailable";
     liveDataError = "Live weather data could not be retrieved from Open-Meteo.";
@@ -154,6 +155,7 @@ function enrichBeach(beach, now = new Date()) {
     },
     alertsStatus: nws.status,
     officialSources: officialSourcesFor(beach),
+    amenities: amenitiesFor(beach.id),
     beachScore: score,
     status: label,
     parkingDifficulty,

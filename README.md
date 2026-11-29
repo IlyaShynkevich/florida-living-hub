@@ -2,26 +2,26 @@
 
 A Gulf Coast beach-day planner that helps locals and visitors choose the right Florida beach based on conditions, safety factors, UV, parking, and practical local tips. Also includes an early utility cost estimator for people exploring Florida living costs.
 
-> **Gulf Coast Beta** — currently covering 17 Gulf Coast beaches across Sarasota, Manatee, Charlotte, Lee, Collier, and Pinellas counties.
+> **Gulf Coast Beta** – currently covering 17 Gulf Coast beaches across Sarasota, Manatee, Charlotte, Lee, Collier, and Pinellas counties.
 
 ---
 
 ## Features
 
 ### Beach Planner
-- **Beach Finder** — browse 17 Gulf Coast beaches grouped by region with filters
-- **Beach Conditions** — per-beach air temperature, water temperature, wind speed, UV index and weather condition are **live from [Open-Meteo](https://open-meteo.com)**, refreshed server-side every ~60 minutes; rip current risk and red tide status remain **demo/mock data**
-- **Beach Day Score** — 0–100 score calculated from safety and comfort factors
-- **Safety Status** — Go / Caution / Avoid per beach, derived from the same score
-- **Best Time To Go** — recommended visit window based on live UV and heat
-- **Parking & Access** — parking difficulty rating, arrival tip, and directions per beach
-- **Nearby Food & Activities** — curated suggestions with auto-detected icons
-- **Safety Disclaimer** — visible live-vs-demo provenance label, live-feed health indicator, and official advisory reminder on all condition pages
+- **Beach Finder** – browse 17 Gulf Coast beaches grouped by region with filters
+- **Beach Conditions** – per-beach air temperature, water temperature, wind speed, UV index and weather condition are **live from [Open-Meteo](https://open-meteo.com)**, refreshed server-side every ~60 minutes; rip current risk and red tide status remain **demo/mock data**
+- **Beach Day Score** – 0–100 score calculated from safety and comfort factors
+- **Safety Status** – Go / Caution / Avoid per beach, derived from the same score
+- **Best Time To Go** – recommended visit window based on live UV and heat
+- **Parking & Access** – parking difficulty rating, arrival tip, and directions per beach
+- **Nearby Food & Activities** – curated suggestions with auto-detected icons
+- **Safety Disclaimer** – visible live-vs-demo provenance label, live-feed health indicator, and official advisory reminder on all condition pages
 
 ### Utility Calculator
 - Rough monthly estimate for electricity, water, and internet costs
 - Covers Tampa, Miami, Orlando, Sarasota, and Jacksonville
-- Demo estimates — not live utility rates
+- Demo estimates – not live utility rates
 
 ---
 
@@ -42,7 +42,7 @@ A Gulf Coast beach-day planner that helps locals and visitors choose the right F
 ### Prerequisites
 - Node.js 20.19+ (pinned via `engines` in both `package.json` files)
 - npm
-- No `.env` files required **for local dev** — the backend defaults to port 3001 and allows `http://localhost:5173`, and the frontend proxies `/api` through Vite. **Production is different:** both services need environment variables set on the hosting platform — see [Deployment](#deployment).
+- No `.env` files required **for local dev** – the backend defaults to port 3001 and allows `http://localhost:5173`, and the frontend proxies `/api` through Vite. **Production is different:** both services need environment variables set on the hosting platform – see [Deployment](#deployment).
   An optional root `.env` with `PEXELS_API_KEY` is only used by a one-off local script for sourcing beach photos, not by the app itself.
 
 ### 1. Clone the repo
@@ -66,14 +66,14 @@ npm install
 
 ### 3. Start the app
 
-**Start backend first** — the frontend proxies `/api` calls to `localhost:3001`.
+**Start backend first** – the frontend proxies `/api` calls to `localhost:3001`.
 
 ```bash
-# Terminal 1 — backend (port 3001)
+# Terminal 1 – backend (port 3001)
 cd backend
 npm run dev
 
-# Terminal 2 — frontend (port 5173)
+# Terminal 2 – frontend (port 5173)
 cd frontend
 npm run dev
 ```
@@ -91,11 +91,11 @@ Deployed as two separate services:
 | Backend  | Render | `backend`      | `npm ci`        | `npm start`     |
 | Frontend | Vercel | `frontend`     | `npm run build` | static `dist/`  |
 
-The backend is described by [`render.yaml`](render.yaml) at the repo root, so Render can provision it as a blueprint rather than by hand. Render assigns `PORT` automatically — the server reads it and falls back to 3001 locally.
+The backend is described by [`render.yaml`](render.yaml) at the repo root, so Render can provision it as a blueprint rather than by hand. Render assigns `PORT` automatically – the server reads it and falls back to 3001 locally.
 
 ### Required environment variables
 
-Set these on the hosting platform, not in a committed file. Both files are documented in full — with formats and examples — in [`backend/.env.example`](backend/.env.example) and [`frontend/.env.example`](frontend/.env.example).
+Set these on the hosting platform, not in a committed file. Both files are documented in full – with formats and examples – in [`backend/.env.example`](backend/.env.example) and [`frontend/.env.example`](frontend/.env.example).
 
 | Variable            | Service  | Required | Notes                                                                  |
 |---------------------|----------|----------|------------------------------------------------------------------------|
@@ -111,7 +111,7 @@ Two things worth knowing:
 
 ### Health checks
 
-Point platform health checks and uptime monitors at `/`, which returns 200 unconditionally. Do **not** use `/api/live-data-status` — it returns 503 by design when the weather feed goes stale, which would make the platform restart an otherwise healthy server.
+Point platform health checks and uptime monitors at `/`, which returns 200 unconditionally. Do **not** use `/api/live-data-status` – it returns 503 by design when the weather feed goes stale, which would make the platform restart an otherwise healthy server.
 
 ### Security
 
@@ -260,27 +260,27 @@ Florida Living Hub/
 
 ## Data Notice
 
-Beach **weather is live**. Air temperature, water temperature, wind speed, UV index and weather condition are fetched server-side from the [Open-Meteo](https://open-meteo.com) forecast and marine APIs and refreshed every 60 minutes (configurable via `WEATHER_REFRESH_MINUTES`). All 17 beaches are covered by two batched requests per refresh — roughly 48 calls/day. A snapshot that has not refreshed within **90 minutes** is flagged `stale` rather than passed off as current — a fixed threshold, deliberately not tied to the refresh interval, so slowing refreshes down does not quietly widen the window for undetected outages.
+Beach **weather is live**. Air temperature, water temperature, wind speed, UV index and weather condition are fetched server-side from the [Open-Meteo](https://open-meteo.com) forecast and marine APIs and refreshed every 60 minutes (configurable via `WEATHER_REFRESH_MINUTES`). All 17 beaches are covered by two batched requests per refresh – roughly 48 calls/day. A snapshot that has not refreshed within **90 minutes** is flagged `stale` rather than passed off as current – a fixed threshold, deliberately not tied to the refresh interval, so slowing refreshes down does not quietly widen the window for undetected outages.
 
 > **Licensing:** the Open-Meteo free tier is **non-commercial only** and limited to about 10,000 calls/day. A paid Open-Meteo plan (or an equivalent licensed provider) is required before any commercial launch.
 
 **Rip current risk, red tide status and all utility estimates are still demo/mock data** and are not connected to any feed.
 
-If the Open-Meteo pipeline fails it is never silently replaced with defaults. The failure is logged with a `[weather] ERROR` prefix, exposed in `meta.liveData` on `/api/beaches`, returned as HTTP 503 from `/api/live-data-status`, and shown in the in-app disclaimer banner. Missing values render as `—`, never as estimates.
+If the Open-Meteo pipeline fails it is never silently replaced with defaults. The failure is logged with a `[weather] ERROR` prefix, exposed in `meta.liveData` on `/api/beaches`, returned as HTTP 503 from `/api/live-data-status`, and shown in the in-app disclaimer banner. Missing values render as `–`, never as estimates.
 
-Do not use any of this for real safety decisions — always check official local sources and posted beach flags before swimming.
+Do not use any of this for real safety decisions – always check official local sources and posted beach flags before swimming.
 
 ---
 
 ## Roadmap
 
-### Beach Planner — Coming Soon
+### Beach Planner – Coming Soon
 - NOAA rip current and red tide feeds replacing the last demo condition fields
 - Interactive Gulf Coast beach map
 - East Coast and South Florida regions
 - Crowd and parking condition indicators
 
-### Florida Living Platform — Planned Later
+### Florida Living Platform – Planned Later
 - Restaurants and local guides
 - Hotels and vacation rentals
 - Moving to Florida guides

@@ -4,11 +4,11 @@ import StatusBadge from '../StatusBadge/StatusBadge'
 import { apiUrl } from '../../config/api'
 import styles from './HeroBeachSwitcher.module.css'
 
-// When live weather isn't available the numbers come from a fallback — say which.
+// When live weather isn't available the numbers come from a fallback – say which.
 const SOURCE_NOTE = {
   'backup-weather': () => 'Live · National Weather Service',
   'last-known': (b) => `Last reading, ${b.weatherAgeMinutes >= 90 ? `${Math.round(b.weatherAgeMinutes / 60)} h` : `${b.weatherAgeMinutes} min`} ago`,
-  typical: (b) => `Typical for ${b.typicalMonth} — live weather paused`,
+  typical: (b) => `Typical for ${b.typicalMonth} – live weather paused`,
 }
 
 // Hero copy lives here so it can be changed in one place.

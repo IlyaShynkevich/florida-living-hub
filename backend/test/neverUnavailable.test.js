@@ -1,6 +1,6 @@
 // When Open-Meteo is rate-limited AND the NWS backup is down, the site must
 // still show something: first the last known reading (with its age), and if
-// there is none, typical values for the month — never "unavailable".
+// there is none, typical values for the month – never "unavailable".
 const fs = require("fs");
 const os = require("os");
 const path = require("path");

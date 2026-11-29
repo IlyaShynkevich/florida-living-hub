@@ -53,7 +53,7 @@
   line-height: 1.2;
 }
 
-/* tint window text per severity — applied via data attribute on .card */
+/* tint window text per severity – applied via data attribute on .card */
 .card[data-severity="good"]         .window { color: var(--green); }
 .card[data-severity="mild-caution"] .window { color: var(--blue-dark); }
 .card[data-severity="caution"]      .window { color: #7b4f00; }

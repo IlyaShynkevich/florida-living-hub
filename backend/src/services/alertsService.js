@@ -1,5 +1,5 @@
 /**
- * Live NWS alerts service — National Weather Service (api.weather.gov).
+ * Live NWS alerts service – National Weather Service (api.weather.gov).
  *
  * Free, no API key, US-government public data (no licence restrictions, fine
  * for commercial use). NWS asks every client to send a User-Agent that
@@ -19,11 +19,11 @@
  *
  * HONESTY RULE: no alert does NOT mean "low rip current risk". It means NWS has
  * not issued a statement. The API reports that as ripCurrent.status = "no-alert"
- * and the UI says exactly that — it never claims "Low".
+ * and the UI says exactly that – it never claims "Low".
  *
  * ERROR POLICY mirrors weatherService.js: failures are logged with an [alerts]
  * tag, kept per beach, and surfaced via meta.alertsData. A beach whose alerts
- * could not be fetched reports "unavailable" — never an empty, reassuring list.
+ * could not be fetched reports "unavailable" – never an empty, reassuring list.
  */
 
 const beaches = require("../data/beaches");
@@ -156,7 +156,7 @@ async function refreshNow() {
 
   const active = [...byBeach.values()].reduce((n, v) => n + v.alerts.length, 0);
   logInfo(
-    `checked ${beaches.length} beaches — ${active} active alert(s)` +
+    `checked ${beaches.length} beaches – ${active} active alert(s)` +
       (failures > 0 ? `, ${failures} beach(es) FAILED (see errors above)` : "")
   );
 }
@@ -183,7 +183,7 @@ function start() {
   if (!refreshTimer) {
     refreshTimer = setInterval(refresh, REFRESH_MINUTES * 60 * 1000);
     if (refreshTimer.unref) refreshTimer.unref();
-    logInfo(`NWS alerts enabled — refreshing every ${REFRESH_MINUTES} min`);
+    logInfo(`NWS alerts enabled – refreshing every ${REFRESH_MINUTES} min`);
   }
 }
 
@@ -232,7 +232,7 @@ function getStatus() {
   return {
     status,
     source: "National Weather Service (api.weather.gov)",
-    licence: "US government public data — free, commercial use allowed",
+    licence: "US government public data – free, commercial use allowed",
     lastRunAt: lastRunAt ? lastRunAt.toISOString() : null,
     refreshIntervalMinutes: REFRESH_MINUTES,
     beachesFetched: fetched,
