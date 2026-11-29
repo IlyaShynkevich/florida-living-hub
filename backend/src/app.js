@@ -10,10 +10,10 @@ const { applySecurity } = require("./security");
  * Builds the Express app without starting the server or the data pollers,
  * so tests can exercise the real middleware stack.
  */
-function createApp({ allowedOrigins, isProduction }) {
+function createApp({ allowedOrigins, isProduction, rateLimits = true }) {
   const app = express();
 
-  applySecurity(app, { allowedOrigins, isProduction });
+  applySecurity(app, { allowedOrigins, isProduction, rateLimits });
 
   // The only JSON body is the small calculator form; anything bigger is junk.
   app.use(express.json({ limit: "10kb" }));

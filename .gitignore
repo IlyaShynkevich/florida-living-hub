@@ -16,3 +16,8 @@ dist/
 
 # Commit message scratch file
 commit-message.txt
+
+# Test output
+e2e/test-results/
+e2e/playwright-report/
+coverage/

@@ -10,7 +10,9 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "test": "node --test --test-force-exit",
-    "smoke:live": "node scripts/smoke-live.js"
+    "smoke:live": "node scripts/smoke-live.js",
+    "fixture": "node scripts/make-fixture.js",
+    "test:coverage": "node --test --test-force-exit --experimental-test-coverage"
   },
   "dependencies": {
     "cors": "^2.8.5",

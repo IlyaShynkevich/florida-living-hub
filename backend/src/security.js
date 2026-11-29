@@ -53,8 +53,13 @@ function tooMany(req, res) {
   });
 }
 
-/** Applies all security middleware to `app`. Call before any routes. */
-function applySecurity(app, { allowedOrigins, isProduction }) {
+/**
+ * Applies all security middleware to `app`. Call before any routes.
+ * `rateLimits: false` is only for the E2E mock backend (e2e/mock-backend.js),
+ * where one browser makes hundreds of calls from 127.0.0.1. server.js never
+ * passes it, so production always has the limits.
+ */
+function applySecurity(app, { allowedOrigins, isProduction, rateLimits = true }) {
   // Render (and most hosts) sit one proxy hop in front of the app. Trusting
   // exactly one hop makes req.ip the real visitor IP for rate limiting, without
   // letting a client spoof it through extra X-Forwarded-For entries.
@@ -81,6 +86,8 @@ function applySecurity(app, { allowedOrigins, isProduction }) {
       maxAge: 600,
     })
   );
+
+  if (!rateLimits) return;
 
   // General API limit: generous for real visitors (a page load is 1–2 calls),
   // tight enough to stop a script hammering the free Render instance.
