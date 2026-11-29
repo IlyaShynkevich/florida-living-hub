@@ -30,7 +30,6 @@
     "Kayak and paddleboard rentals",
     "Siesta Key Village shops"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Arrive early – parking fills fast",
     "UV typically high, use SPF 50+",
@@ -50,19 +49,20 @@
      "headline": "Rip Current Statement issued by NWS Tampa Bay",
      "severity": "Moderate",
      "urgency": "Expected",
-     "starts": "2026-11-29T17:22:35.298Z",
-     "ends": "2026-11-30T02:22:35.298Z",
+     "starts": "2026-11-29T19:04:06.927Z",
+     "ends": "2026-11-30T04:04:06.927Z",
      "sender": "NWS Tampa Bay Ruskin FL",
      "description": "* WHAT...Dangerous rip currents.",
      "instruction": "Swim near a lifeguard."
     }
    ],
+   "redTideStatus": "None",
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -115,13 +115,27 @@
     "status": "alert",
     "risk": "High",
     "alertEvent": "Rip Current Statement",
-    "until": "2026-11-30T02:22:35.298Z",
+    "until": "2026-11-30T04:04:06.927Z",
     "label": "High",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.300Z",
+    "checkedAt": "2026-11-29T20:04:06.931Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "sampled",
+    "level": "not-present",
+    "label": "Not present",
+    "scoreStatus": "None",
+    "maxCellsPerLiter": 0,
+    "sampledAt": "2026-11-28T20:04:06.928Z",
+    "sites": 1,
+    "nearestKm": 0.2,
+    "location": "Siesta Key Beach",
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -211,7 +225,7 @@
      "Parking is very limited – arrive early or use rideshare / trolley if available."
     ],
     "positives": [
-     "No red tide listed (demo data – confirm with FWC).",
+     "No red tide in recent FWC samples nearby.",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -250,7 +264,6 @@
     "Mote Marine Laboratory",
     "Kayak rentals"
    ],
-   "redTideStatus": "None",
    "tips": [
     "St. Armands Circle is walkable for dining",
     "Shallow water good for small children",
@@ -264,12 +277,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": "None",
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -325,10 +339,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.300Z",
+    "checkedAt": "2026-11-29T20:04:06.931Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "sampled",
+    "level": "not-present",
+    "label": "Not present",
+    "scoreStatus": "None",
+    "maxCellsPerLiter": 0,
+    "sampledAt": "2026-11-28T20:04:06.928Z",
+    "sites": 1,
+    "nearestKm": 5,
+    "location": "Siesta Key Beach",
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -412,11 +440,11 @@
    "recommendation": {
     "score": 100,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
+     "No red tide in recent FWC samples nearby.",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -456,7 +484,6 @@
     "Kayak and paddleboard rental",
     "Longboat Key Club golf"
    ],
-   "redTideStatus": "None",
    "tips": [
     "No lifeguards – stay aware of conditions",
     "Public access points can be hard to find – check maps beforehand",
@@ -470,12 +497,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -531,10 +559,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.300Z",
+    "checkedAt": "2026-11-29T20:04:06.932Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -610,13 +652,12 @@
    "recommendation": {
     "score": 94,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [
      "Parking is very limited – arrive early or use rideshare / trolley if available."
     ],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -655,7 +696,6 @@
     "Fishing pier",
     "Kayak and boat rentals"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Use the free island trolley – parking is very limited",
     "Dolphins frequently spotted near the pier",
@@ -669,12 +709,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -730,10 +771,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.301Z",
+    "checkedAt": "2026-11-29T20:04:06.932Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -813,13 +868,12 @@
    "recommendation": {
     "score": 94,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [
      "Parking is very limited – arrive early or use rideshare / trolley if available."
     ],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -858,7 +912,6 @@
     "Fishing off the historic bridge",
     "Boat tours"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Bridge Street has great small restaurants",
     "Use the island trolley for parking ease",
@@ -872,12 +925,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -933,10 +987,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.303Z",
+    "checkedAt": "2026-11-29T20:04:06.935Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -1008,11 +1076,10 @@
    "recommendation": {
     "score": 100,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -1052,7 +1119,6 @@
     "Beach volleyball",
     "Kayak launch access"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Best parking on the island",
     "Pavilion has covered picnic areas",
@@ -1066,12 +1132,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -1127,10 +1194,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.303Z",
+    "checkedAt": "2026-11-29T20:04:06.935Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -1206,11 +1287,10 @@
    "recommendation": {
     "score": 98,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -1249,7 +1329,6 @@
     "Venice Fishing Pier",
     "Historic Venice Ave downtown"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Bring a mesh sifting scoop for shark tooth hunting",
     "Sharky's pier restaurant right on the beach",
@@ -1263,12 +1342,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -1324,10 +1404,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.303Z",
+    "checkedAt": "2026-11-29T20:04:06.935Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -1407,11 +1501,10 @@
    "recommendation": {
     "score": 98,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -1450,7 +1543,6 @@
     "Kayak launches",
     "Fishing"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Drum circle Tues & Fri at sunset – free and popular",
     "Parking fills fast on drum circle evenings",
@@ -1464,12 +1556,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -1525,10 +1618,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.303Z",
+    "checkedAt": "2026-11-29T20:04:06.935Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -1612,13 +1719,12 @@
    "recommendation": {
     "score": 94,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [
      "Parking is very limited – arrive early or use rideshare / trolley if available."
     ],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -1657,7 +1763,6 @@
     "Kayak launch at Blind Pass",
     "Wildlife watching"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Some of the best shelling on the Gulf Coast",
     "No crowds compared to Siesta Key",
@@ -1671,12 +1776,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -1732,10 +1838,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.303Z",
+    "checkedAt": "2026-11-29T20:04:06.935Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -1819,11 +1939,10 @@
    "recommendation": {
     "score": 98,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -1862,7 +1981,6 @@
     "Fishing",
     "Kayak rentals"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Less crowded than Sarasota beaches",
     "Stump Pass State Park is a short drive for more nature",
@@ -1876,12 +1994,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -1937,10 +2056,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.303Z",
+    "checkedAt": "2026-11-29T20:04:06.935Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -2016,11 +2149,10 @@
    "recommendation": {
     "score": 98,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -2060,7 +2192,6 @@
     "Boca Grande Lighthouse",
     "Bike rentals"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Toll road to island – have cash or card ready",
     "Tarpon season peaks in spring and early summer",
@@ -2074,12 +2205,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -2135,10 +2267,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.303Z",
+    "checkedAt": "2026-11-29T20:04:06.935Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -2210,13 +2356,12 @@
    "recommendation": {
     "score": 94,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [
      "Parking is very limited – arrive early or use rideshare / trolley if available."
     ],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -2256,7 +2401,6 @@
     "Estero Bay kayaking",
     "Shelling cruises"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Times Square area is walkable for food and entertainment",
     "Parking is easier on the north end of Estero Blvd",
@@ -2270,12 +2414,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": "Medium",
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -2331,10 +2476,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.303Z",
+    "checkedAt": "2026-11-29T20:04:06.936Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "sampled",
+    "level": "low",
+    "label": "Low",
+    "scoreStatus": "Medium",
+    "maxCellsPerLiter": 50000,
+    "sampledAt": "2026-11-27T20:04:06.928Z",
+    "sites": 1,
+    "nearestKm": 0.2,
+    "location": "Fort Myers Beach Pier",
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -2403,20 +2562,20 @@
      "note": "Next to shops and restaurants."
     }
    },
-   "beachScore": 94,
+   "beachScore": 72,
    "status": "Go",
    "parkingDifficulty": "Difficult",
    "heatRisk": "Low",
    "recommendation": {
-    "score": 94,
+    "score": 72,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [
+     "Low red tide levels in FWC samples nearby – people with asthma or breathing problems may feel irritation. Check local advisories.",
      "Parking is very limited – arrive early or use rideshare / trolley if available."
     ],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -2456,7 +2615,6 @@
     "Dolphin watching",
     "Kayak tours"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Sunset at the pier is a Naples institution – arrive 20 min early",
     "5th Ave South has excellent dining a short walk away",
@@ -2470,12 +2628,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -2531,10 +2690,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.304Z",
+    "checkedAt": "2026-11-29T20:04:06.936Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -2614,13 +2787,12 @@
    "recommendation": {
     "score": 94,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [
      "Parking is very limited – arrive early or use rideshare / trolley if available."
     ],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -2659,7 +2831,6 @@
     "Paddleboarding",
     "Delnor-Wiggins Pass State Park (nearby)"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Less crowded than Naples Pier – good alternative",
     "Delnor-Wiggins Pass State Park just north for more nature",
@@ -2673,12 +2844,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -2734,10 +2906,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.304Z",
+    "checkedAt": "2026-11-29T20:04:06.936Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -2813,11 +2999,10 @@
    "recommendation": {
     "score": 98,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -2857,7 +3042,6 @@
     "Parasailing",
     "Jet ski rentals"
    ],
-   "redTideStatus": "Low",
    "tips": [
     "Pier 60 sunset festival is free and runs nightly",
     "Parking is expensive and limited – arrive early or use rideshare",
@@ -2871,12 +3055,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -2932,10 +3117,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.304Z",
+    "checkedAt": "2026-11-29T20:04:06.936Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -3016,16 +3215,15 @@
      "note": "Snack shop at Pier 60."
     }
    },
-   "beachScore": 84,
+   "beachScore": 94,
    "status": "Go",
    "parkingDifficulty": "Difficult",
    "heatRisk": "Low",
    "recommendation": {
-    "score": 84,
+    "score": 94,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [
-     "Low red tide levels – sensitive individuals should take precautions.",
      "Parking is very limited – arrive early or use rideshare / trolley if available."
     ],
     "positives": [
@@ -3069,7 +3267,6 @@
     "Sunset cruise from Corey Ave marina",
     "Corey Ave Sunday Market"
    ],
-   "redTideStatus": "None",
    "tips": [
     "The pink Don CeSar hotel is a Gulf Coast landmark",
     "Corey Ave Sunday Market is excellent",
@@ -3083,12 +3280,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -3144,10 +3342,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.304Z",
+    "checkedAt": "2026-11-29T20:04:06.936Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -3223,11 +3435,10 @@
    "recommendation": {
     "score": 98,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -3270,7 +3481,6 @@
     "Birdwatching trails",
     "Fishing pier"
    ],
-   "redTideStatus": "None",
    "tips": [
     "Park parking is paid and cashless, so have a phone or card ready",
     "Dog beach is one of the best in Florida",
@@ -3284,12 +3494,13 @@
    "ripCurrentRisk": null,
    "ripCurrentStatus": "no-alert",
    "alerts": [],
+   "redTideStatus": null,
    "waveHeightFt": 1.5,
    "rainChanceRestOfDay": 10,
    "dataStatus": "live-weather",
    "liveDataError": null,
    "liveDataIssues": [],
-   "conditionsObservedAt": "2026-11-29T13:00",
+   "conditionsObservedAt": "2026-11-29T15:00",
    "weatherSource": "open-meteo",
    "weatherAgeMinutes": null,
    "typicalMonth": null,
@@ -3345,10 +3556,24 @@
     "until": null,
     "label": "No NWS warning",
     "source": "National Weather Service",
-    "checkedAt": "2026-11-29T18:22:35.304Z",
+    "checkedAt": "2026-11-29T20:04:06.936Z",
     "feedStatus": "live"
    },
    "alertsStatus": "live",
+   "redTide": {
+    "status": "no-recent-sample",
+    "level": null,
+    "label": "No recent sample nearby",
+    "scoreStatus": null,
+    "maxCellsPerLiter": null,
+    "sampledAt": null,
+    "sites": 0,
+    "nearestKm": null,
+    "location": null,
+    "fetchedAt": "2026-11-29T20:04:06.930Z",
+    "source": "FWC Fish and Wildlife Research Institute",
+    "sourceUrl": "https://myfwc.com/research/redtide/statewide/"
+   },
    "officialSources": [
     {
      "label": "NWS forecast for this exact spot",
@@ -3432,11 +3657,10 @@
    "recommendation": {
     "score": 100,
     "label": "Go",
-    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.",
+    "explanation": "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.",
     "warnings": [],
     "positives": [
      "No NWS rip current warning in effect. Still check the beach flags.",
-     "No red tide listed (demo data – confirm with FWC).",
      "Sunny skies.",
      "Mild UV levels.",
      "Comfortable air temperature.",
@@ -3453,8 +3677,8 @@
    "status": "live",
    "source": "Open-Meteo",
    "licence": "Open-Meteo free tier (non-commercial use)",
-   "fetchedAt": "2026-11-29T18:22:35.303Z",
-   "lastSuccessAt": "2026-11-29T18:22:35.303Z",
+   "fetchedAt": "2026-11-29T20:04:06.934Z",
+   "lastSuccessAt": "2026-11-29T20:04:06.934Z",
    "ageMinutes": 0,
    "refreshIntervalMinutes": 60,
    "liveFields": [
@@ -3473,9 +3697,7 @@
     "rainOutlook",
     "tides"
    ],
-   "demoFields": [
-    "redTideStatus"
-   ],
+   "demoFields": [],
    "error": null,
    "rateLimitedUntil": null,
    "via": "direct",
@@ -3486,10 +3708,20 @@
    "status": "live",
    "source": "National Weather Service (api.weather.gov)",
    "licence": "US government public data – free, commercial use allowed",
-   "lastRunAt": "2026-11-29T18:22:35.304Z",
+   "lastRunAt": "2026-11-29T20:04:06.936Z",
    "refreshIntervalMinutes": 15,
    "beachesFetched": 17,
    "beachesFailing": []
+  },
+  "redTideData": {
+   "status": "live",
+   "source": "FWC Fish and Wildlife Research Institute – Karenia brevis samples",
+   "sourceUrl": "https://myfwc.com/research/redtide/statewide/",
+   "windowDays": 8,
+   "radiusKm": 8,
+   "fetchedAt": "2026-11-29T20:04:06.930Z",
+   "samples": 3,
+   "error": null
   }
  }
 }

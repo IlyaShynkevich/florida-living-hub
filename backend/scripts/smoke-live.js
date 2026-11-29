@@ -1,7 +1,7 @@
 /**
  * Live smoke test: calls the REAL free APIs once and checks the answers parse.
  *   node scripts/smoke-live.js
- * Costs: 2 Open-Meteo calls (17 locations each), ~51 small NWS calls.
+ * Costs: 2 Open-Meteo calls (17 locations each), ~51 small NWS calls, 1 FWC call.
  * Exits non-zero if NWS alerts or the NWS backup fail. An Open-Meteo 429 is
  * reported but not fatal: on shared IPs (CI runners, Render) the free daily
  * quota may already be used up by others – that is exactly what the backup is for.
@@ -13,6 +13,7 @@ const beaches = require("../src/data/beaches");
 const weather = require("../src/services/weatherService");
 const nwsBackup = require("../src/services/nwsWeather");
 const alerts = require("../src/services/alertsService");
+const redTide = require("../src/services/redTideService");
 
 (async () => {
   let failed = false;
@@ -23,6 +24,21 @@ const alerts = require("../src/services/alertsService");
     `NWS alerts: ${a.status}, ${a.beachesFetched}/${beaches.length} beaches, failing: ${a.beachesFailing.join(", ") || "none"}`
   );
   if (a.beachesFetched !== beaches.length) failed = true;
+
+  // FWC red tide samples: the query must work and the rows must parse.
+  await redTide.refresh();
+  const r = redTide.getStatus();
+  console.log(
+    `FWC red tide: ${r.status}, ${r.samples} sample(s) in the last ${r.windowDays} days${r.error ? ` – ${r.error.message}` : ""}`
+  );
+  if (r.status !== "live") failed = true;
+  for (const beach of beaches) {
+    const t = redTide.getBeachRedTide(beach.id);
+    console.log(
+      `  ${beach.id}: ${t.status}${t.level ? ` ${t.level} (${t.maxCellsPerLiter} cells/L, ${t.sampledAt.slice(0, 10)}, ${t.location})` : ""}`
+    );
+  }
+  redTide.stop();
 
   await nwsBackup.refresh();
   const b = nwsBackup.getStatus();
