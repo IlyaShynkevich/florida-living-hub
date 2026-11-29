@@ -36,7 +36,8 @@ test("every beach has the fields the frontend renders", () => {
     for (const f of ["bestFor", "nearbyFoodIdeas", "nearbyActivityIdeas", "tips"]) {
       assert.ok(Array.isArray(b[f]) && b[f].length > 0, `${b.id}.${f}`);
     }
-    assert.ok(["None", "Low", "Medium", "High"].includes(b.redTideStatus), `${b.id}.redTideStatus`);
+    // Red tide is live from FWC now: no hardcoded demo value may remain.
+    assert.equal(b.redTideStatus, undefined, `${b.id} still has a demo redTideStatus`);
   }
 });
 
