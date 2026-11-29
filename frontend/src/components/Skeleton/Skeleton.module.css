@@ -1,0 +1,90 @@
+/* Grey placeholder blocks shaped like the content that is loading. */
+.block {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, #e9e2d6 0%, #f4efe7 50%, #e9e2d6 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.dark {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation: none;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding-bottom: 1.25rem;
+}
+
+.cardImage {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.cardLine {
+  height: 0.9rem;
+  margin: 0 1.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.page {
+  /* At least a screen tall, so the footer stays below the fold while loading
+     and does not jump when the real content arrives. */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(var(--maxw), 100% - 2 * var(--gutter));
+  margin: 2rem auto 4rem;
+}
+
+.title {
+  height: 2.4rem;
+  width: min(420px, 80%);
+}
+
+.line {
+  height: 1rem;
+}
+
+.hero {
+  height: clamp(200px, 40vw, 360px);
+  border-radius: var(--radius);
+}
+
+.gridWrap {
+  min-height: 100vh;
+}

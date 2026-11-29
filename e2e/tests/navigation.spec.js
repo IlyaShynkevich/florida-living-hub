@@ -38,6 +38,8 @@ test("phone bottom tab bar is visible and works", async ({ page, isMobile }) => 
 test("phone tab bar does not cover the footer", async ({ page, isMobile }) => {
   test.skip(!isMobile, "phones only");
   await page.goto("/contact");
+  // Pages load on demand: wait for the real page, not its placeholder.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Contact us");
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   const copy = page.getByText(/© \d{4} Florida Living Hub/);
   const bar = await page.getByRole("navigation", { name: "Main navigation" }).boundingBox();

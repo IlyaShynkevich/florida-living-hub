@@ -1,4 +1,5 @@
 const express = require("express");
+const compression = require("compression");
 const beachRoutes = require("./routes/beaches");
 const utilityRoutes = require("./routes/utility");
 const errorHandler = require("./middleware/errorHandler");
@@ -14,6 +15,10 @@ function createApp({ allowedOrigins, isProduction, rateLimits = true }) {
   const app = express();
 
   applySecurity(app, { allowedOrigins, isProduction, rateLimits });
+
+  // gzip responses: the beach list shrinks from about 100 KB to about 13 KB,
+  // which matters most on phones.
+  app.use(compression());
 
   // The only JSON body is the small calculator form; anything bigger is junk.
   app.use(express.json({ limit: "10kb" }));

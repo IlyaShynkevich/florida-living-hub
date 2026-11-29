@@ -1,7 +1,16 @@
 import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/fraunces/opsz.css'
 import './styles/global.css'
+import { fetchLiveBeaches } from './data/beachStore'
+
+// Pages that show beaches start loading them right now, before React has
+// even drawn the page. The page picks up the same request when it mounts.
+if (/^\/(beach-finder\/?)?$/.test(window.location.pathname)) {
+  fetchLiveBeaches().catch(() => {})
+}
 
 // iOS Safari only applies :active styles while a touch is down if the document
 // has a touchstart listener. Without this, every :active rule in the app is

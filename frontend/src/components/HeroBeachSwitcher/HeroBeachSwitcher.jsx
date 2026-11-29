@@ -1,7 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import StatusBadge from '../StatusBadge/StatusBadge'
-import { apiUrl } from '../../config/api'
+import useBeaches from '../../hooks/useBeaches'
+import BeachImage from '../BeachImage/BeachImage'
+import SavedDataNote from '../SavedDataNote/SavedDataNote'
+import { SkeletonBlock } from '../Skeleton/Skeleton'
 import styles from './HeroBeachSwitcher.module.css'
 
 // When live weather isn't available the numbers come from a fallback – say which.
@@ -39,53 +42,25 @@ function formatStat(value, unit) {
 
 export default function HeroBeachSwitcher() {
   const [selected, setSelected] = useState(HERO_BEACHES[0].apiName)
-  const [beaches, setBeaches] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const { beaches, source, savedAt, refreshing, error, loading, retry } = useBeaches()
   const [failedImages, setFailedImages] = useState({})
-  const [attempt, setAttempt] = useState(0)
   const chipRefs = useRef([])
 
+  // A hero beach missing from the data is a bug: say so in the console.
   useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    setError(null)
-
-    const url = apiUrl('/api/beaches')
-    fetch(url)
-      .then((res) => {
-        if (!res.ok) throw new Error(`GET ${url} failed: ${res.status} ${res.statusText}`)
-        return res.json()
-      })
-      .then((json) => {
-        if (!Array.isArray(json.data)) {
-          throw new Error(`GET ${url} returned no data array`)
-        }
-        if (cancelled) return
-        const missing = HERO_BEACHES.filter((b) => !json.data.some((d) => d.name === b.apiName))
-        for (const b of missing) {
-          console.error(
-            `[HeroBeachSwitcher] "${b.apiName}" is not in the GET /api/beaches response`
-          )
-        }
-        setBeaches(json.data)
-        setLoading(false)
-      })
-      .catch((err) => {
-        // The technical detail (URL, status code) goes to the console only;
-        // the card shows a plain message and a retry button.
-        console.error('[HeroBeachSwitcher] Could not load beaches:', err)
-        if (cancelled) return
-        setError(err)
-        setLoading(false)
-      })
-
-    return () => {
-      cancelled = true
+    if (!beaches) return
+    for (const b of HERO_BEACHES) {
+      if (!beaches.some((d) => d.name === b.apiName)) {
+        console.error(`[HeroBeachSwitcher] "${b.apiName}" is not in the GET /api/beaches response`)
+      }
     }
-  }, [attempt])
+  }, [beaches])
 
-  const retry = useCallback(() => setAttempt((n) => n + 1), [])
+  // The technical detail goes to the console only; the card shows a plain
+  // message and a retry button.
+  useEffect(() => {
+    if (error) console.error('[HeroBeachSwitcher] Could not load beaches:', error)
+  }, [error])
 
   const handleImageError = (beach) => {
     console.error(`[HeroBeachSwitcher] Photo failed to load for "${beach.name}": ${beach.imageUrl}`)
@@ -124,14 +99,21 @@ export default function HeroBeachSwitcher() {
 
   let card
   if (loading) {
+    // Same shape as the loaded card, so nothing jumps when data arrives.
     card = (
       <div className={styles.state} role="status">
-        <span className={styles.spinner} aria-hidden="true" />
+        <SkeletonBlock dark className={styles.skeletonPhoto} />
+        <SkeletonBlock dark className={styles.skeletonPill} />
+        <div className={styles.skeletonStats} aria-hidden="true">
+          <SkeletonBlock dark className={styles.skeletonStat} />
+          <SkeletonBlock dark className={styles.skeletonStat} />
+          <SkeletonBlock dark className={styles.skeletonStat} />
+        </div>
         <p className={styles.stateText}>Waking up the live data&hellip;</p>
         <p className={styles.stateHint}>The server can take up to a minute to start.</p>
       </div>
     )
-  } else if (error) {
+  } else if (!beaches) {
     card = (
       <div className={styles.state} role="alert">
         <p className={styles.stateText}>
@@ -177,10 +159,12 @@ export default function HeroBeachSwitcher() {
             <span className={styles.photoFallbackNote}>Photo unavailable</span>
           </div>
         ) : (
-          <img
+          <BeachImage
             className={styles.photo}
             src={beach.imageUrl}
+            sizes="(max-width: 900px) 100vw, 560px"
             alt={`${beach.name}, ${beach.cityOrArea}`}
+            fetchPriority="high"
             onError={() => handleImageError(beach)}
           />
         )}
@@ -196,6 +180,14 @@ export default function HeroBeachSwitcher() {
           </div>
 
           <div className={styles.bottom}>
+            <SavedDataNote
+              dark
+              source={source}
+              savedAt={savedAt}
+              refreshing={refreshing}
+              error={error}
+              onRetry={retry}
+            />
             {SOURCE_NOTE[beach.dataStatus] && (
               <p className={styles.sourceNote}>{SOURCE_NOTE[beach.dataStatus](beach)}</p>
             )}

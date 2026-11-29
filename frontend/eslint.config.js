@@ -35,7 +35,7 @@ export default [
     languageOptions: { globals: { ...globals.node, ...globals.vitest } },
   },
   {
-    files: ['vite.config.js', 'eslint.config.js'],
+    files: ['vite.config.js', 'eslint.config.js', 'scripts/**'],
     languageOptions: { globals: { ...globals.node } },
   },
   prettier,
