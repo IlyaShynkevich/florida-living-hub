@@ -49,18 +49,28 @@
 }
 .featureGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
   gap: var(--space-6);
 }
-.next {
-  margin-top: var(--space-8);
-  color: var(--text-mid);
+/* ============ Plan ============ */
+.roadmap {
+  background: linear-gradient(180deg, var(--cream) 0%, #efe6d5 100%);
+  border-top: 1px solid var(--sand-dark);
+  padding: var(--section-y) var(--gutter);
 }
-.next a {
-  color: var(--blue);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.roadmapInner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.roadmapInner > .sectionTitle {
+  margin-bottom: var(--space-3);
+}
+.sectionIntro {
+  max-width: var(--measure);
+  margin-bottom: var(--space-8);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--text-mid);
 }
 
 /* ============ Responsive ============ */

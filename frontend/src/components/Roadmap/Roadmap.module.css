@@ -1,0 +1,159 @@
+/* Phone: a vertical line on the left joins the three steps.
+   Laptop: the steps sit side by side and the line runs across the top. */
+.timeline {
+  --line: var(--sand-dark);
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.node::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 24px;
+  bottom: calc(-1 * var(--space-6));
+  width: 2px;
+  background: repeating-linear-gradient(var(--line) 0 6px, transparent 6px 12px);
+}
+.node:last-child::before {
+  display: none;
+}
+
+.marker {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  margin-top: var(--space-4);
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--sand-dark);
+}
+
+@media (min-width: 900px) {
+  .timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .node {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 20px auto;
+  }
+  .node::before {
+    left: 24px;
+    right: calc(-1 * var(--space-6));
+    top: 9px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+  }
+  .marker {
+    margin: 0 0 0 4px;
+  }
+}
+
+.card {
+  height: 100%;
+  background: var(--white);
+  border: 1px solid rgba(11, 48, 87, 0.08);
+  border-top: 4px solid var(--tone, var(--sand-dark));
+  border-radius: var(--radius);
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  box-shadow: var(--shadow);
+}
+
+.phaseRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-1);
+}
+.phase {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--tone-text, var(--text-mid));
+}
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--text-mid);
+}
+.state::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone, var(--sand-dark));
+}
+
+.heading {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+  margin-bottom: var(--space-3);
+  letter-spacing: -0.01em;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.list li {
+  position: relative;
+  padding-left: var(--space-5);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--text-mid);
+}
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone, var(--text-light));
+}
+
+/* One color per step: green is live, coral is being built, sand is later. */
+.now {
+  --tone: var(--green);
+  --tone-text: var(--green);
+}
+.now .marker {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px var(--green-light);
+}
+.next {
+  --tone: var(--coral);
+  --tone-text: var(--coral-strong);
+}
+.next .marker {
+  border-color: var(--coral);
+}
+.later {
+  --tone: var(--teal);
+  --tone-text: var(--teal);
+}
+.later .marker {
+  border-color: var(--teal);
+}
+.later .card {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+}

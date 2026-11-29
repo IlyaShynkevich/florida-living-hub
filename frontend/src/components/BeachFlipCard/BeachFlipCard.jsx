@@ -5,6 +5,7 @@ import StatusBadge from '../StatusBadge/StatusBadge'
 import BeachScore from '../BeachScore/BeachScore'
 import FavoriteButton from '../FavoriteButton/FavoriteButton'
 import { redTideView } from '../../utils/redTide'
+import { CheckIcon, InfoIcon, ParkingIcon } from '../Icons/Icons'
 import styles from './BeachFlipCard.module.css'
 
 const riskColor = { Low: styles.riskLow, Moderate: styles.riskMod, High: styles.riskHigh }
@@ -107,9 +108,15 @@ export default function BeachFlipCard({ beach }) {
 
             <div className={styles.meta}>
               <span className={styles.metaItem}>
+                {beach.familyFriendly ? (
+                  <CheckIcon size={16} className={`${styles.metaIcon} ${styles.iconGood}`} />
+                ) : (
+                  <InfoIcon size={16} className={`${styles.metaIcon} ${styles.iconCaution}`} />
+                )}
                 {beach.familyFriendly ? 'Family-friendly' : 'Check suitability'}
               </span>
               <span className={styles.metaItem}>
+                <ParkingIcon size={16} className={`${styles.metaIcon} ${styles.iconParking}`} />
                 <span className={styles.parkingText}>
                   <span className={styles.metaLabel}>Parking:</span> {beach.parkingNotes}
                 </span>

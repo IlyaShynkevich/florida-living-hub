@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
 import FeatureCard from '../components/FeatureCard/FeatureCard'
 import HeroBeachSwitcher from '../components/HeroBeachSwitcher/HeroBeachSwitcher'
+import Roadmap from '../components/Roadmap/Roadmap'
+import { BoltIcon, CompareIcon, MapPinIcon, SearchBeachIcon } from '../components/Icons/Icons'
 import styles from './HomePage.module.css'
 
-// Each card goes to a different page. Three choices, each named for what you
+// Each card goes to a different page. Four choices, each named for what you
 // get there, so the home page is a map of the site and not a feature list.
 const features = [
   {
@@ -12,6 +13,16 @@ const features = [
       "All 17 Gulf Coast beaches with today's flag, weather, UV, rip current alerts and parking notes.",
     action: 'Open Beach Finder',
     to: '/beach-finder',
+    icon: SearchBeachIcon,
+    tone: 'aqua',
+  },
+  {
+    title: 'Beach map',
+    description: 'Every beach on one map with today’s flag, so you can see what is close to you.',
+    action: 'Open the map',
+    to: '/map',
+    icon: MapPinIcon,
+    tone: 'teal',
   },
   {
     title: 'Compare beaches',
@@ -19,6 +30,8 @@ const features = [
       'Put two or three beaches side by side. Green and red show which one is better today, row by row.',
     action: 'Compare beaches',
     to: '/compare',
+    icon: CompareIcon,
+    tone: 'coral',
   },
   {
     title: 'Utility costs',
@@ -26,6 +39,8 @@ const features = [
       'Estimate monthly electricity, water and internet bills for Florida cities. Demo estimates for now.',
     action: 'Estimate costs',
     to: '/calculator',
+    icon: BoltIcon,
+    tone: 'sun',
   },
 ]
 
@@ -59,10 +74,20 @@ export default function HomePage() {
             <FeatureCard key={f.to} {...f} />
           ))}
         </div>
-        <p className={styles.next}>
-          Coming next: East Coast and South Florida beaches.{' '}
-          <Link to="/about#roadmap">See the plan</Link>
-        </p>
+      </section>
+
+      {/* ---------- The plan, full width ---------- */}
+      <section className={styles.roadmap} aria-labelledby="home-plan-title">
+        <div className={styles.roadmapInner}>
+          <h2 id="home-plan-title" className={styles.sectionTitle}>
+            Where this is headed
+          </h2>
+          <p className={styles.sectionIntro}>
+            We start at the beach and grow into a guide to Florida living. Here is what works today
+            and what comes next.
+          </p>
+          <Roadmap />
+        </div>
       </section>
     </div>
   )

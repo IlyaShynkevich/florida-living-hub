@@ -32,63 +32,11 @@
   margin-bottom: var(--space-4);
 }
 
-/* ---- The plan: three columns on a laptop, stacked on a phone ---- */
+/* ---- The plan (timeline styles live in Roadmap) ---- */
 .planSection {
   margin-bottom: var(--space-12);
   scroll-margin-top: calc(64px + var(--space-6));
 }
-.plan {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-}
-@media (min-width: 1024px) {
-  .plan {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.step {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: var(--space-6);
-  box-shadow: var(--shadow);
-  border: 1px solid rgba(11, 48, 87, 0.06);
-}
-/* Not built yet: same card, no lift, so it reads as further away */
-.later {
-  background: transparent;
-  box-shadow: none;
-  border: 1px solid var(--sand-dark);
-}
-
-.stepTitle {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--blue-dark);
-  margin-bottom: var(--space-3);
-}
-
-.step ul {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-.step li {
-  position: relative;
-  padding-left: var(--space-4);
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--text-mid);
-}
-.step li::before {
-  content: '–';
-  position: absolute;
-  left: 0;
-  color: var(--text-light);
-}
-
 /* ---- Data notice ---- */
 .section p {
   max-width: var(--measure);

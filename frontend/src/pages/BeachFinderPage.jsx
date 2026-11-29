@@ -7,6 +7,7 @@ import { SkeletonCardGrid } from '../components/Skeleton/Skeleton'
 import SavedDataNote from '../components/SavedDataNote/SavedDataNote'
 import ErrorState from '../components/ErrorState/ErrorState'
 import SafetyDisclaimer from '../components/SafetyDisclaimer/SafetyDisclaimer'
+import { CompareIcon, MapPinIcon } from '../components/Icons/Icons'
 import styles from './BeachFinderPage.module.css'
 
 const REGION_GROUPS = [
@@ -51,10 +52,12 @@ export default function BeachFinderPage() {
           go, yellow for caution, red to stay out. Tap a card to see its conditions.
         </p>
         <div className={styles.headerLinks}>
-          <Link to="/map" className={styles.compareLink}>
+          <Link to="/map" className={`${styles.compareLink} ${styles.mapBtn}`}>
+            <MapPinIcon />
             See all beaches on a map
           </Link>
-          <Link to="/compare" className={styles.compareLink}>
+          <Link to="/compare" className={`${styles.compareLink} ${styles.compareBtn}`}>
+            <CompareIcon />
             Compare beaches side by side
           </Link>
         </div>

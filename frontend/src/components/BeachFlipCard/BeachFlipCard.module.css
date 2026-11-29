@@ -159,6 +159,19 @@
   font-size: 0.8rem;
   color: var(--text-mid);
 }
+.metaIcon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.iconGood {
+  color: var(--green);
+}
+.iconCaution {
+  color: var(--amber-text);
+}
+.iconParking {
+  color: var(--blue);
+}
 .metaLabel {
   font-weight: 600;
   color: var(--text-mid);

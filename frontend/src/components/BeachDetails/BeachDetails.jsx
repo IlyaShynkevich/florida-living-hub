@@ -203,11 +203,6 @@ export default function BeachDetails({ beach, notice = null }) {
             </section>
           )}
 
-          <NearbySection
-            foodIdeas={beach.nearbyFoodIdeas}
-            activityIdeas={beach.nearbyActivityIdeas}
-          />
-
           {beach.tips && beach.tips.length > 0 && (
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>Local tips</h2>
@@ -221,6 +216,16 @@ export default function BeachDetails({ beach, notice = null }) {
 
           <OfficialSources sources={beach.officialSources} />
         </div>
+      </div>
+
+      {/* Nearby ideas run full width under both columns. That keeps the side
+          column about as tall as the main one, so neither leaves a big empty
+          gap, even when a live section like the timeline is missing. */}
+      <div className={styles.extras}>
+        <NearbySection
+          foodIdeas={beach.nearbyFoodIdeas}
+          activityIdeas={beach.nearbyActivityIdeas}
+        />
       </div>
 
       <section className={`${styles.section} ${styles.disclaimerSection}`}>

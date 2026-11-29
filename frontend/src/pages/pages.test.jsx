@@ -95,17 +95,21 @@ describe('BeachDetailPage', () => {
 })
 
 describe('HomePage', () => {
-  it('links to each part of the site and to the plan', async () => {
+  it('links to each part of the site and shows the plan', async () => {
     mockApi()
     renderAt(<HomePage />)
     expect(
       screen.getByRole('heading', { level: 2, name: 'What you can do here' })
     ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Where this is headed' })
+    ).toBeInTheDocument()
+    expect(screen.getAllByText('Live now').length).toBeGreaterThan(0)
     for (const [name, href] of [
       [/Open Beach Finder/, '/beach-finder'],
       [/Compare beaches/, '/compare'],
       [/Estimate costs/, '/calculator'],
-      ['See the plan', '/about#roadmap'],
+      [/Open the map/, '/map'],
     ])
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', href)
     await screen.findByAltText(/Siesta Key Beach/)

@@ -24,6 +24,12 @@
   }
 }
 
+/* Full-width row under both columns (Nearby). The doubled class beats the
+   card's own bottom margin from its module. */
+.extras.extras > * {
+  margin: 0 0 var(--card-gap);
+}
+
 .topBar {
   display: flex;
   align-items: center;
