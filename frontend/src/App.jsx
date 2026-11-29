@@ -17,6 +17,7 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
 const TermsPage = lazy(() => import('./pages/TermsPage'))
 const SafetyPage = lazy(() => import('./pages/SafetyPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
+const CompareBeachesPage = lazy(() => import('./pages/CompareBeachesPage'))
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
               {/* /beaches consolidated into /beach-finder – redirect so old links keep working */}
               <Route path="/beaches" element={<Navigate to="/beach-finder" replace />} />
               <Route path="/beaches/:id" element={<BeachDetailPage />} />
+              <Route path="/compare" element={<CompareBeachesPage />} />
               <Route path="/calculator" element={<UtilityCalculatorPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />

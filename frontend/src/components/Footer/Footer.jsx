@@ -25,6 +25,7 @@ export default function Footer() {
         <p className={styles.beta}>Beach Day Planner – Gulf Coast Beta</p>
         <nav className={styles.links} aria-label="Footer navigation">
           <Link to="/beach-finder">Beach Finder</Link>
+          <Link to="/compare">Compare Beaches</Link>
           <Link to="/calculator">Utility Calculator</Link>
           <Link to="/about">About</Link>
           <a href="/about#roadmap">Roadmap</a>

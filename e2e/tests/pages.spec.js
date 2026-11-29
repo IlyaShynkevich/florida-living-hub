@@ -6,6 +6,7 @@ const PAGES = [
   { path: "/", h1: "Is your beach good today?" },
   { path: "/beach-finder", h1: "Beach Finder" },
   { path: "/beaches/siesta-key", h1: "Siesta Key Beach" },
+  { path: "/compare?beaches=siesta-key,lido-key,clearwater-beach", h1: "Compare beaches" },
   { path: "/calculator", h1: "Florida Utility Cost Calculator" },
   { path: "/about", h1: "A calm, honest guide to the Gulf Coast" },
   { path: "/privacy", h1: "Privacy Policy" },
