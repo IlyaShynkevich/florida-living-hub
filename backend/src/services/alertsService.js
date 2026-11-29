@@ -86,7 +86,8 @@ function normalizeAlert(feature) {
 }
 
 const RIP_RE = /rip current/i;
-const HIGH_RIP_RE = /high (risk of )?rip current|rip current risk[^.]{0,20}high|dangerous rip current/i;
+const HIGH_RIP_RE =
+  /high (risk of )?rip current|rip current risk[^.]{0,20}high|dangerous rip current/i;
 
 /** Is this alert about rip currents / surf rather than general weather? */
 function isBeachHazardAlert(alert) {
@@ -101,14 +102,18 @@ function isBeachHazardAlert(alert) {
 function deriveRipCurrent(alerts) {
   const text = (a) => `${a.headline || ""}\n${a.description || ""}`;
   const ripAlerts = alerts.filter(
-    (a) => a.event === "Rip Current Statement" || (a.event === "Beach Hazards Statement" && RIP_RE.test(text(a)))
+    (a) =>
+      a.event === "Rip Current Statement" ||
+      (a.event === "Beach Hazards Statement" && RIP_RE.test(text(a)))
   );
   if (ripAlerts.length === 0) {
     return { status: "no-alert", risk: null, alertEvent: null, until: null };
   }
   // A Rip Current Statement is only issued for HIGH risk. A Beach Hazards
   // Statement counts as high when its text says so, otherwise moderate.
-  const high = ripAlerts.find((a) => a.event === "Rip Current Statement" || HIGH_RIP_RE.test(text(a)));
+  const high = ripAlerts.find(
+    (a) => a.event === "Rip Current Statement" || HIGH_RIP_RE.test(text(a))
+  );
   const chosen = high || ripAlerts[0];
   return {
     status: "alert",
@@ -227,7 +232,8 @@ function getStatus() {
   const fetched = byBeach.size;
   let status;
   if (fetched === 0) status = "unavailable";
-  else if (failing.length > 0 || (lastRunAt && Date.now() - lastRunAt.getTime() > STALE_AFTER_MS)) status = "stale";
+  else if (failing.length > 0 || (lastRunAt && Date.now() - lastRunAt.getTime() > STALE_AFTER_MS))
+    status = "stale";
   else status = "live";
   return {
     status,

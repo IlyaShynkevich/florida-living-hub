@@ -7,7 +7,8 @@ import styles from './HeroBeachSwitcher.module.css'
 // When live weather isn't available the numbers come from a fallback – say which.
 const SOURCE_NOTE = {
   'backup-weather': () => 'Live · National Weather Service',
-  'last-known': (b) => `Last reading, ${b.weatherAgeMinutes >= 90 ? `${Math.round(b.weatherAgeMinutes / 60)} h` : `${b.weatherAgeMinutes} min`} ago`,
+  'last-known': (b) =>
+    `Last reading, ${b.weatherAgeMinutes >= 90 ? `${Math.round(b.weatherAgeMinutes / 60)} h` : `${b.weatherAgeMinutes} min`} ago`,
   typical: (b) => `Typical for ${b.typicalMonth} – live weather paused`,
 }
 
@@ -63,7 +64,9 @@ export default function HeroBeachSwitcher() {
         if (cancelled) return
         const missing = HERO_BEACHES.filter((b) => !json.data.some((d) => d.name === b.apiName))
         for (const b of missing) {
-          console.error(`[HeroBeachSwitcher] "${b.apiName}" is not in the GET /api/beaches response`)
+          console.error(
+            `[HeroBeachSwitcher] "${b.apiName}" is not in the GET /api/beaches response`
+          )
         }
         setBeaches(json.data)
         setLoading(false)
@@ -77,7 +80,9 @@ export default function HeroBeachSwitcher() {
         setLoading(false)
       })
 
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+    }
   }, [attempt])
 
   const retry = useCallback(() => setAttempt((n) => n + 1), [])
@@ -129,30 +134,40 @@ export default function HeroBeachSwitcher() {
   } else if (error) {
     card = (
       <div className={styles.state} role="alert">
-        <p className={styles.stateText}>Live data is unavailable right now. Try again in a moment.</p>
-        <button type="button" className={styles.retry} onClick={retry}>Try again</button>
+        <p className={styles.stateText}>
+          Live data is unavailable right now. Try again in a moment.
+        </p>
+        <button type="button" className={styles.retry} onClick={retry}>
+          Try again
+        </button>
       </div>
     )
   } else if (!beach) {
     card = (
       <div className={styles.state} role="alert">
         <p className={styles.stateText}>{selectedChip.label} is missing from the live data</p>
-        <p className={styles.stateHint}>The server did not return a beach named &ldquo;{selected}&rdquo;.</p>
+        <p className={styles.stateHint}>
+          The server did not return a beach named &ldquo;{selected}&rdquo;.
+        </p>
       </div>
     )
   } else {
     // The NWS source has no water temperature or UV, so show what it does have.
-    const stats = beach.dataStatus === 'backup-weather'
-      ? [
-          { label: 'Air temp', value: formatStat(beach.airTemperature, '°F') },
-          { label: 'Wind', value: formatStat(beach.windSpeed, ' mph') },
-          { label: 'Rain chance', value: formatStat(beach.today?.rainOutlook?.maxChanceRestOfDay, '%') },
-        ]
-      : [
-          { label: 'Water temp', value: formatStat(beach.waterTemperature, '°F') },
-          { label: 'Wind', value: formatStat(beach.windSpeed, ' mph') },
-          { label: 'UV', value: formatStat(beach.uvIndex, '') },
-        ]
+    const stats =
+      beach.dataStatus === 'backup-weather'
+        ? [
+            { label: 'Air temp', value: formatStat(beach.airTemperature, '°F') },
+            { label: 'Wind', value: formatStat(beach.windSpeed, ' mph') },
+            {
+              label: 'Rain chance',
+              value: formatStat(beach.today?.rainOutlook?.maxChanceRestOfDay, '%'),
+            },
+          ]
+        : [
+            { label: 'Water temp', value: formatStat(beach.waterTemperature, '°F') },
+            { label: 'Wind', value: formatStat(beach.windSpeed, ' mph') },
+            { label: 'UV', value: formatStat(beach.uvIndex, '') },
+          ]
     card = (
       // key restarts the fade each time the beach changes.
       <div key={beach.id} className={styles.beachView}>
@@ -181,21 +196,21 @@ export default function HeroBeachSwitcher() {
           </div>
 
           <div className={styles.bottom}>
-          {SOURCE_NOTE[beach.dataStatus] && (
-            <p className={styles.sourceNote}>{SOURCE_NOTE[beach.dataStatus](beach)}</p>
-          )}
-          <ul className={styles.stats}>
-            {stats.map((s) => (
-              <li key={s.label} className={styles.stat}>
-                <span className={styles.statLabel}>{s.label}</span>
-                {s.value === null ? (
-                  <span className={styles.statMissing}>Not available</span>
-                ) : (
-                  <span className={`${styles.statValue} tnum`}>{s.value}</span>
-                )}
-              </li>
-            ))}
-          </ul>
+            {SOURCE_NOTE[beach.dataStatus] && (
+              <p className={styles.sourceNote}>{SOURCE_NOTE[beach.dataStatus](beach)}</p>
+            )}
+            <ul className={styles.stats}>
+              {stats.map((s) => (
+                <li key={s.label} className={styles.stat}>
+                  <span className={styles.statLabel}>{s.label}</span>
+                  {s.value === null ? (
+                    <span className={styles.statMissing}>Not available</span>
+                  ) : (
+                    <span className={`${styles.statValue} tnum`}>{s.value}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
@@ -209,12 +224,16 @@ export default function HeroBeachSwitcher() {
         <p className={styles.lead}>{HERO_LEAD}</p>
 
         <div className={styles.picker}>
-          <span className={styles.pickerLabel} id="hero-beach-label">Choose a beach</span>
+          <span className={styles.pickerLabel} id="hero-beach-label">
+            Choose a beach
+          </span>
           <div className={styles.chips} role="group" aria-labelledby="hero-beach-label">
             {HERO_BEACHES.map((b, i) => (
               <button
                 key={b.apiName}
-                ref={(el) => { chipRefs.current[i] = el }}
+                ref={(el) => {
+                  chipRefs.current[i] = el
+                }}
                 type="button"
                 className={styles.chip}
                 aria-pressed={selected === b.apiName}
@@ -234,7 +253,9 @@ export default function HeroBeachSwitcher() {
           </div>
         </div>
 
-        <Link to="/beach-finder" className={styles.cta}>See all 17 beaches</Link>
+        <Link to="/beach-finder" className={styles.cta}>
+          See all 17 beaches
+        </Link>
       </div>
 
       <div className={styles.card}>{card}</div>

@@ -12,7 +12,10 @@ describe('HeroBeachSwitcher', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(HERO_HEADLINE)
     expect(screen.getByRole('status')).toHaveTextContent(/Waking up/)
     expect(await screen.findByAltText(/Siesta Key Beach/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Siesta Key' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Siesta Key' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
     expect(screen.getByRole('img', { name: 'Beach flag status: Caution' })).toBeInTheDocument()
     expect(screen.getByText('Water temp')).toBeInTheDocument()
   })
@@ -24,8 +27,14 @@ describe('HeroBeachSwitcher', () => {
     await screen.findByAltText(/Siesta Key Beach/)
     await user.click(screen.getByRole('button', { name: 'Clearwater Beach' }))
     expect(screen.getByAltText(/Clearwater Beach/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Clearwater Beach' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: 'Siesta Key' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'Clearwater Beach' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
+    expect(screen.getByRole('button', { name: 'Siesta Key' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    )
   })
 
   it('moves focus between chips with arrow keys', async () => {
@@ -64,7 +73,9 @@ describe('HeroBeachSwitcher', () => {
     const data = fixture.data.map((b) =>
       b.name === 'Siesta Key Beach' ? { ...b, dataStatus: 'backup-weather', uvIndex: null } : b
     )
-    mockApi((url) => (url.endsWith('/api/beaches') ? jsonResponse({ ...fixture, data }) : undefined))
+    mockApi((url) =>
+      url.endsWith('/api/beaches') ? jsonResponse({ ...fixture, data }) : undefined
+    )
     renderAt(<HeroBeachSwitcher />)
     expect(await screen.findByText('Live · National Weather Service')).toBeInTheDocument()
     expect(screen.getByText('Rain chance')).toBeInTheDocument()
@@ -74,7 +85,10 @@ describe('HeroBeachSwitcher', () => {
   it('links to all 17 beaches', () => {
     mockApi()
     renderAt(<HeroBeachSwitcher />)
-    expect(screen.getByRole('link', { name: 'See all 17 beaches' })).toHaveAttribute('href', '/beach-finder')
+    expect(screen.getByRole('link', { name: 'See all 17 beaches' })).toHaveAttribute(
+      'href',
+      '/beach-finder'
+    )
     return waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument())
   })
 })

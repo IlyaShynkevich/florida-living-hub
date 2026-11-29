@@ -19,13 +19,15 @@ export default function BeachDetails({ beach }) {
     parkingDifficulty === 'Difficult'
       ? 'Parking fills early, especially on weekends and holidays. Arriving before mid-morning is strongly recommended. Consider rideshare or local transit if available.'
       : parkingDifficulty === 'Moderate'
-      ? 'Parking can fill on busy weekends and holidays. Arriving before mid-morning is a good idea.'
-      : 'Parking is generally easier here than at busier beaches, though arriving earlier always gives more options.'
+        ? 'Parking can fill on busy weekends and holidays. Arriving before mid-morning is a good idea.'
+        : 'Parking is generally easier here than at busier beaches, though arriving earlier always gives more options.'
 
   const difficultyStyle =
-    parkingDifficulty === 'Difficult' ? 'riskHigh'
-    : parkingDifficulty === 'Moderate' ? 'riskModerate'
-    : 'riskLow'
+    parkingDifficulty === 'Difficult'
+      ? 'riskHigh'
+      : parkingDifficulty === 'Moderate'
+        ? 'riskModerate'
+        : 'riskLow'
 
   const rec = beach.recommendation
   const rip = beach.ripCurrent || {}
@@ -39,7 +41,9 @@ export default function BeachDetails({ beach }) {
 
       <div className={styles.hero}>
         <div>
-          <span className="eyebrow">{beach.cityOrArea} &middot; {beach.region}</span>
+          <span className="eyebrow">
+            {beach.cityOrArea} &middot; {beach.region}
+          </span>
           <h1 className={styles.name}>{beach.name}</h1>
           <p className={styles.description}>{beach.shortDescription}</p>
         </div>
@@ -67,26 +71,34 @@ export default function BeachDetails({ beach }) {
             {rec.score != null && <span className={styles.recScoreOf}>/100</span>}
           </div>
           <div className={styles.recMain}>
-            <span className={`${styles.recLabelBadge} ${styles[`badge${rec.label}`]}`}>{rec.label}</span>
+            <span className={`${styles.recLabelBadge} ${styles[`badge${rec.label}`]}`}>
+              {rec.label}
+            </span>
             <p className={styles.recExplanation}>{rec.explanation}</p>
           </div>
         </div>
 
         {rec.warnings.length > 0 && (
           <ul className={styles.recWarnings}>
-            {rec.warnings.map((w, i) => <li key={i}>{w}</li>)}
+            {rec.warnings.map((w, i) => (
+              <li key={i}>{w}</li>
+            ))}
           </ul>
         )}
 
         {rec.positives.length > 0 && (
           <ul className={styles.recPositives}>
-            {rec.positives.map((p, i) => <li key={i}>{p}</li>)}
+            {rec.positives.map((p, i) => (
+              <li key={i}>{p}</li>
+            ))}
           </ul>
         )}
 
         <p className={styles.recFooter}>
-          This score combines live weather and waves from Open-Meteo, live National Weather Service alerts
-          (including rip current statements), and a <strong>demo</strong> red tide value. It is decision-support information – not a safety guarantee. Always check official local warnings before swimming and follow posted beach flags.
+          This score combines live weather and waves from Open-Meteo, live National Weather Service
+          alerts (including rip current statements), and a <strong>demo</strong> red tide value. It
+          is decision-support information – not a safety guarantee. Always check official local
+          warnings before swimming and follow posted beach flags.
         </p>
       </section>
 
@@ -114,11 +126,26 @@ export default function BeachDetails({ beach }) {
             </span>
           </div>
           <ul className={styles.detailList}>
-            <li><span>Condition</span><strong>{beach.weatherCondition ?? '–'}</strong></li>
-            <li><span>Air Temperature</span><strong>{beach.airTemperature ?? '–'}°F</strong></li>
-            <li><span>Water Temperature</span><strong>{beach.waterTemperature ?? '–'}°F</strong></li>
-            <li><span>Wind Speed</span><strong>{beach.windSpeed ?? '–'} mph</strong></li>
-            <li><span>UV Index</span><strong>{beach.uvIndex ?? '–'}</strong></li>
+            <li>
+              <span>Condition</span>
+              <strong>{beach.weatherCondition ?? '–'}</strong>
+            </li>
+            <li>
+              <span>Air Temperature</span>
+              <strong>{beach.airTemperature ?? '–'}°F</strong>
+            </li>
+            <li>
+              <span>Water Temperature</span>
+              <strong>{beach.waterTemperature ?? '–'}°F</strong>
+            </li>
+            <li>
+              <span>Wind Speed</span>
+              <strong>{beach.windSpeed ?? '–'} mph</strong>
+            </li>
+            <li>
+              <span>UV Index</span>
+              <strong>{beach.uvIndex ?? '–'}</strong>
+            </li>
           </ul>
           {beach.liveDataError && (
             <div className={styles.cautionBox} role="alert">
@@ -140,21 +167,33 @@ export default function BeachDetails({ beach }) {
               <strong className={styles[ripClass]}>{rip.label ?? '–'}</strong>
             </li>
             <li>
-              <span>Red Tide <em className={styles.inlineDemo}>(demo)</em></span>
-              <strong className={styles[`tide${beach.redTideStatus}`]}>{beach.redTideStatus ?? '–'}</strong>
+              <span>
+                Red Tide <em className={styles.inlineDemo}>(demo)</em>
+              </span>
+              <strong className={styles[`tide${beach.redTideStatus}`]}>
+                {beach.redTideStatus ?? '–'}
+              </strong>
             </li>
           </ul>
           <p className={styles.sourceNote}>
-            {rip.status === 'alert' && <>NWS {rip.alertEvent} in effect{rip.until ? ` until ${formatBeachTime(rip.until)}` : ''}. </>}
-            {rip.status === 'no-alert' && <>No NWS rip current statement is active. That is not a guarantee of calm water – always check the flags. </>}
-            {rip.status === 'unavailable' && <>NWS alerts could not be reached. Check the beach flags before swimming. </>}
+            {rip.status === 'alert' && (
+              <>
+                NWS {rip.alertEvent} in effect
+                {rip.until ? ` until ${formatBeachTime(rip.until)}` : ''}.{' '}
+              </>
+            )}
+            {rip.status === 'no-alert' && (
+              <>
+                No NWS rip current statement is active. That is not a guarantee of calm water –
+                always check the flags.{' '}
+              </>
+            )}
+            {rip.status === 'unavailable' && (
+              <>NWS alerts could not be reached. Check the beach flags before swimming. </>
+            )}
             Red tide is demo data – see FWC under “Check before you go”.
           </p>
-          {beach.cautionNotes && (
-            <div className={styles.cautionBox}>
-              ⚠️ {beach.cautionNotes}
-            </div>
-          )}
+          {beach.cautionNotes && <div className={styles.cautionBox}>⚠️ {beach.cautionNotes}</div>}
         </section>
       </div>
 
@@ -191,16 +230,15 @@ export default function BeachDetails({ beach }) {
           <h2 className={styles.sectionTitle}>Best For</h2>
           <div className={styles.tagList}>
             {beach.bestFor.map((tag) => (
-              <span key={tag} className={styles.tag}>{tag}</span>
+              <span key={tag} className={styles.tag}>
+                {tag}
+              </span>
             ))}
           </div>
         </section>
       )}
 
-      <NearbySection
-        foodIdeas={beach.nearbyFoodIdeas}
-        activityIdeas={beach.nearbyActivityIdeas}
-      />
+      <NearbySection foodIdeas={beach.nearbyFoodIdeas} activityIdeas={beach.nearbyActivityIdeas} />
 
       {beach.tips && beach.tips.length > 0 && (
         <section className={styles.section}>
@@ -219,10 +257,18 @@ export default function BeachDetails({ beach }) {
         <h2 className={`${styles.sectionTitle} ${styles.disclaimerTitle}`}>⚠️ Safety Disclaimer</h2>
         <p className={styles.disclaimerText}>
           Condition data on this page comes from two different places.{' '}
-          <strong>Air and water temperature, wind, UV, waves, tides, sunrise/sunset and rain chance are live</strong>,
-          from the Open-Meteo forecast and marine APIs
-          {beach.conditionsObservedAt ? ` (observation time ${beach.conditionsObservedAt.replace('T', ' ')} local)` : ''}.{' '}
-          <strong>Rip current and weather alerts are live from the National Weather Service.</strong>{' '}
+          <strong>
+            Air and water temperature, wind, UV, waves, tides, sunrise/sunset and rain chance are
+            live
+          </strong>
+          , from the Open-Meteo forecast and marine APIs
+          {beach.conditionsObservedAt
+            ? ` (observation time ${beach.conditionsObservedAt.replace('T', ' ')} local)`
+            : ''}
+          .{' '}
+          <strong>
+            Rip current and weather alerts are live from the National Weather Service.
+          </strong>{' '}
           <strong>Red tide status is demo / illustrative data</strong> – it is not connected to any
           live feed and does not reflect current real-world conditions.
         </p>
@@ -235,7 +281,9 @@ export default function BeachDetails({ beach }) {
           <li>Always check official local sources before swimming or visiting.</li>
           <li>Observe posted beach safety flags and follow lifeguard instructions.</li>
           <li>Red tide data shown here is demo data and is not accurate for today. Check FWC.</li>
-          <li>“No NWS warning” means no statement was issued – not that rip currents are absent.</li>
+          <li>
+            “No NWS warning” means no statement was issued – not that rip currents are absent.
+          </li>
           <li>Live weather is a forecast model output, not an on-site measurement.</li>
           <li>This page does not guarantee beach safety. Use your own judgment.</li>
         </ul>

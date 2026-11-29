@@ -4,7 +4,8 @@
  * User-Agent naming the app and a contact – set NWS_USER_AGENT in the env.
  */
 const USER_AGENT =
-  process.env.NWS_USER_AGENT || "FloridaLivingHub/1.0 (github.com/IlyaShynkevich/florida-living-hub)";
+  process.env.NWS_USER_AGENT ||
+  "FloridaLivingHub/1.0 (github.com/IlyaShynkevich/florida-living-hub)";
 const REQUEST_TIMEOUT_MS = Number(process.env.NWS_TIMEOUT_MS || 15000);
 
 async function fetchNwsJson(url, label = "NWS API") {

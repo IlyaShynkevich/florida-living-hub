@@ -12,7 +12,8 @@ export function calcBestTimeToGo({ uvIndex, heatRisk, weatherCondition }) {
   if (weatherCondition === 'Stormy') {
     return {
       window: 'Not recommended today',
-      reason: 'Stormy conditions are forecast. Lightning and strong surf make beach visits unsafe at any hour.',
+      reason:
+        'Stormy conditions are forecast. Lightning and strong surf make beach visits unsafe at any hour.',
       tip: 'Check the forecast again before heading out – Florida storms can clear quickly.',
       severity: 'avoid',
     }
@@ -21,16 +22,17 @@ export function calcBestTimeToGo({ uvIndex, heatRisk, weatherCondition }) {
   if (weatherCondition === 'Rainy') {
     return {
       window: 'Check for clearing',
-      reason: 'Rainy conditions are expected. If rain clears, late afternoon may offer a usable window.',
+      reason:
+        'Rainy conditions are expected. If rain clears, late afternoon may offer a usable window.',
       tip: 'Monitor local weather updates before going. Afternoon clearing is common in Florida.',
       severity: 'caution',
     }
   }
 
-  const extremeUV  = uvIndex >= 11
-  const highUV     = uvIndex >= 8
+  const extremeUV = uvIndex >= 11
+  const highUV = uvIndex >= 8
   const extremeHeat = effectiveHeatRisk === 'Extreme'
-  const highHeat    = effectiveHeatRisk === 'High'
+  const highHeat = effectiveHeatRisk === 'High'
 
   if (extremeUV || (highUV && extremeHeat)) {
     return {
@@ -44,7 +46,8 @@ export function calcBestTimeToGo({ uvIndex, heatRisk, weatherCondition }) {
   if (highUV && highHeat) {
     return {
       window: 'Morning or late afternoon',
-      reason: 'UV is high and temperatures are elevated. Midday (10 am – 4 pm) has the most intense sun and heat combined.',
+      reason:
+        'UV is high and temperatures are elevated. Midday (10 am – 4 pm) has the most intense sun and heat combined.',
       tip: 'If going midday, bring SPF 50+, a wide-brim hat, shade cover, and extra water. Take regular breaks.',
       severity: 'caution',
     }
@@ -62,7 +65,8 @@ export function calcBestTimeToGo({ uvIndex, heatRisk, weatherCondition }) {
   if (highHeat || extremeHeat) {
     return {
       window: 'Morning or evening',
-      reason: 'Heat builds significantly through the day. Mornings are cooler and more comfortable for extended beach time.',
+      reason:
+        'Heat builds significantly through the day. Mornings are cooler and more comfortable for extended beach time.',
       tip: 'Stay well hydrated. If visiting in the afternoon, plan frequent shade breaks and bring extra water.',
       severity: 'mild-caution',
     }

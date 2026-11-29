@@ -16,7 +16,9 @@ function json(body, status = 200) {
 function localHours(now, n) {
   const local = new Date(now.getTime() + OFFSET * 1000);
   const midnight = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate());
-  return Array.from({ length: n }, (_, i) => new Date(midnight + i * 3600e3).toISOString().slice(0, 16));
+  return Array.from({ length: n }, (_, i) =>
+    new Date(midnight + i * 3600e3).toISOString().slice(0, 16)
+  );
 }
 
 function localNow(now) {
@@ -28,7 +30,13 @@ function forecastPayload(now = new Date()) {
   const day = h[0].slice(0, 10);
   return beaches.map(() => ({
     utc_offset_seconds: OFFSET,
-    current: { time: localNow(now), temperature_2m: 78.4, wind_speed_10m: 7.2, uv_index: 4.6, weather_code: 1 },
+    current: {
+      time: localNow(now),
+      temperature_2m: 78.4,
+      wind_speed_10m: 7.2,
+      uv_index: 4.6,
+      weather_code: 1,
+    },
     daily: {
       time: [day],
       sunrise: [`${day}T07:02`],
@@ -48,7 +56,12 @@ function marinePayload(now = new Date()) {
   const levels = t.map((_, i) => 0.4 * Math.cos((2 * Math.PI * i) / 12.42));
   return beaches.map(() => ({
     utc_offset_seconds: OFFSET,
-    current: { time: localNow(now), sea_surface_temperature: 72.1, wave_height: 0.45, wave_period: 4.2 },
+    current: {
+      time: localNow(now),
+      sea_surface_temperature: 72.1,
+      wave_height: 0.45,
+      wave_period: 4.2,
+    },
     hourly: { time: t, sea_level_height_msl: levels },
   }));
 }
@@ -77,24 +90,35 @@ function ripAlert(now = new Date()) {
  *   ripAlertBeaches: ids that get an active Rip Current Statement
  *   openMeteoStatus: set to 429/500 to simulate an outage
  */
-function createFakeFetch({ ripAlertBeaches = ["siesta-key"], openMeteoStatus = 200, passthrough } = {}) {
+function createFakeFetch({
+  ripAlertBeaches = ["siesta-key"],
+  openMeteoStatus = 200,
+  passthrough,
+} = {}) {
   const calls = [];
   async function fakeFetch(url, opts) {
     const u = String(url);
     calls.push(u);
     const now = new Date();
     if (u.startsWith("https://api.open-meteo.com/")) {
-      return openMeteoStatus === 200 ? json(forecastPayload(now)) : json({ error: true, reason: "fake outage" }, openMeteoStatus);
+      return openMeteoStatus === 200
+        ? json(forecastPayload(now))
+        : json({ error: true, reason: "fake outage" }, openMeteoStatus);
     }
     if (u.startsWith("https://marine-api.open-meteo.com/")) {
-      return openMeteoStatus === 200 ? json(marinePayload(now)) : json({ error: true, reason: "fake outage" }, openMeteoStatus);
+      return openMeteoStatus === 200
+        ? json(marinePayload(now))
+        : json({ error: true, reason: "fake outage" }, openMeteoStatus);
     }
     if (u.startsWith("https://api.weather.gov/alerts/active")) {
       const point = new URL(u).searchParams.get("point");
-      const hit = beaches.find((b) => `${b.latitude},${b.longitude}` === point && ripAlertBeaches.includes(b.id));
+      const hit = beaches.find(
+        (b) => `${b.latitude},${b.longitude}` === point && ripAlertBeaches.includes(b.id)
+      );
       return json({ type: "FeatureCollection", features: hit ? [ripAlert(now)] : [] });
     }
-    if (u.startsWith("https://api.weather.gov/")) return json({ title: "Fake NWS forecast down" }, 503);
+    if (u.startsWith("https://api.weather.gov/"))
+      return json({ title: "Fake NWS forecast down" }, 503);
     if (passthrough && /^http:\/\/(127\.0\.0\.1|localhost)/.test(u)) return passthrough(url, opts);
     throw new Error(`fakeUpstream: unexpected request to ${u}`);
   }

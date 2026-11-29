@@ -18,7 +18,9 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <div className="app-wrapper">
-        <a className="skip-link" href="#main-content">Skip to main content</a>
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
         <Navbar />
         <main id="main-content" className="main-content">
           <Routes>

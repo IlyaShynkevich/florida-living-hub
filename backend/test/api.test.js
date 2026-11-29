@@ -97,7 +97,11 @@ test("CORS preflight is answered for the allowed origin only", async () => {
   const pre = (origin) =>
     realFetch(`${base}/api/utility-estimate`, {
       method: "OPTIONS",
-      headers: { Origin: origin, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type" },
+      headers: {
+        Origin: origin,
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type",
+      },
     });
   const ok = await pre(ORIGIN);
   assert.equal(ok.status, 204);
@@ -115,6 +119,10 @@ test("API responses carry rate limit headers", async () => {
 
 test("the backend only calls the upstreams it is supposed to", () => {
   for (const u of global.fetch.calls) {
-    assert.match(u, /^https:\/\/(api\.open-meteo\.com|marine-api\.open-meteo\.com|api\.weather\.gov)\//, u);
+    assert.match(
+      u,
+      /^https:\/\/(api\.open-meteo\.com|marine-api\.open-meteo\.com|api\.weather\.gov)\//,
+      u
+    );
   }
 });

@@ -113,6 +113,21 @@ The E2E run builds the frontend and starts it on port 4173, plus a mock backend 
 those ports first. Add `--headed` to watch the browser, or open the last report with
 `npx playwright show-report`.
 
+### Lint and format
+
+ESLint finds code mistakes, Prettier keeps formatting the same everywhere. CI runs both on
+every PR. Run them in `backend/` or `frontend/`:
+
+```bash
+npm run lint
+```
+
+```bash
+npm run format
+```
+
+`lint` only checks. `format` fixes formatting and safe lint issues for you.
+
 ### Other commands
 
 - `npm run test:watch` in `frontend/` reruns component tests as you edit.

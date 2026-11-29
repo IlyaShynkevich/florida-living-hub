@@ -1,18 +1,43 @@
 .footer {
   background: var(--ocean-900);
-  color: rgba(255,255,255,0.7);
+  color: rgba(255, 255, 255, 0.7);
   padding: 2.75rem 2rem;
   text-align: center;
   margin-top: auto;
 }
 
-.inner { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; }
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
 
-.brand { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--white); letter-spacing: -0.01em; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
 
-.brandIcon { width: 22px; height: 22px; flex-shrink: 0; display: block; }
+.brandIcon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: block;
+}
 
-.beta { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+.beta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
 
 .links {
   display: flex;
@@ -24,28 +49,44 @@
 
 .links a {
   font-size: 0.85rem;
-  color: rgba(255,255,255,0.65);
+  color: rgba(255, 255, 255, 0.65);
   transition: color 0.15s;
 }
 
-.links a:hover { color: var(--white); }
+.links a:hover {
+  color: var(--white);
+}
 
-.copy { font-size: 0.82rem; }
+.copy {
+  font-size: 0.82rem;
+}
 
 @media (max-width: 760px) {
-  .footer { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .footer {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
   /* links measured 22px tall – give each a 44px hit box and tighten the gap
      so the row still fits on one or two lines at 375px */
-  .links { gap: 0.35rem 0.75rem; }
+  .links {
+    gap: 0.35rem 0.75rem;
+  }
   .links a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     padding: 0 4px;
   }
-  .copy { font-size: 0.8rem; line-height: 1.5; }
+  .copy {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
 }
 
 /* ---- Tap feedback ---- */
-.links a { transition: color var(--tap-dur) ease; }
-.links a:active { color: var(--coral); opacity: 1; }
+.links a {
+  transition: color var(--tap-dur) ease;
+}
+.links a:active {
+  color: var(--coral);
+  opacity: 1;
+}

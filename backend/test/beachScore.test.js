@@ -2,7 +2,11 @@
 // Pure function, no network.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { calculateBeachScore, deriveHeatRisk, deriveParkingDifficulty } = require("../src/utils/beachScore");
+const {
+  calculateBeachScore,
+  deriveHeatRisk,
+  deriveParkingDifficulty,
+} = require("../src/utils/beachScore");
 
 // A perfect day: every live input present and good.
 const GOOD = {
@@ -38,7 +42,10 @@ test("high rip current alone drops to Caution", () => {
 });
 
 test("moderate rip current deducts 18", () => {
-  assert.equal(calculateBeachScore({ ...GOOD, ripCurrentRisk: "Moderate", ripCurrentStatus: "alert" }).score, 82);
+  assert.equal(
+    calculateBeachScore({ ...GOOD, ripCurrentRisk: "Moderate", ripCurrentStatus: "alert" }).score,
+    82
+  );
 });
 
 test("unavailable rip feed warns but does not deduct", () => {
@@ -48,7 +55,12 @@ test("unavailable rip feed warns but does not deduct", () => {
 });
 
 test("stormy weather plus high rip current is Avoid", () => {
-  const r = calculateBeachScore({ ...GOOD, weatherCondition: "Stormy", ripCurrentRisk: "High", ripCurrentStatus: "alert" });
+  const r = calculateBeachScore({
+    ...GOOD,
+    weatherCondition: "Stormy",
+    ripCurrentRisk: "High",
+    ripCurrentStatus: "alert",
+  });
   assert.equal(r.score, 15);
   assert.equal(r.label, "Avoid");
 });
@@ -110,7 +122,10 @@ test("wave thresholds and the wave height shows in the warning", () => {
 
 test("rain later today only counts when it is not already raining", () => {
   assert.equal(calculateBeachScore({ ...GOOD, rainChanceRestOfDay: 60 }).score, 95);
-  assert.equal(calculateBeachScore({ ...GOOD, weatherCondition: "Rainy", rainChanceRestOfDay: 90 }).score, 75);
+  assert.equal(
+    calculateBeachScore({ ...GOOD, weatherCondition: "Rainy", rainChanceRestOfDay: 90 }).score,
+    75
+  );
 });
 
 test("heat risk deducts for high and extreme air temperature", () => {
@@ -136,15 +151,31 @@ test("score never goes below 0", () => {
 });
 
 test("missing live weather nulls the score and caps at Caution", () => {
-  const r = calculateBeachScore({ ...GOOD, airTemperature: null, uvIndex: null, windSpeed: null, weatherCondition: null });
+  const r = calculateBeachScore({
+    ...GOOD,
+    airTemperature: null,
+    uvIndex: null,
+    windSpeed: null,
+    weatherCondition: null,
+  });
   assert.equal(r.score, null);
   assert.equal(r.label, "Caution");
-  assert.deepEqual(r.missingLiveInputs, ["air temperature", "UV index", "wind speed", "weather condition"]);
+  assert.deepEqual(r.missingLiveInputs, [
+    "air temperature",
+    "UV index",
+    "wind speed",
+    "weather condition",
+  ]);
   assert.match(r.warnings[0], /Live weather data unavailable/);
 });
 
 test("missing data never upgrades an Avoid", () => {
-  const r = calculateBeachScore({ ...GOOD, airTemperature: null, weatherCondition: "Stormy", ripCurrentRisk: "High" });
+  const r = calculateBeachScore({
+    ...GOOD,
+    airTemperature: null,
+    weatherCondition: "Stormy",
+    ripCurrentRisk: "High",
+  });
   assert.equal(r.label, "Avoid");
   assert.equal(r.score, null);
 });
@@ -173,6 +204,12 @@ test("deriveParkingDifficulty keywords", () => {
 });
 
 test("score text never uses an em dash", () => {
-  const r = calculateBeachScore({ ...GOOD, airTemperature: null, ripCurrentRisk: "High", uvIndex: 12, windSpeed: 30 });
+  const r = calculateBeachScore({
+    ...GOOD,
+    airTemperature: null,
+    ripCurrentRisk: "High",
+    uvIndex: 12,
+    windSpeed: 30,
+  });
   assert.ok(!JSON.stringify(r).includes("\u2014"));
 });

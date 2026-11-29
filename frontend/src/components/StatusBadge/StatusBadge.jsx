@@ -1,9 +1,9 @@
 import styles from './StatusBadge.module.css'
 
 const statusMap = {
-  'Go': styles.good,
-  'Caution': styles.caution,
-  'Avoid': styles.danger,
+  Go: styles.good,
+  Caution: styles.caution,
+  Avoid: styles.danger,
 }
 
 // The badge is a lifeguard beach-warning flag – the real Gulf Coast signal

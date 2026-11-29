@@ -1,6 +1,9 @@
 /* ============ Left column ============ */
 /* min-width: 0 so long words cannot push the grid column past the viewport. */
-.content { max-width: 600px; min-width: 0; }
+.content {
+  max-width: 600px;
+  min-width: 0;
+}
 
 .title {
   font-size: clamp(2.4rem, 5vw, 4rem);
@@ -13,23 +16,29 @@
 
 .lead {
   font-size: clamp(1.05rem, 1.5vw, 1.19rem);
-  color: rgba(255,255,255,0.88);
+  color: rgba(255, 255, 255, 0.88);
   line-height: 1.6;
   max-width: 520px;
   margin-bottom: 1.9rem;
 }
 
-.picker { margin-bottom: 1.9rem; }
+.picker {
+  margin-bottom: 1.9rem;
+}
 
 .pickerLabel {
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.8);
+  color: rgba(255, 255, 255, 0.8);
   margin-bottom: 0.65rem;
 }
 
-.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
 
 .chip {
   display: inline-flex;
@@ -38,21 +47,30 @@
   min-height: 44px;
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  border: 1.5px solid rgba(255,255,255,0.7);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
   background: transparent;
   color: var(--white);
   font-size: 0.94rem;
   font-weight: 600;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform var(--tap-dur) ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform var(--tap-dur) ease;
 }
-.chip:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+.chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--white);
+}
 /* Selected = white fill, navy text, plus a dot in the beach's flag color. */
-.chip[aria-pressed="true"] {
+.chip[aria-pressed='true'] {
   background: var(--white);
   border-color: var(--white);
   color: var(--blue-dark);
 }
-.chip:active { transform: scale(var(--tap-press)); }
+.chip:active {
+  transform: scale(var(--tap-press));
+}
 
 .chipDot {
   width: 9px;
@@ -73,18 +91,21 @@
   border-radius: 999px;
   font-size: 1.05rem;
   font-weight: 700;
-  box-shadow: 0 10px 24px rgba(199,68,43,0.42);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  box-shadow: 0 10px 24px rgba(199, 68, 43, 0.42);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
 }
 .cta:hover {
   background: var(--coral);
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(199,68,43,0.5);
+  box-shadow: 0 14px 30px rgba(199, 68, 43, 0.5);
 }
 .cta:active {
   transform: scale(var(--tap-press));
   background: var(--coral-strong);
-  box-shadow: 0 4px 12px rgba(199,68,43,0.42);
+  box-shadow: 0 4px 12px rgba(199, 68, 43, 0.42);
   transition-duration: var(--tap-dur);
 }
 
@@ -98,9 +119,9 @@
   justify-self: end;
   border-radius: 20px;
   overflow: hidden;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.18);
-  box-shadow: 0 28px 64px rgba(4,20,38,0.45);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 28px 64px rgba(4, 20, 38, 0.45);
 }
 
 .beachView {
@@ -108,7 +129,14 @@
   inset: 0;
   animation: fadeIn 220ms ease both;
 }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
 .photo {
   position: absolute;
@@ -132,8 +160,15 @@
   background: var(--sand-dark);
   color: var(--blue-dark);
 }
-.photoFallbackName { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
-.photoFallbackNote { font-size: 0.9rem; color: var(--text-mid); }
+.photoFallbackName {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.photoFallbackNote {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+}
 
 /* Pill at the top, stat tiles at the bottom. */
 .overlay {
@@ -155,7 +190,7 @@
   background: var(--white);
   padding: 0.4rem 0.9rem 0.4rem 0.45rem;
   border-radius: 999px;
-  box-shadow: 0 10px 28px rgba(4,20,38,0.28);
+  box-shadow: 0 10px 28px rgba(4, 20, 38, 0.28);
 }
 .pillName {
   font-size: 0.9rem;
@@ -188,11 +223,24 @@
   background: var(--white);
   border-radius: 12px;
   padding: 0.6rem 0.75rem;
-  box-shadow: 0 8px 22px rgba(4,20,38,0.25);
+  box-shadow: 0 8px 22px rgba(4, 20, 38, 0.25);
 }
-.statLabel { font-size: 0.75rem; font-weight: 600; color: var(--text-mid); }
-.statValue { font-size: 1.25rem; font-weight: 700; color: var(--blue-dark); }
-.statMissing { font-size: 0.8rem; font-weight: 600; color: var(--text-dark); line-height: 1.25; }
+.statLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-mid);
+}
+.statValue {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+.statMissing {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.25;
+}
 
 /* Loading and error states fill the card. */
 .state {
@@ -207,18 +255,32 @@
   text-align: center;
   color: var(--white);
 }
-.stateText { font-size: 1.15rem; font-weight: 600; max-width: 24rem; text-wrap: balance; }
-.stateHint { font-size: 0.9rem; color: rgba(255,255,255,0.8); max-width: 26rem; overflow-wrap: anywhere; }
+.stateText {
+  font-size: 1.15rem;
+  font-weight: 600;
+  max-width: 24rem;
+  text-wrap: balance;
+}
+.stateHint {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 26rem;
+  overflow-wrap: anywhere;
+}
 
 .spinner {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 3px solid rgba(255,255,255,0.25);
+  border: 3px solid rgba(255, 255, 255, 0.25);
   border-top-color: var(--white);
   animation: spin 0.9s linear infinite;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 .retry {
   min-height: 44px;
@@ -231,23 +293,42 @@
   font-size: 0.95rem;
   font-weight: 700;
 }
-.retry:active { transform: scale(var(--tap-press)); }
+.retry:active {
+  transform: scale(var(--tap-press));
+}
 
 /* ============ Responsive ============ */
 /* Wide screens: a larger headline fills the extra width of the left column. */
 @media (min-width: 1600px) {
-  .title { font-size: clamp(4rem, 3.9vw, 4.75rem); }
+  .title {
+    font-size: clamp(4rem, 3.9vw, 4.75rem);
+  }
 }
 @media (max-width: 860px) {
-  .content { max-width: none; }
-  .card { justify-self: stretch; max-width: 560px; }
+  .content {
+    max-width: none;
+  }
+  .card {
+    justify-self: stretch;
+    max-width: 560px;
+  }
 }
 @media (max-width: 620px) {
-  .cta { width: 100%; min-height: 52px; }
+  .cta {
+    width: 100%;
+    min-height: 52px;
+  }
 }
 
-.bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
-.bottom .stats { align-self: stretch; }
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+.bottom .stats {
+  align-self: stretch;
+}
 .sourceNote {
   margin: 0;
   font-size: 0.75rem;
@@ -256,5 +337,5 @@
   background: var(--yellow-light);
   border-radius: 999px;
   padding: 0.25rem 0.7rem;
-  box-shadow: 0 6px 18px rgba(4,20,38,0.22);
+  box-shadow: 0 6px 18px rgba(4, 20, 38, 0.22);
 }

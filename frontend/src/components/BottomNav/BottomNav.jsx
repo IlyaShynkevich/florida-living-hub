@@ -76,10 +76,10 @@ const RoadmapIcon = () => (
 )
 
 const tabs = [
-  { to: '/',             end: true,  Icon: HomeIcon,    label: 'Home'    },
-  { to: '/beach-finder', end: false, Icon: BeachIcon,   label: 'Beaches' },
-  { to: '/calculator',   end: false, Icon: UtilityIcon, label: 'Utility' },
-  { to: '/about',        end: false, Icon: AboutIcon,   label: 'About'   },
+  { to: '/', end: true, Icon: HomeIcon, label: 'Home' },
+  { to: '/beach-finder', end: false, Icon: BeachIcon, label: 'Beaches' },
+  { to: '/calculator', end: false, Icon: UtilityIcon, label: 'Utility' },
+  { to: '/about', end: false, Icon: AboutIcon, label: 'About' },
 ]
 
 export default function BottomNav() {

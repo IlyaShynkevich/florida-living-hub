@@ -21,13 +21,20 @@ export default function BeachAlerts({ alerts = [], status }) {
   return (
     <section className={styles.wrapper} aria-label="Active weather alerts">
       {alerts.map((a) => (
-        <details key={a.id || a.event} className={`${styles.banner} ${styles[LEVEL[a.severity] || 'minor']}`}>
+        <details
+          key={a.id || a.event}
+          className={`${styles.banner} ${styles[LEVEL[a.severity] || 'minor']}`}
+        >
           <summary className={styles.summary}>
             <span className={styles.event}>⚠️ {a.event}</span>
             {a.ends && <span className={styles.until}>until {formatBeachDateTime(a.ends)}</span>}
           </summary>
           {a.headline && <p className={styles.headline}>{a.headline}</p>}
-          {a.instruction && <p className={styles.body}><strong>What to do:</strong> {a.instruction}</p>}
+          {a.instruction && (
+            <p className={styles.body}>
+              <strong>What to do:</strong> {a.instruction}
+            </p>
+          )}
           {a.description && <p className={styles.body}>{a.description}</p>}
           <p className={styles.source}>Source: {a.sender}</p>
         </details>

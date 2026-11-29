@@ -50,19 +50,28 @@ export default function SafetyDisclaimer({ showDataStatus = true, liveData = nul
   return (
     <aside className={styles.wrapper} role="note" aria-label="Safety disclaimer">
       <div className={styles.disclaimer}>
-        <span className={styles.icon} aria-hidden="true">⚠️</span>
+        <span className={styles.icon} aria-hidden="true">
+          ⚠️
+        </span>
         <p className={styles.text}>
-          <strong>Florida Living Hub provides decision-support information only.</strong>{' '}
-          Conditions can change quickly. Always follow official beach warnings, posted flags,
-          lifeguard instructions, county alerts, and weather advisories.{' '}
-          <Link to="/safety" className={styles.more}>Read the full safety disclaimer</Link>
+          <strong>Florida Living Hub provides decision-support information only.</strong> Conditions
+          can change quickly. Always follow official beach warnings, posted flags, lifeguard
+          instructions, county alerts, and weather advisories.{' '}
+          <Link to="/safety" className={styles.more}>
+            Read the full safety disclaimer
+          </Link>
         </p>
       </div>
 
       {showDataStatus && (
         <div className={`${styles.dataStatus} ${broken ? styles.dataStatusBroken : ''}`}>
-          <span className={`${styles.dot} ${broken ? styles.dotBroken : styles.dotLive}`} aria-hidden="true" />
-          <span className={styles.statusText} role={broken ? 'alert' : undefined}>{statusText}</span>
+          <span
+            className={`${styles.dot} ${broken ? styles.dotBroken : styles.dotLive}`}
+            aria-hidden="true"
+          />
+          <span className={styles.statusText} role={broken ? 'alert' : undefined}>
+            {statusText}
+          </span>
         </div>
       )}
     </aside>

@@ -53,8 +53,12 @@
 }
 
 /* green = live feed healthy, red = feed stale or down */
-.dotLive   { background: #2e7d32; }
-.dotBroken { background: #c62828; }
+.dotLive {
+  background: #2e7d32;
+}
+.dotBroken {
+  background: #c62828;
+}
 
 .dataStatusBroken .statusText {
   color: #b71c1c;
@@ -69,8 +73,13 @@
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.45; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
 }
 
 @media (max-width: 660px) {
@@ -79,8 +88,18 @@
     margin-bottom: 16px;
     padding: 12px 14px;
   }
-  .text  { font-size: 0.82rem; }
-  .statusText { font-size: 0.75rem; }
+  .text {
+    font-size: 0.82rem;
+  }
+  .statusText {
+    font-size: 0.75rem;
+  }
 }
 
-.more { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.more {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}

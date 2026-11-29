@@ -2,7 +2,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createApp } = require("../src/app");
-const { electricityBase, waterBase, internetCost, waterPerPerson } = require("../src/data/utilityRates");
+const {
+  electricityBase,
+  waterBase,
+  internetCost,
+  waterPerPerson,
+} = require("../src/data/utilityRates");
 
 async function withServer(fn) {
   const server = createApp({ allowedOrigins: [], isProduction: false }).listen(0);
@@ -24,7 +29,12 @@ test("matches the published rates for every city and size", async () => {
   await withServer(async (base) => {
     for (const city of Object.keys(electricityBase)) {
       for (const apartmentSize of Object.keys(electricityBase[city])) {
-        const res = await post(base, { city, apartmentSize, numberOfPeople: 3, internetNeeded: true });
+        const res = await post(base, {
+          city,
+          apartmentSize,
+          numberOfPeople: 3,
+          internetNeeded: true,
+        });
         assert.equal(res.status, 200);
         const { estimates } = (await res.json()).data;
         assert.equal(estimates.electricity, electricityBase[city][apartmentSize]);
@@ -38,7 +48,14 @@ test("matches the published rates for every city and size", async () => {
 
 test("Tampa 2 Bedroom, 2 people, no internet is 140 + 36 = 176", async () => {
   await withServer(async (base) => {
-    const body = await (await post(base, { city: "Tampa", apartmentSize: "2 Bedroom", numberOfPeople: "2", internetNeeded: false })).json();
+    const body = await (
+      await post(base, {
+        city: "Tampa",
+        apartmentSize: "2 Bedroom",
+        numberOfPeople: "2",
+        internetNeeded: false,
+      })
+    ).json();
     assert.deepEqual(body.data.estimates, { electricity: 140, water: 36, internet: 0, total: 176 });
     assert.equal(body.data.numberOfPeople, 2);
     assert.match(body.data.disclaimer, /rough estimates/);

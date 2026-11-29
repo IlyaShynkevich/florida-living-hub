@@ -31,7 +31,8 @@ async function getBeach(id) {
 test.before(() => {
   global.fetch = async (url) => {
     const u = String(url);
-    if (u.includes("open-meteo.com")) return json({ error: true, reason: "Daily API request limit exceeded." }, 429);
+    if (u.includes("open-meteo.com"))
+      return json({ error: true, reason: "Daily API request limit exceeded." }, 429);
     if (u.startsWith("https://api.weather.gov/alerts/active")) return json({ features: [] });
     if (u.startsWith("https://api.weather.gov/")) return json({ title: "Service down" }, 503);
     throw new Error(`unexpected ${u}`);
@@ -39,20 +40,39 @@ test.before(() => {
 });
 test.after(() => {
   global.fetch = realFetch;
-  try { fs.unlinkSync(CACHE); } catch {}
+  try {
+    fs.unlinkSync(CACHE);
+  } catch {
+    // cache file may not exist yet
+  }
 });
 
 test("last known reading (5 h old) is shown with its age, capped at Caution", async () => {
   const fiveHoursAgo = new Date(Date.now() - 5 * 3600e3).toISOString();
-  fs.writeFileSync(CACHE, JSON.stringify({
-    version: 1,
-    fetchedAt: fiveHoursAgo,
-    snapshot: [["lido-key", {
-      airTemperature: 78, waterTemperature: 71, windSpeed: 6, uvIndex: 3, weatherCondition: "Sunny",
-      observedAt: "2026-11-29T09:00", issues: [], extras: null,
-    }]],
-    rateLimitedUntil: 0, rateLimitStreak: 0,
-  }));
+  fs.writeFileSync(
+    CACHE,
+    JSON.stringify({
+      version: 1,
+      fetchedAt: fiveHoursAgo,
+      snapshot: [
+        [
+          "lido-key",
+          {
+            airTemperature: 78,
+            waterTemperature: 71,
+            windSpeed: 6,
+            uvIndex: 3,
+            weatherCondition: "Sunny",
+            observedAt: "2026-11-29T09:00",
+            issues: [],
+            extras: null,
+          },
+        ],
+      ],
+      rateLimitedUntil: 0,
+      rateLimitStreak: 0,
+    })
+  );
 
   const body = await getBeach("lido-key");
   assert.equal(body.meta.liveData.status, "stale");

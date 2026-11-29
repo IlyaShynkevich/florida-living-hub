@@ -17,8 +17,9 @@ export default function SafetyPage() {
 
       <div className={styles.content}>
         <div className={styles.callout} role="note">
-          <strong>In an emergency, call 911.</strong> If someone is caught in a rip current, don&rsquo;t
-          swim in after them. Call a lifeguard or 911 and throw them something that floats.
+          <strong>In an emergency, call 911.</strong> If someone is caught in a rip current,
+          don&rsquo;t swim in after them. Call a lifeguard or 911 and throw them something that
+          floats.
         </div>
 
         <section className={styles.section}>
@@ -45,11 +46,22 @@ export default function SafetyPage() {
         <section className={styles.section}>
           <h2>What our data is, and isn&rsquo;t</h2>
           <ul>
-            <li>Weather, UV, water temperature, waves and tides come from Open-Meteo forecasts and models.</li>
+            <li>
+              Weather, UV, water temperature, waves and tides come from Open-Meteo forecasts and
+              models.
+            </li>
             <li>Rip current and weather alerts come from the National Weather Service.</li>
-            <li>When live data is down, we may show typical conditions for the month, clearly labelled.</li>
-            <li>Red tide status is currently demo data and is not real. Check FWC for actual red tide reports.</li>
-            <li>We do not have live lifeguard, water-quality, bacteria, shark or jellyfish data.</li>
+            <li>
+              When live data is down, we may show typical conditions for the month, clearly
+              labelled.
+            </li>
+            <li>
+              Red tide status is currently demo data and is not real. Check FWC for actual red tide
+              reports.
+            </li>
+            <li>
+              We do not have live lifeguard, water-quality, bacteria, shark or jellyfish data.
+            </li>
           </ul>
         </section>
 

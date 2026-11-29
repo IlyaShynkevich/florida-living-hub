@@ -11,7 +11,17 @@ afterEach(() => {
 window.scrollTo = () => {}
 
 // jsdom has no matchMedia either (used for the mobile nav offset).
-window.matchMedia = window.matchMedia || ((query) => ({
-  matches: false, media: query, onchange: null,
-  addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent() { return false },
-}))
+window.matchMedia =
+  window.matchMedia ||
+  ((query) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+    dispatchEvent() {
+      return false
+    },
+  }))

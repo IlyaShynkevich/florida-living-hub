@@ -39,8 +39,7 @@ const SARASOTA_DOGS = {
   note: "Sarasota County's only dog-friendly beach is Brohard Paw Park in Venice.",
 };
 
-const SARASOTA_WHEELCHAIRS =
-  "Free beach wheelchairs at the lifeguard towers, daily 10 am to 4 pm.";
+const SARASOTA_WHEELCHAIRS = "Free beach wheelchairs at the lifeguard towers, daily 10 am to 4 pm.";
 
 const amenities = {
   "siesta-key": {
@@ -53,7 +52,10 @@ const amenities = {
       status: "yes",
       note: "Mobi-Mat over 450 ft long. Beach wheelchairs at the concession, 9 am to 4 pm.",
     },
-    food: { status: "yes", note: "Sun Deck and Sand Pavilion on site, plus a beach shop and rentals." },
+    food: {
+      status: "yes",
+      note: "Sun Deck and Sand Pavilion on site, plus a beach shop and rentals.",
+    },
     sources: [
       {
         label: "Sarasota County Parks: Siesta Beach",
@@ -66,7 +68,10 @@ const amenities = {
   },
 
   "lido-key": {
-    parking: { status: "unknown", note: "Lot is run by the City of Sarasota. No fee information found." },
+    parking: {
+      status: "unknown",
+      note: "Lot is run by the City of Sarasota. No fee information found.",
+    },
     restrooms: { status: "yes", note: null },
     showers: { status: "unknown", note: null },
     lifeguards: { status: "yes", note: "One of Sarasota County's lifeguarded beaches." },
@@ -85,8 +90,14 @@ const amenities = {
   },
 
   "longboat-key": {
-    parking: { status: "unknown", note: "Limited spaces at beach access points along Gulf of Mexico Dr." },
-    restrooms: { status: "limited", note: "Most access points have none. A few have portable toilets." },
+    parking: {
+      status: "unknown",
+      note: "Limited spaces at beach access points along Gulf of Mexico Dr.",
+    },
+    restrooms: {
+      status: "limited",
+      note: "Most access points have none. A few have portable toilets.",
+    },
     showers: { status: "unknown", note: null },
     lifeguards: { status: "unknown", note: null },
     dogs: {
@@ -135,7 +146,10 @@ const amenities = {
   },
 
   "bradenton-beach": {
-    parking: { status: "unknown", note: "Parking available at Cortez Beach. No fee information found." },
+    parking: {
+      status: "unknown",
+      note: "Parking available at Cortez Beach. No fee information found.",
+    },
     restrooms: { status: "unknown", note: null },
     showers: { status: "unknown", note: null },
     lifeguards: { status: "unknown", note: null },
@@ -171,11 +185,17 @@ const amenities = {
   },
 
   "venice-beach": {
-    parking: { status: "free", note: "Free lot, with overflow parking at Graser Park across the street." },
+    parking: {
+      status: "free",
+      note: "Free lot, with overflow parking at Graser Park across the street.",
+    },
     restrooms: { status: "yes", note: null },
     showers: { status: "unknown", note: null },
     lifeguards: { status: "yes", note: "Year round, daily 10 am to 4:45 pm." },
-    dogs: { status: "no", note: "No dogs allowed. Brohard Paw Park nearby is the area's dog beach." },
+    dogs: {
+      status: "no",
+      note: "No dogs allowed. Brohard Paw Park nearby is the area's dog beach.",
+    },
     accessibility: {
       status: "yes",
       note: "Beach access mat (76 ft) with a platform. " + SARASOTA_WHEELCHAIRS,
@@ -183,7 +203,10 @@ const amenities = {
     food: { status: "yes", note: "Food concession / cafe on site." },
     sources: [
       { label: "City of Venice: Venice Beach", url: "https://venicegov.com/visiting/venice-beach" },
-      { label: "Visit Sarasota: Venice Beach", url: "https://www.visitsarasota.com/beaches-parks/venice-beach" },
+      {
+        label: "Visit Sarasota: Venice Beach",
+        url: "https://www.visitsarasota.com/beaches-parks/venice-beach",
+      },
       SRC.sarasotaAccess,
     ],
   },
@@ -194,7 +217,10 @@ const amenities = {
     showers: { status: "unknown", note: null },
     lifeguards: { status: "yes", note: "One of Sarasota County's lifeguarded beaches." },
     dogs: SARASOTA_DOGS,
-    accessibility: { status: "yes", note: SARASOTA_WHEELCHAIRS + " Accessible restrooms and boardwalks." },
+    accessibility: {
+      status: "yes",
+      note: SARASOTA_WHEELCHAIRS + " Accessible restrooms and boardwalks.",
+    },
     food: { status: "yes", note: "Concession on site." },
     sources: [
       {
@@ -213,10 +239,16 @@ const amenities = {
     showers: { status: "unknown", note: null },
     lifeguards: { status: "yes", note: "At Manasota Beach." },
     dogs: SARASOTA_DOGS,
-    accessibility: { status: "yes", note: SARASOTA_WHEELCHAIRS + " Accessible restrooms and boardwalks." },
+    accessibility: {
+      status: "yes",
+      note: SARASOTA_WHEELCHAIRS + " Accessible restrooms and boardwalks.",
+    },
     food: { status: "unknown", note: null },
     sources: [
-      { label: "Visit Sarasota: Manasota Beach", url: "https://www.visitsarasota.com/beaches-parks/manasota-beach" },
+      {
+        label: "Visit Sarasota: Manasota Beach",
+        url: "https://www.visitsarasota.com/beaches-parks/manasota-beach",
+      },
       SRC.sarasotaLifeguards,
       SRC.sarasotaAccess,
       SRC.sarasotaBeaches,
@@ -231,7 +263,10 @@ const amenities = {
     restrooms: { status: "yes", note: null },
     showers: { status: "yes", note: null },
     lifeguards: { status: "unknown", note: null },
-    dogs: { status: "no", note: "Dogs are not permitted on Charlotte County beaches or fishing piers." },
+    dogs: {
+      status: "no",
+      note: "Dogs are not permitted on Charlotte County beaches or fishing piers.",
+    },
     accessibility: {
       status: "yes",
       note: "Help-yourself beach wheelchairs daily from 7:30 am, back by 3:30 pm.",
@@ -257,8 +292,14 @@ const amenities = {
     restrooms: { status: "yes", note: null },
     showers: { status: "yes", note: "Shower station." },
     lifeguards: { status: "unknown", note: null },
-    dogs: { status: "unknown", note: "Park rules not confirmed. Check with the park before bringing a pet." },
-    accessibility: { status: "unknown", note: "The park lists accessible amenities without details." },
+    dogs: {
+      status: "unknown",
+      note: "Park rules not confirmed. Check with the park before bringing a pet.",
+    },
+    accessibility: {
+      status: "unknown",
+      note: "The park lists accessible amenities without details.",
+    },
     food: { status: "unknown", note: null },
     sources: [
       {
@@ -280,7 +321,10 @@ const amenities = {
     accessibility: { status: "yes", note: "Accessible beach access." },
     food: { status: "nearby", note: "Next to shops and restaurants." },
     sources: [
-      { label: "Lee County: Lynn Hall Memorial Park", url: "https://www.leegov.com/parks/beaches/lynnhall" },
+      {
+        label: "Lee County: Lynn Hall Memorial Park",
+        url: "https://www.leegov.com/parks/beaches/lynnhall",
+      },
       { label: "Lee County: beach parking", url: "https://www.leegov.com/parking" },
     ],
   },
@@ -297,12 +341,18 @@ const amenities = {
     accessibility: { status: "yes", note: "ADA beach access mat." },
     food: { status: "no", note: "The city lists the pier concession as closed." },
     sources: [
-      { label: "City of Naples: Naples Pier", url: "https://naplesgov.com/parksrec/page/naples-pier" },
+      {
+        label: "City of Naples: Naples Pier",
+        url: "https://naplesgov.com/parksrec/page/naples-pier",
+      },
       {
         label: "City of Naples: beach parking",
         url: "https://www.naplesgov.com/finance/page/beach-parking-information",
       },
-      { label: "City of Naples: beach patrol", url: "https://naplesgov.com/police/page/beach-patrol" },
+      {
+        label: "City of Naples: beach patrol",
+        url: "https://naplesgov.com/police/page/beach-patrol",
+      },
     ],
   },
 
@@ -316,7 +366,10 @@ const amenities = {
     lifeguards: { status: "unknown", note: null },
     dogs: { status: "no", note: "No dogs permitted." },
     accessibility: { status: "yes", note: "Beach wheelchair available." },
-    food: { status: "yes", note: "Concession with snacks and drinks, plus chair and cabana rentals." },
+    food: {
+      status: "yes",
+      note: "Concession with snacks and drinks, plus chair and cabana rentals.",
+    },
     sources: [
       {
         label: "Collier County Parks: Vanderbilt Beach Park",
@@ -347,7 +400,10 @@ const amenities = {
     },
     food: { status: "yes", note: "Snack shop at Pier 60." },
     sources: [
-      { label: "City of Clearwater: Pier 60 Park", url: "https://www.myclearwaterparks.com/Parks-and-Trails/Pier-60-Park" },
+      {
+        label: "City of Clearwater: Pier 60 Park",
+        url: "https://www.myclearwaterparks.com/Parks-and-Trails/Pier-60-Park",
+      },
       {
         label: "City of Clearwater: Pier 60",
         url: "https://www.myclearwater.com/government/city-departments/marine-aviation/pier-60",
@@ -360,7 +416,10 @@ const amenities = {
         label: "City of Clearwater: beach wheelchairs",
         url: "https://www.myclearwater.com/Visit-Clearwater-Beach/Beach-Accessibility/Check-Out-a-Beach-Wheelchair",
       },
-      { label: "City of Clearwater: beach parking", url: "https://www.myclearwater.com/Visit-Clearwater-Beach/Beach-Parking" },
+      {
+        label: "City of Clearwater: beach parking",
+        url: "https://www.myclearwater.com/Visit-Clearwater-Beach/Beach-Parking",
+      },
     ],
   },
 
@@ -376,7 +435,10 @@ const amenities = {
     accessibility: { status: "limited", note: "Wheelchair-friendly walkways." },
     food: { status: "unknown", note: null },
     sources: [
-      { label: "Visit St. Pete/Clearwater: St. Pete Beach", url: "https://www.visitstpeteclearwater.com/profile/st-pete-beach/139899" },
+      {
+        label: "Visit St. Pete/Clearwater: St. Pete Beach",
+        url: "https://www.visitstpeteclearwater.com/profile/st-pete-beach/139899",
+      },
       { label: "Pinellas County: beaches and beach access", url: "https://pinellas.gov/beaches/" },
     ],
   },
@@ -393,12 +455,21 @@ const amenities = {
       status: "limited",
       note: "Only at the fenced dog beach (Paw Playground). Pets are not allowed on the other beaches.",
     },
-    accessibility: { status: "limited", note: "2,200 ft barrier-free nature trail. Beach wheelchairs not confirmed." },
+    accessibility: {
+      status: "limited",
+      note: "2,200 ft barrier-free nature trail. Beach wheelchairs not confirmed.",
+    },
     food: { status: "yes", note: "Concessions at North Beach and the Gulf pier. Cashless." },
     sources: [
-      { label: "Pinellas County: Fort De Soto Park", url: "https://pinellas.gov/parks/fort-de-soto-park" },
+      {
+        label: "Pinellas County: Fort De Soto Park",
+        url: "https://pinellas.gov/parks/fort-de-soto-park",
+      },
       { label: "Pinellas County: beaches and parking fees", url: "https://pinellas.gov/beaches/" },
-      { label: "Pinellas County: parks FAQ", url: "https://pinellas.gov/parks-and-preserves-frequently-asked-questions" },
+      {
+        label: "Pinellas County: parks FAQ",
+        url: "https://pinellas.gov/parks-and-preserves-frequently-asked-questions",
+      },
       { label: "Pinellas County: park rules", url: "https://pinellas.gov/park-rules/" },
     ],
   },

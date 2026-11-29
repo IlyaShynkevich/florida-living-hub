@@ -18,7 +18,10 @@ test("every beach has an amenities entry with official sources", () => {
   }
   // no orphan entries for beaches that no longer exist
   for (const id of Object.keys(amenities)) {
-    assert.ok(beaches.some((b) => b.id === id), `amenities for unknown beach ${id}`);
+    assert.ok(
+      beaches.some((b) => b.id === id),
+      `amenities for unknown beach ${id}`
+    );
   }
 });
 
