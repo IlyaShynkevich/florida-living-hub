@@ -381,6 +381,34 @@ function readRainHours(fLoc) {
 }
 
 /**
+ * Every hourly forecast row for the timeline as
+ * [{ at (UTC ISO), temp, uv, wind, rain, sky }]. Missing values stay null.
+ */
+function readHours(fLoc) {
+  const hourly = fLoc && fLoc.hourly;
+  if (!hourly || !Array.isArray(hourly.time)) return [];
+  const col = (name) => (Array.isArray(hourly[name]) ? hourly[name] : []);
+  const temp = col("temperature_2m");
+  const uv = col("uv_index");
+  const wind = col("wind_speed_10m");
+  const rain = col("precipitation_probability");
+  const code = col("weather_code");
+  return hourly.time
+    .map((t, i) => {
+      const c = optionalNumber(code[i]);
+      return {
+        at: localToIso(t, fLoc.utc_offset_seconds),
+        temp: optionalNumber(temp[i]),
+        uv: optionalNumber(uv[i]),
+        wind: optionalNumber(wind[i]),
+        rain: optionalNumber(rain[i]),
+        sky: c === null ? null : weatherCodeToCondition(c),
+      };
+    })
+    .filter((h) => h.at);
+}
+
+/**
  * Rain outlook for the REST of today, worked out at request time so it never
  * talks about hours that have already passed: the highest remaining chance, and
  * the first stretch of hours at or above 40% (Florida's classic afternoon storm
@@ -433,6 +461,7 @@ function buildExtras(fLoc, mLoc, beachId) {
       daily && daily.precipitation_probability_max && daily.precipitation_probability_max[0]
     ),
     rainHours: readRainHours(fLoc),
+    hours: readHours(fLoc),
     tides,
   };
 
@@ -467,7 +496,8 @@ async function refreshNow() {
   const forecastUrl = buildUrl(FORECAST_URL, {
     current: "temperature_2m,wind_speed_10m,uv_index,weather_code",
     daily: "sunrise,sunset,uv_index_max,precipitation_probability_max",
-    hourly: "precipitation_probability",
+    // Same single request: the extra hourly columns feed the beach day timeline.
+    hourly: "precipitation_probability,temperature_2m,uv_index,wind_speed_10m,weather_code",
     forecast_days: "1",
     wind_speed_unit: "mph",
   });

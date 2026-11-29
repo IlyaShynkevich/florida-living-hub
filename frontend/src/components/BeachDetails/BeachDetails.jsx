@@ -4,6 +4,7 @@ import BeachScore from '../BeachScore/BeachScore'
 import BestTimeToGo from '../BestTimeToGo/BestTimeToGo'
 import NearbySection from '../NearbySection/NearbySection'
 import TodayAtBeach from '../TodayAtBeach/TodayAtBeach'
+import BeachDayTimeline from '../BeachDayTimeline/BeachDayTimeline'
 import BeachAlerts from '../BeachAlerts/BeachAlerts'
 import OfficialSources from '../OfficialSources/OfficialSources'
 import BeachAmenities from '../BeachAmenities/BeachAmenities'
@@ -106,6 +107,8 @@ export default function BeachDetails({ beach }) {
               official local warnings before swimming and follow posted beach flags.
             </p>
           </section>
+
+          <BeachDayTimeline timeline={beach.today?.timeline} />
 
           <BestTimeToGo
             uvIndex={beach.uvIndex}

@@ -6,6 +6,7 @@ const weatherService = require("../services/weatherService");
 const alertsService = require("../services/alertsService");
 const { officialSourcesFor } = require("../data/officialSources");
 const { amenitiesFor } = require("../data/beachAmenities");
+const { buildTimeline } = require("../utils/beachDayTimeline");
 
 const RIP_LABEL = {
   alert: null, // filled with the risk itself ("High" / "Moderate")
@@ -37,6 +38,11 @@ function buildToday(live, now) {
     nextHighTide: upcomingTides.find((t) => t.type === "high") || null,
     nextLowTide: upcomingTides.find((t) => t.type === "low") || null,
     tides: upcomingTides.slice(0, 4),
+    timeline: buildTimeline(extras.hours, {
+      sunrise: extras.sunrise,
+      sunset: extras.sunset,
+      now,
+    }),
     missing: extras.missing,
   };
 }

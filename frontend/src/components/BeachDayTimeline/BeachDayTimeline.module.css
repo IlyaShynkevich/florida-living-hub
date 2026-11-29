@@ -1,0 +1,203 @@
+.card {
+  background: var(--white);
+  border: 1px solid var(--sand-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow);
+  margin-bottom: var(--space-6);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.title {
+  font-size: 1.2rem;
+  color: var(--blue-dark);
+}
+.legend {
+  display: flex;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-mid);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.headline {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.headline strong {
+  font-size: 1.35rem;
+}
+.tone_great strong {
+  color: var(--green);
+}
+.tone_ok strong {
+  color: var(--amber-text);
+}
+.tone_poor {
+  color: var(--red);
+}
+.tone_done {
+  color: var(--text-mid);
+}
+
+/* ---- the strip ---- */
+.strip {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.hour {
+  flex: 1 0 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  scroll-snap-align: start;
+  border: 2px solid transparent;
+}
+.inBest {
+  background: var(--green-light);
+  border-color: rgba(46, 125, 50, 0.35);
+}
+.past {
+  opacity: 0.38;
+}
+.current .time {
+  color: var(--blue-dark);
+  font-weight: 800;
+}
+
+.nowTag {
+  height: 14px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+.bar {
+  width: calc(100% - 8px);
+  height: 10px;
+  border-radius: 999px;
+}
+.great {
+  background: #2e9e46;
+}
+.ok {
+  background: #f2a007;
+}
+.poor {
+  background: #d83a3a;
+}
+.none {
+  background: var(--sand-dark);
+}
+
+.sky {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skyBlank {
+  width: 26px;
+  height: 26px;
+}
+.sun {
+  fill: #f6c344;
+  stroke: #e09f14;
+  stroke-width: 1.5;
+}
+.rays {
+  stroke: #e09f14;
+  stroke-width: 1.8;
+}
+.cloud {
+  fill: #f2f5f8;
+  stroke: #7d8a99;
+  stroke-width: 1.6;
+}
+.drops {
+  stroke: #2a7fd4;
+  stroke-width: 2;
+}
+.bolt {
+  stroke: #e09f14;
+  stroke-width: 2;
+}
+
+.temp {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  font-variant-numeric: tabular-nums;
+}
+.rainTrack {
+  position: relative;
+  width: 10px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--blue-light);
+  overflow: hidden;
+}
+.rainFill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #2a7fd4;
+  border-radius: 999px;
+}
+.rainText {
+  height: 14px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #1f64a8;
+}
+.time {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-mid);
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+.keyRain {
+  width: 8px;
+  height: 14px;
+  border-radius: 999px;
+  background: #2a7fd4;
+}

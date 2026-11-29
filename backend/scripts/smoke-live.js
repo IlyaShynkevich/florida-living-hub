@@ -53,6 +53,11 @@ const alerts = require("../src/services/alertsService");
       console.log(`  missing extras: ${c.extras.missing.join(", ")}`);
       failed = true;
     }
+    // Beach day timeline: the extra hourly columns must really arrive.
+    const hours = c.extras.hours || [];
+    const full = hours.filter((h) => h.temp !== null && h.wind !== null && h.uv !== null && h.sky);
+    console.log(`  timeline: ${hours.length} hourly rows, ${full.length} complete`);
+    if (hours.length === 0 || full.length < hours.length / 2) failed = true;
   } else {
     console.log(`Open-Meteo: ${w.status} – ${w.error && w.error.message}`);
     if (!(w.error && /HTTP 429/.test(w.error.message))) failed = true;
