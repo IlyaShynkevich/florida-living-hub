@@ -2,12 +2,14 @@ import StatusBadge from '../StatusBadge/StatusBadge'
 import {
   flagTone,
   rainLevel,
+  redTideLevel,
   ripLevel,
   uvLevel,
   waterLevel,
   waveLevel,
   windLevel,
 } from '../../utils/glance'
+import { redTideView } from '../../utils/redTide'
 import styles from './AtAGlance.module.css'
 
 /*
@@ -91,6 +93,26 @@ function RipMeter({ level }) {
   )
 }
 
+// Red tide spans the full row: a word, the sample date, and four FWC steps.
+function RedTideMeter({ redTide }) {
+  const level = redTideLevel(redTide)
+  return (
+    <li className={`${styles.meter} ${styles.wide}`}>
+      <span className={styles.meterLabel}>Red tide</span>
+      <strong className={styles.meterValue}>{level.verdict}</strong>
+      <span className={styles.tideNote}>{redTideView(redTide).detail}</span>
+      <span className={`${styles.steps} ${styles.steps4}`} aria-hidden="true">
+        {[1, 2, 3, 4].map((n) => (
+          <span
+            key={n}
+            className={`${styles.step} ${n <= level.steps ? styles[level.tone] : ''}`}
+          />
+        ))}
+      </span>
+    </li>
+  )
+}
+
 const fmt = (v, unit) => (v == null ? '–' : `${v}${unit}`)
 
 export default function AtAGlance({ beach }) {
@@ -143,9 +165,12 @@ export default function AtAGlance({ beach }) {
           level={waterLevel(beach.waterTemperature)}
         />
         <Meter label="Rain, rest of day" value={fmt(rain, '%')} level={rainLevel(rain)} />
+        <RedTideMeter redTide={beach.redTide} />
       </ul>
 
-      <p className={styles.source}>{source}. Rip current from NWS alerts.</p>
+      <p className={styles.source}>
+        {source}. Rip current from NWS alerts. Red tide from FWC samples.
+      </p>
       {beach.liveDataError && (
         <p className={styles.dataError} role="alert">
           {beach.liveDataError}

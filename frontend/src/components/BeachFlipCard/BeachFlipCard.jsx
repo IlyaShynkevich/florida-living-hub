@@ -4,17 +4,17 @@ import { Link } from 'react-router-dom'
 import StatusBadge from '../StatusBadge/StatusBadge'
 import BeachScore from '../BeachScore/BeachScore'
 import FavoriteButton from '../FavoriteButton/FavoriteButton'
+import { redTideView } from '../../utils/redTide'
 import styles from './BeachFlipCard.module.css'
 
 const riskColor = { Low: styles.riskLow, Moderate: styles.riskMod, High: styles.riskHigh }
 const tideColor = {
-  None: styles.tideNone,
-  Low: styles.tideLow,
-  Medium: styles.tideMed,
-  High: styles.tideHigh,
+  good: styles.tideNone,
+  caution: styles.tideLow,
+  danger: styles.tideHigh,
 }
 
-// Weather/UV/temps come from Open-Meteo; rip current from NWS alerts; red tide is still demo.
+// Weather/UV/temps come from Open-Meteo; rip current from NWS alerts; red tide from FWC samples.
 // A degraded or unavailable feed is called out on the card rather than hidden.
 const DATA_BADGE = {
   'live-weather': { text: 'Live Weather', broken: false },
@@ -32,6 +32,7 @@ const DATA_BADGE = {
 export default function BeachFlipCard({ beach }) {
   const [flipped, setFlipped] = useState(false)
   const dataBadge = DATA_BADGE[beach.dataStatus] || null
+  const tide = redTideView(beach.redTide)
 
   const toggle = () => setFlipped((f) => !f)
   const onKeyDown = (e) => {
@@ -85,7 +86,7 @@ export default function BeachFlipCard({ beach }) {
                   className={`${styles.demoBadge} ${dataBadge.broken ? styles.brokenBadge : styles.liveBadge}`}
                   title={
                     beach.liveDataError ||
-                    'Weather, UV and water temperature are live from Open-Meteo. Rip current comes from live NWS alerts. Red tide is demo data.'
+                    'Weather, UV and water temperature are live from Open-Meteo. Rip current comes from live NWS alerts. Red tide comes from FWC samples.'
                   }
                 >
                   {dataBadge.text}
@@ -176,8 +177,8 @@ export default function BeachFlipCard({ beach }) {
               <span className={`${styles.riskBadge} ${riskColor[beach.ripCurrentRisk] || ''}`}>
                 Rip current: {beach.ripCurrent?.label ?? '–'}
               </span>
-              <span className={`${styles.riskBadge} ${tideColor[beach.redTideStatus] || ''}`}>
-                Red tide: {beach.redTideStatus ?? '–'}
+              <span className={`${styles.riskBadge} ${tideColor[tide.tone] || ''}`}>
+                Red tide: {tide.short}
               </span>
             </div>
             {beach.alerts?.length > 0 && (
@@ -186,7 +187,7 @@ export default function BeachFlipCard({ beach }) {
               </p>
             )}
             <p className={styles.demoNote}>
-              Rip current from NWS alerts. Red tide is demo data – not live.
+              Rip current from NWS alerts. Red tide from FWC samples.
             </p>
 
             <BeachScore score={beach.beachScore} />

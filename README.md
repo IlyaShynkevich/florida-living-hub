@@ -10,7 +10,7 @@ A Gulf Coast beach-day planner that helps locals and visitors choose the right F
 
 ### Beach Planner
 - **Beach Finder** – browse 17 Gulf Coast beaches grouped by region with filters
-- **Beach Conditions** – per-beach air temperature, water temperature, wind speed, UV index and weather condition are **live from [Open-Meteo](https://open-meteo.com)**, refreshed server-side every ~60 minutes; rip current risk and red tide status remain **demo/mock data**
+- **Beach Conditions** – per-beach air temperature, water temperature, wind speed, UV index and weather condition are **live from [Open-Meteo](https://open-meteo.com)**, refreshed server-side every ~60 minutes; rip current from live NWS alerts; **red tide from FWC water samples** (see below)
 - **Beach Day Score** – 0–100 score calculated from safety and comfort factors
 - **Safety Status** – Go / Caution / Avoid per beach, derived from the same score
 - **Best Time To Go** – recommended visit window based on live UV and heat
@@ -267,7 +267,7 @@ Health check for the live weather pipeline. Returns **200** while the feed is he
     "ageMinutes": 0,
     "refreshIntervalMinutes": 60,
     "liveFields": ["airTemperature", "waterTemperature", "windSpeed", "uvIndex", "weatherCondition"],
-    "demoFields": ["ripCurrentRisk", "redTideStatus"],
+    "demoFields": [],
     "error": null
   }
 }
@@ -370,7 +370,9 @@ Beach **weather is live**. Air temperature, water temperature, wind speed, UV in
 
 > **Licensing:** the Open-Meteo free tier is **non-commercial only** and limited to about 10,000 calls/day. A paid Open-Meteo plan (or an equivalent licensed provider) is required before any commercial launch.
 
-**Rip current risk, red tide status and all utility estimates are still demo/mock data** and are not connected to any feed.
+**Red tide is live from FWC.** `services/redTideService.js` queries the Florida Fish and Wildlife Conservation Commission's public *Karenia brevis* sampling layer (ArcGIS, free, no key) every 3 hours: all samples from the last 14 days around our beaches. For each beach it takes the latest sample at every site within 8 km and shows the worst one, with FWC's categories (not present / very low / low / medium / high, cells per liter) and the sample date. FWC's own status map uses 8 days, but the public layer can lag about a week, so we look back 14 and always show the date. No sample nearby is reported as `no-recent-sample` (never "none"), and a failed fetch as `unavailable`. The response includes `redTide` per beach and `meta.redTideData`.
+
+Utility estimates are still demo data.
 
 If the Open-Meteo pipeline fails it is never silently replaced with defaults. The failure is logged with a `[weather] ERROR` prefix, exposed in `meta.liveData` on `/api/beaches`, returned as HTTP 503 from `/api/live-data-status`, and shown in the in-app disclaimer banner. Missing values render as `–`, never as estimates.
 
@@ -381,7 +383,6 @@ Do not use any of this for real safety decisions – always check official local
 ## Roadmap
 
 ### Beach Planner – Coming Soon
-- NOAA rip current and red tide feeds replacing the last demo condition fields
 - East Coast and South Florida regions
 - Crowd and parking condition indicators
 

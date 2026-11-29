@@ -38,7 +38,8 @@ export default function Footer() {
         </nav>
         <p className={styles.copy}>
           Weather, UV, waves and tides are live from Open-Meteo. Rip current and weather alerts are
-          live from the National Weather Service. Red tide and utility data are demo only.
+          live from the National Weather Service. Red tide comes from FWC samples. Utility costs are
+          estimates.
         </p>
         <p className={styles.copy}>© {new Date().getFullYear()} Florida Living Hub</p>
       </div>

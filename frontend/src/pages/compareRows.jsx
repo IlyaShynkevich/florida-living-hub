@@ -1,4 +1,5 @@
 import StatusBadge from '../components/StatusBadge/StatusBadge'
+import { redTideRank, redTideView } from '../utils/redTide'
 import { formatBeachTime, formatBeachDateTime } from '../utils/formatTime'
 import { AMENITY_ROWS, amenityText } from '../utils/amenities'
 
@@ -6,7 +7,7 @@ import { AMENITY_ROWS, amenityText } from '../utils/amenities'
 // site uses. Rows that can be compared have `rank(beach)`: a number where
 // bigger is better for a typical beach day, or null when unknown. In each such
 // row the best beach is marked "better" (green) and the worst "worse" (red).
-// Rows without `rank` (sun times, notes, demo data) are never marked.
+// Rows without `rank` (sun times, notes) are never marked.
 
 export const MAX_COMPARE = 3
 
@@ -136,7 +137,11 @@ export const COMPARE_GROUPS = [
       },
       { label: 'Rip current (NWS)', rank: ripRank, value: (b) => b.ripCurrent?.label || NA },
       { label: 'Weather alerts (NWS)', rank: alertsRank, value: alertsText },
-      { label: 'Red tide (demo data)', value: (b) => b.redTideStatus || NA },
+      {
+        label: 'Red tide (FWC)',
+        rank: (b) => (redTideRank(b) === null ? null : -redTideRank(b)),
+        value: (b) => redTideView(b.redTide).short,
+      },
     ],
   },
   {

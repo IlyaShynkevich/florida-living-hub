@@ -72,3 +72,26 @@ export function ripLevel(ripCurrent) {
 export function flagTone(label) {
   return { Go: 'good', Caution: 'poor', Avoid: 'bad' }[label] || 'none'
 }
+
+// Red tide from FWC samples: four steps above "not present" (FWC's own
+// categories). No recent sample or a failed feed shows no steps, never "none".
+const TIDE_STEPS = { 'not-present': 0, 'very-low': 1, low: 2, medium: 3, high: 4 }
+const TIDE_TONE = {
+  'not-present': 'good',
+  'very-low': 'poor',
+  low: 'poor',
+  medium: 'bad',
+  high: 'bad',
+}
+
+export function redTideLevel(redTide) {
+  const t = redTide || {}
+  if (t.status === 'sampled' && t.level in TIDE_STEPS) {
+    return { verdict: t.label, tone: TIDE_TONE[t.level], steps: TIDE_STEPS[t.level] }
+  }
+  return {
+    verdict: t.status === 'no-recent-sample' ? 'No recent sample' : 'Unavailable',
+    tone: 'none',
+    steps: 0,
+  }
+}

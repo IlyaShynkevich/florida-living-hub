@@ -186,7 +186,7 @@ export default function CompareBeachesPage() {
           <p className={styles.footnote}>
             Green and red compare these beaches only, for a typical beach day: calmer wind and
             waves, lower UV and rain, warmer water, air near 82&deg;F, easier parking and more
-            amenities count as better. Red tide is demo data, so it is never marked. Weather and
+            amenities count as better, and so does less red tide in recent FWC samples. Weather and
             alerts are live when available. Amenities come from official park pages, and &ldquo;Not
             confirmed&rdquo; means we could not find it there. Always check official local sources
             before swimming.
