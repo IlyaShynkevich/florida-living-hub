@@ -199,6 +199,19 @@ After adding or replacing a beach photo, make its WebP copies:
 
 ```bash
 cd frontend && npm run images
+### Uptime alerts
+
+`.github/workflows/uptime.yml` checks the website, the backend, the weather data and the NWS
+alerts feed every 15 minutes, for free. When something is still down after a second try, it
+opens one GitHub issue labeled `uptime` that mentions the owner, so GitHub sends an email.
+When everything works again, it comments "Recovered" and closes the issue.
+
+- Test the email: Actions tab, **Uptime check**, **Run workflow**, tick "Pretend the site is
+  down". The next normal run closes the test issue.
+- Run the same checks yourself:
+
+```bash
+cd backend && node scripts/uptime-check.js
 ```
 
 ### Security
