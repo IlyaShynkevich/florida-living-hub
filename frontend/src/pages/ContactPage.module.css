@@ -4,11 +4,16 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
-  align-items: start;
 }
+/* Side by side, both sides end on one line: the two cards on the left
+   share the extra height evenly, so neither looks stretched. */
 @media (min-width: 1024px) {
   .split {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: stretch;
+  }
+  .split > div > section {
+    flex: 1;
   }
 }
 
