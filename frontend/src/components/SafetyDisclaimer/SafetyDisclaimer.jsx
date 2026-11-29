@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styles from './SafetyDisclaimer.module.css'
 
 /**
@@ -53,7 +54,8 @@ export default function SafetyDisclaimer({ showDataStatus = true, liveData = nul
         <p className={styles.text}>
           <strong>Florida Living Hub provides decision-support information only.</strong>{' '}
           Conditions can change quickly. Always follow official beach warnings, posted flags,
-          lifeguard instructions, county alerts, and weather advisories.
+          lifeguard instructions, county alerts, and weather advisories.{' '}
+          <Link to="/safety" className={styles.more}>Read the full safety disclaimer</Link>
         </p>
       </div>
 

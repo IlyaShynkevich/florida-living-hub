@@ -82,3 +82,5 @@
   .text  { font-size: 0.82rem; }
   .statusText { font-size: 0.75rem; }
 }
+
+.more { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }

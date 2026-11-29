@@ -21,6 +21,11 @@ export default function Footer() {
           <Link to="/about">About</Link>
           <a href="/about#roadmap">Roadmap</a>
         </nav>
+        <nav className={styles.links} aria-label="Legal">
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/safety">Beach Safety</Link>
+        </nav>
         <p className={styles.copy}>
           Weather, UV, waves and tides are live from Open-Meteo. Rip current and weather alerts are live from the National Weather Service. Red tide and utility data are demo only.
         </p>
