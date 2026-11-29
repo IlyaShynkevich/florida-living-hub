@@ -12,6 +12,14 @@ on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
+  # Rebuild right after a backend change lands on main, so the published file
+  # always has every field the new code reads (the hourly timeline was missing
+  # on the live site because the file was still in the old format).
+  push:
+    branches: [main]
+    paths:
+      - "backend/src/**"
+      - "backend/scripts/snapshot-weather.js"
   pull_request:
     paths:
       - ".github/workflows/weather-snapshot.yml"
@@ -35,6 +43,7 @@ jobs:
       - name: Fetch Open-Meteo for all beaches
         run: node backend/scripts/snapshot-weather.js "$RUNNER_TEMP/weather-snapshot.json"
       - name: Save a copy of the live beach API for fast first paint
+        if: github.event_name != 'pull_request'
         # The website shows this copy (clearly labeled with its age) while the
         # free Render backend wakes up. If production can't be reached, the
         # previous copy is kept so the file never disappears.
@@ -50,7 +59,10 @@ jobs:
           else
             echo "production unreachable and no previous copy"
           fi
+      # Pull requests only test the script: publishing from a branch would
+      # replace the live data with whatever that branch's code produces.
       - name: Publish to the weather-data branch
+        if: github.event_name != 'pull_request'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

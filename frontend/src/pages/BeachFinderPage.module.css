@@ -77,8 +77,8 @@
 .sectionCount {
   font-family: var(--font-sans);
   font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--text-light);
+  font-weight: 600;
+  color: var(--teal);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -179,21 +179,31 @@
   margin-top: var(--space-3);
 }
 .compareLink {
-  margin-right: var(--space-4);
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: 44px;
   padding: 0 var(--space-5);
-  border: 1px solid var(--blue);
   border-radius: var(--radius-sm);
-  background: var(--white);
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--blue-dark);
+  color: var(--white);
   transition: background 0.15s;
 }
-.compareLink:hover {
-  background: var(--blue-light);
+/* Two colored actions: teal for the map, coral for compare. */
+.mapBtn {
+  background: var(--teal);
+}
+.mapBtn:hover {
+  background: #045c68;
+  color: var(--white);
+}
+.compareBtn {
+  background: var(--coral-strong);
+}
+.compareBtn:hover {
+  background: #ad3a24;
+  color: var(--white);
 }
 
 .empty {

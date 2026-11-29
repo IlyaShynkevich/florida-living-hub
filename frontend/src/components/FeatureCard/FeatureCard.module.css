@@ -1,4 +1,8 @@
 .card {
+  --tone: var(--blue);
+  --tone-bg: var(--blue-light);
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: var(--white);
@@ -15,6 +19,56 @@
     box-shadow: var(--shadow-hover);
     border-color: rgba(11, 48, 87, 0.18);
   }
+}
+
+/* A full-width color band along the top edge, one brand color per card. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--tone);
+}
+.aqua {
+  --tone: var(--aqua);
+  --tone-bg: #e2f5f8;
+}
+.teal {
+  --tone: var(--teal);
+  --tone-bg: #dff0f1;
+}
+.coral {
+  --tone: var(--coral);
+  --tone-bg: #fde8e3;
+}
+.sun {
+  --tone: var(--yellow);
+  --tone-bg: #fdf1d6;
+}
+
+.iconTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--tone-bg);
+  color: var(--tone);
+}
+/* Text on light tints needs the darker shade of each accent for contrast. */
+.coral .iconTile,
+.coral .cta {
+  color: var(--coral-strong);
+}
+.sun .iconTile,
+.sun .cta {
+  color: var(--amber-text);
+}
+.aqua .iconTile,
+.aqua .cta {
+  color: #0b6f80;
 }
 
 .title {
@@ -36,7 +90,7 @@
   margin-top: var(--space-4);
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--coral-strong);
+  color: var(--tone);
 }
 
 /* ---- Tap feedback ---- */

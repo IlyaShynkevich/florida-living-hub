@@ -1,9 +1,10 @@
-/* A quiet note, not a warning box. A big yellow banner on every page trains
-   people to skip it (banner blindness); real warnings, like an active rip
-   current statement, keep their color so they still stand out. */
+/* A short note with a soft sun tint so it reads as "worth a glance" without
+   shouting. Kept to two lines so people don't learn to skip it (banner
+   blindness); real warnings, like an active rip current statement, use
+   stronger colors so they still stand out. */
 .wrapper {
-  background: var(--white);
-  border: 1px solid rgba(11, 48, 87, 0.1);
+  background: #fff8e8;
+  border: 1px solid #f1dfb3;
   border-radius: var(--radius-sm);
   padding: var(--space-3) var(--space-4);
   display: flex;
