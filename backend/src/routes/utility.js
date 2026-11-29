@@ -1,6 +1,11 @@
 const express = require("express");
 const router = express.Router();
-const { electricityBase, waterBase, internetCost, waterPerPerson } = require("../data/utilityRates");
+const {
+  electricityBase,
+  waterBase,
+  internetCost,
+  waterPerPerson,
+} = require("../data/utilityRates");
 
 // POST /api/utility-estimate
 router.post("/utility-estimate", (req, res) => {
@@ -19,14 +24,17 @@ router.post("/utility-estimate", (req, res) => {
     }
     // Accept 3 or "3", but not "3abc", 2.5, arrays or objects.
     const people =
-      typeof numberOfPeople === "number" || (typeof numberOfPeople === "string" && /^\d+$/.test(numberOfPeople.trim()))
+      typeof numberOfPeople === "number" ||
+      (typeof numberOfPeople === "string" && /^\d+$/.test(numberOfPeople.trim()))
         ? Number(numberOfPeople)
         : NaN;
     if (!Number.isInteger(people) || people < 1 || people > 5) {
       return res.status(400).json({ success: false, message: "Number of people must be 1–5" });
     }
     if (internetNeeded !== undefined && typeof internetNeeded !== "boolean") {
-      return res.status(400).json({ success: false, message: "internetNeeded must be true or false" });
+      return res
+        .status(400)
+        .json({ success: false, message: "internetNeeded must be true or false" });
     }
 
     const electricity = electricityBase[city][apartmentSize];
@@ -44,10 +52,10 @@ router.post("/utility-estimate", (req, res) => {
           electricity,
           water,
           internet,
-          total
+          total,
         },
-        disclaimer: "These are rough estimates and should not be treated as exact prices."
-      }
+        disclaimer: "These are rough estimates and should not be treated as exact prices.",
+      },
     });
   } catch (err) {
     console.error("[utility] calculation failed:", err.stack || err);

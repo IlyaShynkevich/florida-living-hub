@@ -8,7 +8,9 @@
   transition: transform 0.2s ease;
 }
 @media (hover: hover) {
-  .card:hover { transform: translateY(-5px); }
+  .card:hover {
+    transform: translateY(-5px);
+  }
 }
 
 /* Inner rotates; both faces are stacked in the same grid cell so the
@@ -21,8 +23,14 @@
   border-radius: var(--radius);
   cursor: pointer;
 }
-.inner.flipped { transform: rotateY(180deg); }
-.inner:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: var(--radius); }
+.inner.flipped {
+  transform: rotateY(180deg);
+}
+.inner:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
 
 .face {
   grid-area: 1 / 1;
@@ -31,7 +39,7 @@
   min-width: 0;
   overflow: hidden;
   background: var(--white);
-  border: 1px solid rgba(11,48,87,0.06);
+  border: 1px solid rgba(11, 48, 87, 0.06);
   border-top: 4px solid transparent;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -45,17 +53,32 @@
   --face-rot: 0deg;
   --face-press: 1;
   transform: rotateY(var(--face-rot)) scale(var(--face-press));
-  transition: transform var(--tap-dur) ease, box-shadow var(--tap-dur) ease;
+  transition:
+    transform var(--tap-dur) ease,
+    box-shadow var(--tap-dur) ease;
 }
-.card:hover .face { box-shadow: var(--shadow-hover); }
-.back { --face-rot: 180deg; }
+.card:hover .face {
+  box-shadow: var(--shadow-hover);
+}
+.back {
+  --face-rot: 180deg;
+}
 
-.Go .face      { border-top-color: var(--green); }
-.Caution .face { border-top-color: var(--yellow); }
-.Avoid .face   { border-top-color: var(--red); }
+.Go .face {
+  border-top-color: var(--green);
+}
+.Caution .face {
+  border-top-color: var(--yellow);
+}
+.Avoid .face {
+  border-top-color: var(--red);
+}
 
 /* ---------------- Front ---------------- */
-.media { position: relative; width: 100%; }
+.media {
+  position: relative;
+  width: 100%;
+}
 .image {
   display: block;
   width: 100%;
@@ -75,21 +98,37 @@
 .demoBadge {
   font-size: 0.7rem;
   font-weight: 700;
-  background: rgba(255,255,255,0.92);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--text-mid);
   border-radius: 5px;
   padding: 2px 7px;
   white-space: nowrap;
   letter-spacing: 0.03em;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
-.liveBadge   { color: #1b5e20; }
-.brokenBadge { color: #b71c1c; }
+.liveBadge {
+  color: #1b5e20;
+}
+.brokenBadge {
+  color: #b71c1c;
+}
 
-.body { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.15rem 1.25rem 1.05rem; flex: 1; }
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.15rem 1.25rem 1.05rem;
+  flex: 1;
+}
 
-.name { font-size: 1.18rem; font-weight: 600; color: var(--blue-dark); margin-bottom: 0.15rem; line-height: 1.25; }
+.name {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+  margin-bottom: 0.15rem;
+  line-height: 1.25;
+}
 .location {
   font-size: 0.8rem;
   color: var(--text-light);
@@ -113,8 +152,17 @@
   padding-top: 0.7rem;
   border-top: 1px solid var(--sand-dark);
 }
-.metaItem { display: flex; align-items: flex-start; gap: 0.45rem; font-size: 0.8rem; color: var(--text-mid); }
-.metaIcon { flex-shrink: 0; line-height: 1.4; }
+.metaItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-mid);
+}
+.metaIcon {
+  flex-shrink: 0;
+  line-height: 1.4;
+}
 .parkingText {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -124,9 +172,20 @@
 }
 
 /* ---------------- Back ---------------- */
-.backBody { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.15rem 1.25rem 1.05rem; flex: 1; }
+.backBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.15rem 1.25rem 1.05rem;
+  flex: 1;
+}
 
-.backHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }
+.backHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
 .backKicker {
   display: block;
   font-size: 0.72rem;
@@ -137,7 +196,11 @@
   margin-bottom: 0.2rem;
 }
 
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
 .stat {
   display: flex;
   flex-direction: column;
@@ -148,9 +211,19 @@
   padding: 0.55rem 0.25rem;
   text-align: center;
 }
-.statIcon  { font-size: 1.1rem; }
-.statLabel { font-size: 0.75rem; color: var(--text-light); margin-top: 0.1rem; }
-.statValue { font-size: 0.92rem; font-weight: 700; color: var(--text-dark); }
+.statIcon {
+  font-size: 1.1rem;
+}
+.statLabel {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 0.1rem;
+}
+.statValue {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
 
 .liveError {
   font-size: 0.72rem;
@@ -165,15 +238,45 @@
   letter-spacing: 0.01em;
 }
 
-.risks { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.riskBadge { font-size: 0.75rem; padding: 0.22rem 0.65rem; border-radius: 20px; font-weight: 600; }
-.riskLow  { background: var(--green-light);  color: var(--green); }
-.riskMod  { background: var(--yellow-light); color: var(--amber-text); }
-.riskHigh { background: var(--red-light);    color: var(--red); }
-.tideNone { background: var(--green-light);  color: var(--green); }
-.tideLow  { background: var(--yellow-light); color: var(--amber-text); }
-.tideMed  { background: #ffe8cc; color: #b34700; }
-.tideHigh { background: var(--red-light);    color: var(--red); }
+.risks {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.riskBadge {
+  font-size: 0.75rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.riskLow {
+  background: var(--green-light);
+  color: var(--green);
+}
+.riskMod {
+  background: var(--yellow-light);
+  color: var(--amber-text);
+}
+.riskHigh {
+  background: var(--red-light);
+  color: var(--red);
+}
+.tideNone {
+  background: var(--green-light);
+  color: var(--green);
+}
+.tideLow {
+  background: var(--yellow-light);
+  color: var(--amber-text);
+}
+.tideMed {
+  background: #ffe8cc;
+  color: #b34700;
+}
+.tideHigh {
+  background: var(--red-light);
+  color: var(--red);
+}
 
 /* ---------------- Shared footer + flip affordance ---------------- */
 .footer {
@@ -184,8 +287,15 @@
   gap: 0.5rem;
   padding-top: 0.7rem;
 }
-.detailsLink { font-size: 0.85rem; font-weight: 700; color: var(--coral-strong); white-space: nowrap; }
-.detailsLink:hover { text-decoration: underline; }
+.detailsLink {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--coral-strong);
+  white-space: nowrap;
+}
+.detailsLink:hover {
+  text-decoration: underline;
+}
 
 .flipHint {
   display: inline-flex;
@@ -200,17 +310,29 @@
   padding: 0.2rem 0.55rem;
   white-space: nowrap;
 }
-.flipIcon { font-size: 0.85rem; line-height: 1; }
+.flipIcon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
 
 /* Nudge the flip hint on hover so the interaction reads as available */
-.card:hover .flipIcon { animation: nudge 0.8s ease; }
+.card:hover .flipIcon {
+  animation: nudge 0.8s ease;
+}
 @keyframes nudge {
-  0%, 100% { transform: rotate(0deg); }
-  50%      { transform: rotate(180deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
 }
 
 @media (max-width: 400px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 760px) {
@@ -224,8 +346,13 @@
     padding: 0 6px;
     margin-inline-start: -6px;
   }
-  .footer { padding-top: 0.35rem; }
-  .flipHint { font-size: 0.75rem; padding-block: 6px; }
+  .footer {
+    padding-top: 0.35rem;
+  }
+  .flipHint {
+    font-size: 0.75rem;
+    padding-block: 6px;
+  }
 }
 
 /* ---- Tap feedback ----
@@ -238,10 +365,14 @@
      prefers-reduced-motion – which would leave those users with no feedback at
      all. The shadow tightening is not motion, so it survives and still reads
      as "pressed into the page". */
-  box-shadow: 0 1px 3px rgba(9,42,74,0.16);
+  box-shadow: 0 1px 3px rgba(9, 42, 74, 0.16);
 }
 
-.detailsLink { transition: color var(--tap-dur) ease, transform var(--tap-dur) ease; }
+.detailsLink {
+  transition:
+    color var(--tap-dur) ease,
+    transform var(--tap-dur) ease;
+}
 .detailsLink:active {
   color: var(--coral);
   transform: scale(var(--tap-press));

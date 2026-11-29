@@ -3,7 +3,7 @@
   border-radius: var(--radius);
   padding: 1.4rem 1.5rem;
   box-shadow: var(--shadow);
-  border: 1px solid rgba(11,48,87,0.06);
+  border: 1px solid rgba(11, 48, 87, 0.06);
   margin-bottom: 1rem;
 }
 
@@ -54,11 +54,23 @@
   padding: 0.6rem 0.75rem;
 }
 
-.icon { grid-row: span 2; font-size: 1.2rem; }
-.label { font-size: 0.75rem; color: var(--text-mid); }
-.value { font-size: 1rem; color: var(--text-dark); }
+.icon {
+  grid-row: span 2;
+  font-size: 1.2rem;
+}
+.label {
+  font-size: 0.75rem;
+  color: var(--text-mid);
+}
+.value {
+  font-size: 1rem;
+  color: var(--text-dark);
+}
 
-.empty { color: var(--text-mid); margin: 0; }
+.empty {
+  color: var(--text-mid);
+  margin: 0;
+}
 
 .footer {
   margin: 0.8rem 0 0;

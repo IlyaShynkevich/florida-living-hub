@@ -27,7 +27,12 @@ const post = (base, body, headers = {}) =>
     body: typeof body === "string" ? body : JSON.stringify(body),
   });
 
-const VALID = { city: Object.keys(require("../src/data/utilityRates").electricityBase)[0], apartmentSize: "Studio", numberOfPeople: 2, internetNeeded: true };
+const VALID = {
+  city: Object.keys(require("../src/data/utilityRates").electricityBase)[0],
+  apartmentSize: "Studio",
+  numberOfPeople: 2,
+  internetNeeded: true,
+};
 
 test("security headers are set and x-powered-by is hidden", async () => {
   await withServer(async (base) => {
@@ -50,7 +55,10 @@ test("CORS allows the configured origin only", async () => {
 });
 
 test("parseOrigins strips trailing slashes and rejects junk", () => {
-  assert.deepEqual(parseOrigins(` ${ORIGIN}/ , http://localhost:5173`), [ORIGIN, "http://localhost:5173"]);
+  assert.deepEqual(parseOrigins(` ${ORIGIN}/ , http://localhost:5173`), [
+    ORIGIN,
+    "http://localhost:5173",
+  ]);
   assert.throws(() => parseOrigins("florida.vercel.app"));
   assert.throws(() => parseOrigins("https://x.vercel.app/path"));
   assert.throws(() => resolveAllowedOrigins({ isProduction: true, rawOrigins: "" }));

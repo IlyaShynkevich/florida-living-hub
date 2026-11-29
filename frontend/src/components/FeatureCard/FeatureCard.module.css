@@ -3,20 +3,28 @@
   border-radius: var(--radius);
   padding: 1.85rem 1.6rem;
   box-shadow: var(--shadow);
-  border: 1px solid rgba(11,48,87,0.06);
+  border: 1px solid rgba(11, 48, 87, 0.06);
   text-align: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.clickable { cursor: pointer; }
+.clickable {
+  cursor: pointer;
+}
 @media (hover: hover) {
   .clickable:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-hover);
-    border-color: rgba(23,162,184,0.35);
+    border-color: rgba(23, 162, 184, 0.35);
   }
 }
-.clickable:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.clickable:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
 
 .icon {
   width: 56px;
@@ -29,7 +37,7 @@
   line-height: 1;
   border-radius: 16px;
   background: linear-gradient(150deg, var(--blue-light), #d5eef1);
-  box-shadow: inset 0 0 0 1px rgba(5,112,126,0.12);
+  box-shadow: inset 0 0 0 1px rgba(5, 112, 126, 0.12);
 }
 
 .title {
@@ -40,7 +48,11 @@
   line-height: 1.3;
 }
 
-.description { font-size: 0.9rem; color: var(--text-mid); line-height: 1.55; }
+.description {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  line-height: 1.55;
+}
 
 .cta {
   margin-top: 0.9rem;
@@ -50,10 +62,17 @@
 }
 
 /* ---- Tap feedback ---- */
-.clickable { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.clickable {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
 .clickable:active {
   transform: scale(var(--tap-sink));
-  border-color: rgba(226,89,63,0.45);
+  border-color: rgba(226, 89, 63, 0.45);
   transition-duration: var(--tap-dur);
 }
-.clickable:active .cta { color: var(--coral); }
+.clickable:active .cta {
+  color: var(--coral);
+}

@@ -58,7 +58,9 @@ export default function TodayAtBeach({ today }) {
       <ul className={styles.grid}>
         {items.map((it) => (
           <li key={it.label} className={styles.item}>
-            <span className={styles.icon} aria-hidden="true">{it.icon}</span>
+            <span className={styles.icon} aria-hidden="true">
+              {it.icon}
+            </span>
             <span className={styles.label}>{it.label}</span>
             <strong className={`${styles.value} tnum`}>{it.value}</strong>
           </li>

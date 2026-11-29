@@ -69,25 +69,31 @@ function conditionsFromHourly(json, now = new Date()) {
   const periods = (json && json.properties && json.properties.periods) || [];
   const nowMs = now.getTime();
   const current = periods.find((p) => Date.parse(p.endTime) > nowMs) || null;
-  const issues = ["Backup source: NWS forecast (Open-Meteo unavailable) – no UV, water temperature, waves or tides"];
+  const issues = [
+    "Backup source: NWS forecast (Open-Meteo unavailable) – no UV, water temperature, waves or tides",
+  ];
 
   const airTemperature =
     current && typeof current.temperature === "number"
-      ? Math.round(current.temperatureUnit === "C" ? (current.temperature * 9) / 5 + 32 : current.temperature)
+      ? Math.round(
+          current.temperatureUnit === "C" ? (current.temperature * 9) / 5 + 32 : current.temperature
+        )
       : null;
   const windSpeed = current ? parseWindMph(current.windSpeed) : null;
   const weatherCondition = current ? shortForecastToCondition(current.shortForecast) : null;
   if (!current) issues.push("NWS returned no current forecast period");
-  else if (weatherCondition === null) issues.push(`unrecognised NWS forecast text "${current.shortForecast}"`);
+  else if (weatherCondition === null)
+    issues.push(`unrecognised NWS forecast text "${current.shortForecast}"`);
 
   const today = beachDay(now.toISOString());
   const rainHours = periods
     .filter((p) => beachDay(p.startTime) === today)
     .map((p) => ({
       at: new Date(p.startTime).toISOString(),
-      chance: p.probabilityOfPrecipitation && typeof p.probabilityOfPrecipitation.value === "number"
-        ? p.probabilityOfPrecipitation.value
-        : null,
+      chance:
+        p.probabilityOfPrecipitation && typeof p.probabilityOfPrecipitation.value === "number"
+          ? p.probabilityOfPrecipitation.value
+          : null,
     }))
     .filter((h) => h.chance !== null);
 

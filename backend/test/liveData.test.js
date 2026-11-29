@@ -16,13 +16,21 @@ const OFFSET = -5 * 3600; // EST
 
 function hours(startLocal, n) {
   const base = Date.parse(`${startLocal}Z`);
-  return Array.from({ length: n }, (_, i) => new Date(base + i * 3600e3).toISOString().slice(0, 16));
+  return Array.from({ length: n }, (_, i) =>
+    new Date(base + i * 3600e3).toISOString().slice(0, 16)
+  );
 }
 
 function forecastPayload() {
   return beaches.map(() => ({
     utc_offset_seconds: OFFSET,
-    current: { time: "2026-11-29T12:00", temperature_2m: 78.4, wind_speed_10m: 7.2, uv_index: 4.6, weather_code: 1 },
+    current: {
+      time: "2026-11-29T12:00",
+      temperature_2m: 78.4,
+      wind_speed_10m: 7.2,
+      uv_index: 4.6,
+      weather_code: 1,
+    },
     daily: {
       time: ["2026-11-29"],
       sunrise: ["2026-11-29T07:02"],
@@ -33,7 +41,9 @@ function forecastPayload() {
     hourly: {
       time: hours("2026-11-29T00:00", 24),
       // dry until 3 PM, wet 3–6 PM, dry after
-      precipitation_probability: Array.from({ length: 24 }, (_, h) => (h >= 15 && h < 18 ? 70 : 10)),
+      precipitation_probability: Array.from({ length: 24 }, (_, h) =>
+        h >= 15 && h < 18 ? 70 : 10
+      ),
     },
   }));
 }
@@ -44,7 +54,12 @@ function marinePayload() {
   const levels = t.map((_, i) => 0.4 * Math.cos((2 * Math.PI * i) / 12.42));
   return beaches.map(() => ({
     utc_offset_seconds: OFFSET,
-    current: { time: "2026-11-29T12:00", sea_surface_temperature: 72.1, wave_height: 0.45, wave_period: 4.2 },
+    current: {
+      time: "2026-11-29T12:00",
+      sea_surface_temperature: 72.1,
+      wave_height: 0.45,
+      wave_period: 4.2,
+    },
     hourly: { time: t, sea_level_height_msl: levels },
   }));
 }
@@ -65,7 +80,10 @@ const RIP_ALERT = {
 };
 
 function json(body) {
-  return new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify(body), {
+    status: 200,
+    headers: { "Content-Type": "application/json" },
+  });
 }
 
 test.before(() => {
@@ -159,12 +177,18 @@ test("rip current derivation never invents a level", () => {
   assert.deepEqual(deriveRipCurrent([]).status, "no-alert");
   assert.equal(deriveRipCurrent([]).risk, null);
   assert.equal(
-    deriveRipCurrent([{ event: "Beach Hazards Statement", description: "Moderate rip currents and rough surf." }]).risk,
+    deriveRipCurrent([
+      { event: "Beach Hazards Statement", description: "Moderate rip currents and rough surf." },
+    ]).risk,
     "Moderate"
   );
   assert.equal(
-    deriveRipCurrent([{ event: "Beach Hazards Statement", headline: "High risk of rip currents" }]).risk,
+    deriveRipCurrent([{ event: "Beach Hazards Statement", headline: "High risk of rip currents" }])
+      .risk,
     "High"
   );
-  assert.equal(deriveRipCurrent([{ event: "Heat Advisory", description: "Hot." }]).status, "no-alert");
+  assert.equal(
+    deriveRipCurrent([{ event: "Heat Advisory", description: "Hot." }]).status,
+    "no-alert"
+  );
 });

@@ -5,7 +5,12 @@ import BeachScore from '../BeachScore/BeachScore'
 import styles from './BeachFlipCard.module.css'
 
 const riskColor = { Low: styles.riskLow, Moderate: styles.riskMod, High: styles.riskHigh }
-const tideColor = { None: styles.tideNone, Low: styles.tideLow, Medium: styles.tideMed, High: styles.tideHigh }
+const tideColor = {
+  None: styles.tideNone,
+  Low: styles.tideLow,
+  Medium: styles.tideMed,
+  High: styles.tideHigh,
+}
 
 // Weather/UV/temps come from Open-Meteo; rip current from NWS alerts; red tide is still demo.
 // A degraded or unavailable feed is called out on the card rather than hidden.
@@ -59,14 +64,20 @@ export default function BeachFlipCard({ beach }) {
               src={beach.imageUrl}
               alt={`${beach.name} shoreline`}
               loading="lazy"
-              onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/placeholder-beach.svg' }}
+              onError={(e) => {
+                e.currentTarget.onerror = null
+                e.currentTarget.src = '/images/placeholder-beach.svg'
+              }}
             />
             <div className={styles.mediaBadges}>
               <StatusBadge status={beach.status} />
               {dataBadge && (
                 <span
                   className={`${styles.demoBadge} ${dataBadge.broken ? styles.brokenBadge : styles.liveBadge}`}
-                  title={beach.liveDataError || 'Weather, UV and water temperature are live from Open-Meteo. Rip current comes from live NWS alerts. Red tide is demo data.'}
+                  title={
+                    beach.liveDataError ||
+                    'Weather, UV and water temperature are live from Open-Meteo. Rip current comes from live NWS alerts. Red tide is demo data.'
+                  }
                 >
                   {dataBadge.text}
                 </span>
@@ -77,7 +88,9 @@ export default function BeachFlipCard({ beach }) {
           <div className={styles.body}>
             <div>
               <h3 className={styles.name}>{beach.name}</h3>
-              <p className={styles.location}>{beach.cityOrArea} &middot; {beach.region}</p>
+              <p className={styles.location}>
+                {beach.cityOrArea} &middot; {beach.region}
+              </p>
             </div>
 
             <p className={styles.description}>{beach.shortDescription}</p>
@@ -94,11 +107,18 @@ export default function BeachFlipCard({ beach }) {
             </div>
 
             <div className={styles.footer}>
-              <Link className={styles.detailsLink} to={`/beaches/${beach.id}`} onClick={stop} onKeyDown={stop}>
+              <Link
+                className={styles.detailsLink}
+                to={`/beaches/${beach.id}`}
+                onClick={stop}
+                onKeyDown={stop}
+              >
                 View Details →
               </Link>
               <span className={styles.flipHint}>
-                <span className={styles.flipIcon} aria-hidden="true">⟳</span>
+                <span className={styles.flipIcon} aria-hidden="true">
+                  ⟳
+                </span>
                 Tap for conditions
               </span>
             </div>
@@ -125,7 +145,9 @@ export default function BeachFlipCard({ beach }) {
               <div className={styles.stat}>
                 <span className={styles.statIcon}>🌊</span>
                 <span className={styles.statLabel}>Water</span>
-                <span className={`${styles.statValue} tnum`}>{beach.waterTemperature ?? '–'}°F</span>
+                <span className={`${styles.statValue} tnum`}>
+                  {beach.waterTemperature ?? '–'}°F
+                </span>
               </div>
               <div className={styles.stat}>
                 <span className={styles.statIcon}>💨</span>
@@ -140,7 +162,9 @@ export default function BeachFlipCard({ beach }) {
             </div>
 
             {beach.liveDataError && (
-              <p className={styles.liveError} role="alert">⚠ {beach.liveDataError}</p>
+              <p className={styles.liveError} role="alert">
+                ⚠ {beach.liveDataError}
+              </p>
             )}
 
             <div className={styles.risks}>
@@ -152,18 +176,29 @@ export default function BeachFlipCard({ beach }) {
               </span>
             </div>
             {beach.alerts?.length > 0 && (
-              <p className={styles.liveError} role="alert">⚠ {beach.alerts.map((a) => a.event).join(', ')}</p>
+              <p className={styles.liveError} role="alert">
+                ⚠ {beach.alerts.map((a) => a.event).join(', ')}
+              </p>
             )}
-            <p className={styles.demoNote}>Rip current from NWS alerts. Red tide is demo data – not live.</p>
+            <p className={styles.demoNote}>
+              Rip current from NWS alerts. Red tide is demo data – not live.
+            </p>
 
             <BeachScore score={beach.beachScore} />
 
             <div className={styles.footer}>
-              <Link className={styles.detailsLink} to={`/beaches/${beach.id}`} onClick={stop} onKeyDown={stop}>
+              <Link
+                className={styles.detailsLink}
+                to={`/beaches/${beach.id}`}
+                onClick={stop}
+                onKeyDown={stop}
+              >
                 View Details →
               </Link>
               <span className={styles.flipHint}>
-                <span className={styles.flipIcon} aria-hidden="true">⟳</span>
+                <span className={styles.flipIcon} aria-hidden="true">
+                  ⟳
+                </span>
                 Tap for overview
               </span>
             </div>

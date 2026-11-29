@@ -44,9 +44,9 @@ export default function PrivacyPage() {
           <h2>Technical logs from our hosting providers</h2>
           <p>
             Like almost every website, the companies that host us automatically record basic
-            technical details when your browser connects, such as your IP address, browser type,
-            the page requested and the time. They use these logs to run, secure and debug the
-            service, and keep them for a limited time under their own policies.
+            technical details when your browser connects, such as your IP address, browser type, the
+            page requested and the time. They use these logs to run, secure and debug the service,
+            and keep them for a limited time under their own policies.
           </p>
           <ul>
             <li>
@@ -76,16 +76,16 @@ export default function PrivacyPage() {
           <ul>
             <li>
               <strong>Open-Meteo</strong>: weather, UV, water temperature, waves and tides. A
-              scheduled GitHub Actions job also fetches this data about every 30 minutes as a
-              backup copy.
+              scheduled GitHub Actions job also fetches this data about every 30 minutes as a backup
+              copy.
             </li>
             <li>
               <strong>National Weather Service (NWS)</strong>: rip current statements, weather
               alerts and backup forecasts.
             </li>
             <li>
-              <strong>NOAA</strong>: long-term typical conditions used when live data is
-              temporarily unavailable.
+              <strong>NOAA</strong>: long-term typical conditions used when live data is temporarily
+              unavailable.
             </li>
           </ul>
           <p>
@@ -97,8 +97,8 @@ export default function PrivacyPage() {
         <section className={styles.section}>
           <h2>Children</h2>
           <p>
-            This site is for a general audience and is not directed at children under 13. We do
-            not knowingly collect personal information from anyone, including children.
+            This site is for a general audience and is not directed at children under 13. We do not
+            knowingly collect personal information from anyone, including children.
           </p>
         </section>
 
@@ -107,7 +107,10 @@ export default function PrivacyPage() {
           <p>
             If we change how this site handles information, we will update this page and the
             &ldquo;Last updated&rdquo; date above. Questions? Open an issue on our{' '}
-            <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">GitHub page</a>.
+            <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">
+              GitHub page
+            </a>
+            .
           </p>
           <p>
             See also our <Link to="/terms">Terms of Use</Link> and{' '}

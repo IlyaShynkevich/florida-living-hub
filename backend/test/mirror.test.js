@@ -14,13 +14,27 @@ test("rate-limited -> GitHub mirror snapshot is used as live data", async () => 
   const fetchedAt = new Date(Date.now() - 20 * 60 * 1000).toISOString();
   global.fetch = async (url) => {
     const u = String(url);
-    if (u.includes("open-meteo.com")) return json({ error: true, reason: "Daily API request limit exceeded." }, 429);
+    if (u.includes("open-meteo.com"))
+      return json({ error: true, reason: "Daily API request limit exceeded." }, 429);
     if (u.startsWith("https://mirror.test/")) {
       mirrorCalls += 1;
       return json({
         version: 1,
         fetchedAt,
-        snapshot: [["siesta-key", { airTemperature: 70, waterTemperature: 71, windSpeed: 9, uvIndex: 3.2, weatherCondition: "Cloudy", issues: [], extras: null }]],
+        snapshot: [
+          [
+            "siesta-key",
+            {
+              airTemperature: 70,
+              waterTemperature: 71,
+              windSpeed: 9,
+              uvIndex: 3.2,
+              weatherCondition: "Cloudy",
+              issues: [],
+              extras: null,
+            },
+          ],
+        ],
         rateLimitedUntil: 0,
         rateLimitStreak: 0,
       });

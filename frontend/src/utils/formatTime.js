@@ -15,6 +15,9 @@ export function formatBeachDateTime(iso) {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return '–'
   return d.toLocaleString('en-US', {
-    weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: BEACH_TZ,
+    weekday: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: BEACH_TZ,
   })
 }

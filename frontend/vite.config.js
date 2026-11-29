@@ -9,9 +9,9 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'http://localhost:3001',
-        changeOrigin: true
-      }
-    }
+        changeOrigin: true,
+      },
+    },
   },
   // Component tests (Vitest + Testing Library). Run with: npm test
   test: {

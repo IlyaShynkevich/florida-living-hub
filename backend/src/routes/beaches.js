@@ -81,7 +81,14 @@ function enrichBeach(beach, now = new Date()) {
   const isTypical = live && live.source === "typical";
   const isNws = live && live.source === "nws";
   const scoringInput = isTypical
-    ? { ...merged, airTemperature: null, waterTemperature: null, windSpeed: null, uvIndex: null, weatherCondition: null }
+    ? {
+        ...merged,
+        airTemperature: null,
+        waterTemperature: null,
+        windSpeed: null,
+        uvIndex: null,
+        weatherCondition: null,
+      }
     : { ...merged, uvNotProvided: isNws };
   const scored = calculateBeachScore(scoringInput);
   const { parkingDifficulty, heatRisk, missingLiveInputs } = scored;
@@ -93,7 +100,9 @@ function enrichBeach(beach, now = new Date()) {
   const ageText = isLastKnown ? formatAge(live.ageMinutes) : null;
   if (isLastKnown) {
     // Old weather can still be useful, but never as a confident "Go".
-    warnings.unshift(`Based on the last weather reading, ${ageText} old – conditions may have changed.`);
+    warnings.unshift(
+      `Based on the last weather reading, ${ageText} old – conditions may have changed.`
+    );
     if (label === "Go") {
       label = "Caution";
       explanation = `Looked good ${ageText} ago, but the weather feed hasn't updated since. Check a current forecast before going.`;

@@ -1,35 +1,41 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 :root {
   /* --- Ocean (primary) --- */
-  --ocean-900:  #072b4a;
-  --blue-dark:  #0b3057;
-  --blue:       #145a94;
+  --ocean-900: #072b4a;
+  --blue-dark: #0b3057;
+  --blue: #145a94;
   --blue-light: #e4f0fb;
-  --teal:       #05707e;
-  --aqua:       #17a2b8;   /* bright decorative accent on light bg */
+  --teal: #05707e;
+  --aqua: #17a2b8; /* bright decorative accent on light bg */
 
   /* --- Sunset coral (accent) --- */
-  --coral:        #e2593f;
-  --coral-strong: #c7442b;  /* use when white text sits on top (AA) */
+  --coral: #e2593f;
+  --coral-strong: #c7442b; /* use when white text sits on top (AA) */
 
   /* --- Sand / warm neutral --- */
-  --sand:      #f6f1e9;
+  --sand: #f6f1e9;
   --sand-dark: #e6dccb;
-  --cream:     #fbf7f0;
+  --cream: #fbf7f0;
 
   /* --- Semantic status --- */
-  --green:       #2e7d32;
+  --green: #2e7d32;
   --green-light: #e7f4e8;
-  --yellow:      #f2a007;   /* bright fill / border only */
-  --amber-text:  #935600;   /* accessible caution TEXT (>=4.5:1 on light) */
-  --yellow-light:#fff5db;
-  --red:         #c62828;
-  --red-light:   #fdeaea;
+  --yellow: #f2a007; /* bright fill / border only */
+  --amber-text: #935600; /* accessible caution TEXT (>=4.5:1 on light) */
+  --yellow-light: #fff5db;
+  --red: #c62828;
+  --red-light: #fdeaea;
 
   /* --- Text (all AA on white/sand) --- */
-  --text-dark:  #16222f;
-  --text-mid:   #45566a;
+  --text-dark: #16222f;
+  --text-mid: #45566a;
   --text-light: #566475;
 
   --white: #ffffff;
@@ -39,15 +45,15 @@
 
   /* --- Radii --- */
   --radius-sm: 8px;
-  --radius:    14px;
+  --radius: 14px;
   --radius-lg: 22px;
 
   /* --- Shadows (ocean-tinted, layered) --- */
-  --shadow:       0 1px 2px rgba(9,42,74,0.06), 0 6px 20px rgba(9,42,74,0.08);
-  --shadow-hover: 0 12px 34px rgba(9,42,74,0.17);
+  --shadow: 0 1px 2px rgba(9, 42, 74, 0.06), 0 6px 20px rgba(9, 42, 74, 0.08);
+  --shadow-hover: 0 12px 34px rgba(9, 42, 74, 0.17);
 
   /* --- Type --- */
-  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
 
   /* --- Layout & rhythm --- */
@@ -56,18 +62,18 @@
      Below 1600px, 70vw is under the 1120px floor, so the clamp holds it there –
      the measure grows continuously instead of snapping at a breakpoint.
      Card grids keep their column count and let the cards themselves breathe. */
-  --maxw:      clamp(1120px, 70vw, 1320px);
+  --maxw: clamp(1120px, 70vw, 1320px);
   --maxw-read: 720px;
   --section-y: clamp(3.5rem, 7vw, 6rem);
-  --gutter:    clamp(1.25rem, 4vw, 2rem);
+  --gutter: clamp(1.25rem, 4vw, 2rem);
 
   /* --- Tap feedback ---
      All press movement is expressed as scale(var(--tap-press|--tap-sink)), so
      the reduced-motion block can neutralise every one of them by setting the
      two tokens to 1 – no !important, and nothing else has to change. */
-  --tap-dur:   90ms;
-  --tap-press: 0.97;   /* buttons, pills, links */
-  --tap-sink:  0.985;  /* large surfaces: cards */
+  --tap-dur: 90ms;
+  --tap-press: 0.97; /* buttons, pills, links */
+  --tap-sink: 0.985; /* large surfaces: cards */
 }
 
 html {
@@ -95,7 +101,9 @@ body {
 
 /* Distinctive display face for headings – set family only, so each
    component keeps its own size/weight. */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -123,14 +131,24 @@ h1, h2, h3 {
   scroll-margin-top: 76px;
 }
 
-a { color: inherit; text-decoration: none; }
-button { cursor: pointer; font-family: inherit; }
-ul { list-style: none; }
-img { max-width: 100%; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+ul {
+  list-style: none;
+}
+img {
+  max-width: 100%;
+}
 
 /* Visible keyboard focus for every interactive element. Never removed
    without a replacement – components may override the color, not remove it. */
-:where(a, button, [role="button"], input, select, textarea, [tabindex]):focus-visible {
+:where(a, button, [role='button'], input, select, textarea, [tabindex]):focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
   border-radius: 4px;
@@ -158,14 +176,25 @@ img { max-width: 100%; }
   border-radius: 2px;
   background: var(--coral);
 }
-.eyebrow.is-centered { justify-content: center; }
+.eyebrow.is-centered {
+  justify-content: center;
+}
 
 /* Data / numeric readouts line up and read as instrument values */
-.tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
 
 /* Standard page container + header rhythm */
-.shell { max-width: var(--maxw); margin: 0 auto; padding: clamp(2.5rem, 5vw, 4rem) var(--gutter); }
-.shell-read { max-width: var(--maxw-read); }
+.shell {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
+}
+.shell-read {
+  max-width: var(--maxw-read);
+}
 
 /* Skip to main content – hidden until focused by keyboard users */
 .skip-link {
@@ -182,7 +211,9 @@ img { max-width: 100%; }
   box-shadow: var(--shadow);
   transition: top 0.15s ease;
 }
-.skip-link:focus { top: 0; }
+.skip-link:focus {
+  top: 0;
+}
 
 /* Navbar shrinks to 56px and bottom nav appears on mobile */
 @media (max-width: 760px) {
@@ -219,10 +250,17 @@ img { max-width: 100%; }
 
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
   /* Presses keep their colour/opacity shift but lose the movement. */
-  :root { --tap-press: 1; --tap-sink: 1; }
-  *, *::before, *::after {
+  :root {
+    --tap-press: 1;
+    --tap-sink: 1;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -233,13 +271,20 @@ img { max-width: 100%; }
    Fingers need ~44px. Applied as min-height on the interactive elements that
    measured smaller at 375px, without changing their visual weight. */
 @media (max-width: 760px) {
-  .shell { padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+  .shell {
+    padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  }
 }
 
 @media (max-width: 480px) {
   /* 0.16em tracking pushes the kicker onto a second line at 375px and strands
      a single word. Tighten it just enough to hold one line. */
-  .eyebrow { letter-spacing: 0.1em; gap: 0.45rem; }
-  .eyebrow::before { width: 20px; }
+  .eyebrow {
+    letter-spacing: 0.1em;
+    gap: 0.45rem;
+  }
+  .eyebrow::before {
+    width: 20px;
+  }
 }
-

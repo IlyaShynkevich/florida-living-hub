@@ -18,8 +18,15 @@ describe('BeachFinderPage', () => {
     expect(screen.getByText('Loading beaches...')).toBeInTheDocument()
     const cards = await screen.findAllByRole('button', { name: /showing the overview/ })
     expect(cards).toHaveLength(17)
-    for (const region of ['Sarasota Area', 'Charlotte County Area', 'Tampa Bay Area', 'Southwest Florida / Naples Area']) {
-      expect(screen.getByRole('heading', { level: 2, name: new RegExp(region) })).toBeInTheDocument()
+    for (const region of [
+      'Sarasota Area',
+      'Charlotte County Area',
+      'Tampa Bay Area',
+      'Southwest Florida / Naples Area',
+    ]) {
+      expect(
+        screen.getByRole('heading', { level: 2, name: new RegExp(region) })
+      ).toBeInTheDocument()
     }
   })
 
@@ -33,7 +40,9 @@ describe('BeachFinderPage', () => {
     const cards = screen.getAllByRole('button', { name: /showing the overview/ })
     expect(cards).toHaveLength(3)
     expect(screen.getByText('3 beaches')).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { level: 2, name: /Sarasota Area/ })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { level: 2, name: /Sarasota Area/ })
+    ).not.toBeInTheDocument()
     await user.click(within(filters).getByRole('button', { name: 'All Regions' }))
     expect(screen.getAllByRole('button', { name: /showing the overview/ })).toHaveLength(17)
   })
@@ -41,18 +50,31 @@ describe('BeachFinderPage', () => {
   it('shows an error when the API is down', async () => {
     mockApi(() => jsonResponse({}, 503))
     renderAt(<BeachFinderPage />)
-    expect(await screen.findByText(/Could not load beach data: Request failed: 503/)).toBeInTheDocument()
+    expect(
+      await screen.findByText(/Could not load beach data: Request failed: 503/)
+    ).toBeInTheDocument()
   })
 })
 
 describe('BeachDetailPage', () => {
-  const renderBeach = (id) => renderAt(<BeachDetailPage />, { path: `/beaches/${id}`, route: '/beaches/:id' })
+  const renderBeach = (id) =>
+    renderAt(<BeachDetailPage />, { path: `/beaches/${id}`, route: '/beaches/:id' })
 
   it('shows score, recommendation, weather, safety and amenities', async () => {
     mockApi()
     renderBeach('siesta-key')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Siesta Key Beach' })).toBeInTheDocument()
-    for (const h of ['Beach Day Recommendation', 'Best Time To Go', 'Today at the Beach', 'Weather Conditions', 'Safety Information', 'Amenities', 'Check Before You Go']) {
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Siesta Key Beach' })
+    ).toBeInTheDocument()
+    for (const h of [
+      'Beach Day Recommendation',
+      'Best Time To Go',
+      'Today at the Beach',
+      'Weather Conditions',
+      'Safety Information',
+      'Amenities',
+      'Check Before You Go',
+    ]) {
       expect(screen.getByRole('heading', { level: 2, name: h })).toBeInTheDocument()
     }
     expect(screen.getAllByText('Caution').length).toBeGreaterThan(0)
@@ -80,7 +102,8 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { level: 2, name: /Plan the day/ })).toBeInTheDocument()
     expect(screen.getByText('Gulf Coast Beach Finder')).toBeInTheDocument()
     expect(screen.getByText('Utility Cost Calculator')).toBeInTheDocument()
-    for (const phase of ['Now', 'Next', 'Later']) expect(screen.getByText(phase)).toBeInTheDocument()
+    for (const phase of ['Now', 'Next', 'Later'])
+      expect(screen.getByText(phase)).toBeInTheDocument()
     await screen.findByAltText(/Siesta Key Beach/)
   })
 })
@@ -106,8 +129,11 @@ describe('Legal pages', () => {
     expect(screen.getByRole('heading', { level: 2, name: section })).toBeInTheDocument()
   })
 
-  it.each([PrivacyPage, TermsPage, SafetyPage, ContactPage])('page %# never uses an em dash', (Page) => {
-    const { container } = renderAt(<Page />)
-    expect(container.textContent).not.toContain('\u2014')
-  })
+  it.each([PrivacyPage, TermsPage, SafetyPage, ContactPage])(
+    'page %# never uses an em dash',
+    (Page) => {
+      const { container } = renderAt(<Page />)
+      expect(container.textContent).not.toContain('\u2014')
+    }
+  )
 })

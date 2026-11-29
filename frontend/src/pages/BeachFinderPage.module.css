@@ -1,7 +1,16 @@
-.page { max-width: var(--maxw); margin: 0 auto; padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter) 3rem; }
+.page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter) 3rem;
+}
 
-.header { margin-bottom: 1.75rem; max-width: 640px; }
-.header .eyebrow { margin-bottom: 0.8rem; }
+.header {
+  margin-bottom: 1.75rem;
+  max-width: 640px;
+}
+.header .eyebrow {
+  margin-bottom: 0.8rem;
+}
 
 .title {
   font-size: clamp(2rem, 4vw, 2.7rem);
@@ -11,7 +20,11 @@
   margin-bottom: 0.6rem;
 }
 
-.subtitle { color: var(--text-mid); font-size: 1rem; line-height: 1.6; }
+.subtitle {
+  color: var(--text-mid);
+  font-size: 1rem;
+  line-height: 1.6;
+}
 
 .filters {
   display: flex;
@@ -28,7 +41,10 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-mid);
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
   white-space: nowrap;
 }
 
@@ -43,7 +59,9 @@
   color: var(--white);
 }
 
-.section { margin-bottom: 2.75rem; }
+.section {
+  margin-bottom: 2.75rem;
+}
 
 /* Section header reads like a region dateline, not a generic underlined title */
 .sectionTitle {
@@ -85,7 +103,9 @@
     box-sizing: border-box;
   }
 
-  .betaBanner { font-size: 0.8rem; }
+  .betaBanner {
+    font-size: 0.8rem;
+  }
 
   .filters {
     flex-wrap: nowrap;
@@ -96,7 +116,9 @@
     /* hide scrollbar */
     scrollbar-width: none;
   }
-  .filters::-webkit-scrollbar { display: none; }
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
 
   .section {
     min-width: 0;

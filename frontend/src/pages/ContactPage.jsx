@@ -18,7 +18,11 @@ function ContactRow({ label, value, href }) {
     <li className={contact.row}>
       <span className={contact.label}>{label}</span>
       {value ? (
-        href ? <a href={href}>{value}</a> : <span>{value}</span>
+        href ? (
+          <a href={href}>{value}</a>
+        ) : (
+          <span>{value}</span>
+        )
       ) : (
         <span className={contact.soon}>{SOON}</span>
       )}
@@ -32,9 +36,7 @@ export default function ContactPage() {
       <div className={styles.header}>
         <span className="eyebrow">Contact</span>
         <h1 className={styles.title}>Contact us</h1>
-        <p className={styles.lede}>
-          We&rsquo;re setting up our contact details. Check back soon.
-        </p>
+        <p className={styles.lede}>We&rsquo;re setting up our contact details. Check back soon.</p>
       </div>
 
       <div className={styles.content}>
@@ -83,7 +85,9 @@ export default function ContactPage() {
                 <span>Message</span>
                 <textarea name="message" rows={4} />
               </label>
-              <button type="submit" className={contact.button}>Send ({SOON.toLowerCase()})</button>
+              <button type="submit" className={contact.button}>
+                Send ({SOON.toLowerCase()})
+              </button>
             </fieldset>
           </form>
         </section>

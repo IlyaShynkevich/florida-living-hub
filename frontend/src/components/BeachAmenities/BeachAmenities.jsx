@@ -10,8 +10,13 @@ const STATUS_TEXT = {
 }
 
 const TONE = {
-  free: 'good', yes: 'good', paid: 'neutral', nearby: 'neutral',
-  limited: 'caution', no: 'bad', unknown: 'unknown',
+  free: 'good',
+  yes: 'good',
+  paid: 'neutral',
+  nearby: 'neutral',
+  limited: 'caution',
+  no: 'bad',
+  unknown: 'unknown',
 }
 
 const ROWS = [
@@ -38,12 +43,14 @@ export default function BeachAmenities({ amenities }) {
   return (
     <section className={styles.card} aria-labelledby="amenities-title">
       <div className={styles.header}>
-        <h2 id="amenities-title" className={styles.title}>Amenities</h2>
+        <h2 id="amenities-title" className={styles.title}>
+          Amenities
+        </h2>
         {checked && <span className={styles.tag}>Checked {checked}</span>}
       </div>
       <p className={styles.intro}>
-        From official park and county pages. “Not confirmed” means we couldn’t find it in an official
-        source, not that it’s missing.
+        From official park and county pages. “Not confirmed” means we couldn’t find it in an
+        official source, not that it’s missing.
       </p>
 
       <ul className={styles.list}>
@@ -69,7 +76,9 @@ export default function BeachAmenities({ amenities }) {
           <ul>
             {sources.map((s) => (
               <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.label} ↗
+                </a>
               </li>
             ))}
           </ul>
