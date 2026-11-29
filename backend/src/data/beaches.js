@@ -3,8 +3,10 @@
 // Condition fields are deliberately split:
 //   - LIVE (added at request time by services/weatherService.js from Open-Meteo):
 //     airTemperature, waterTemperature, windSpeed, uvIndex, weatherCondition
+//   - LIVE (added at request time by services/alertsService.js from NWS):
+//     ripCurrentRisk (from Rip Current / Beach Hazards Statements), alerts
 //   - DEMO (hardcoded below, not connected to any feed):
-//     ripCurrentRisk, redTideStatus
+//     redTideStatus
 //
 // `latitude`/`longitude` are the coordinates used for the Open-Meteo lookups.
 //
@@ -35,9 +37,8 @@ const beaches = [
     cautionNotes: "[DEMO] Always check current rip current flags and official advisories before entering the water.",
     nearbyFoodIdeas: ["Siesta Key Village restaurants", "Snack shacks near main pavilion", "The Old Salty Dog (10 min)"],
     nearbyActivityIdeas: ["Beach volleyball courts", "Kayak and paddleboard rentals", "Siesta Key Village shops"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Arrive early — parking fills fast", "UV typically high, use SPF 50+", "Check flag colors at the water's edge for safety status"],
   },
@@ -61,9 +62,8 @@ const beaches = [
     cautionNotes: "[DEMO] Water conditions change — check local flag system before swimming.",
     nearbyFoodIdeas: ["Columbia Restaurant on St. Armands Circle", "Crab & Fin", "The Daiquiri Deck"],
     nearbyActivityIdeas: ["St. Armands Circle shops", "Mote Marine Laboratory", "Kayak rentals"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["St. Armands Circle is walkable for dining", "Shallow water good for small children", "Check official advisories for current conditions"],
   },
@@ -87,9 +87,8 @@ const beaches = [
     cautionNotes: "[DEMO] No lifeguards at most access points — exercise caution. Check current conditions before swimming.",
     nearbyFoodIdeas: ["Mar Vista Dockside Restaurant", "Euphemia Haye", "Whitney's Longboat Key"],
     nearbyActivityIdeas: ["Fishing charters", "Kayak and paddleboard rental", "Longboat Key Club golf"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["No lifeguards — stay aware of conditions", "Public access points can be hard to find — check maps beforehand", "Excellent shelling early morning"],
   },
@@ -113,9 +112,8 @@ const beaches = [
     cautionNotes: "[DEMO] Check flag conditions at the beach before swimming. Water can have boat traffic near passes.",
     nearbyFoodIdeas: ["The Sandbar Restaurant", "Anna Maria Oyster Bar", "Beach Bistro"],
     nearbyActivityIdeas: ["Island trolley tour", "Fishing pier", "Kayak and boat rentals"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Use the free island trolley — parking is very limited", "Dolphins frequently spotted near the pier", "Check official conditions before swimming"],
   },
@@ -139,9 +137,8 @@ const beaches = [
     cautionNotes: "[DEMO] Check local flag system for current swim safety. Boat traffic near the pass.",
     nearbyFoodIdeas: ["Bridge Street Bistro", "Eat Here", "Sato Japanese Cuisine"],
     nearbyActivityIdeas: ["Bridge Street shops and galleries", "Fishing off the historic bridge", "Boat tours"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Bridge Street has great small restaurants", "Use the island trolley for parking ease", "Good sunset spot"],
   },
@@ -165,9 +162,8 @@ const beaches = [
     cautionNotes: "[DEMO] Always check the current flag system displayed at the beach before entering the water.",
     nearbyFoodIdeas: ["Snack bar at Coquina Beach pavilion", "Anna Maria Oyster Bar (5 min)", "The Waterfront Restaurant"],
     nearbyActivityIdeas: ["Picnic pavilions", "Beach volleyball", "Kayak launch access"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Best parking on the island — still free", "Pavilion has covered picnic areas", "Gradual water entry good for children"],
   },
@@ -191,9 +187,8 @@ const beaches = [
     cautionNotes: "[DEMO] Check conditions before swimming. Always observe posted flag warnings.",
     nearbyFoodIdeas: ["Sharky's on the Pier", "Fins at Sharky's", "Snook Haven"],
     nearbyActivityIdeas: ["Shark tooth hunting along the shoreline", "Venice Fishing Pier", "Historic Venice Ave downtown"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Bring a mesh sifting scoop for shark tooth hunting", "Sharky's pier restaurant right on the beach", "Arrive early on weekends"],
   },
@@ -217,9 +212,8 @@ const beaches = [
     cautionNotes: "[DEMO] No lifeguards — be aware of current and wave conditions before swimming.",
     nearbyFoodIdeas: ["Pop's Sunset Grill", "Nokomis Beach Snack Shack", "Casey Key Fish House"],
     nearbyActivityIdeas: ["Tuesday & Friday drum circles at sunset", "Kayak launches", "Fishing"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Drum circle Tues & Fri at sunset — free and popular", "Free parking but fills fast on drum circle evenings", "Low-key alternative to Siesta Key crowds"],
   },
@@ -243,9 +237,8 @@ const beaches = [
     cautionNotes: "[DEMO] No lifeguards — exercise caution. Check conditions before entering the water.",
     nearbyFoodIdeas: ["Flounders on the Beach", "Gulf View Grill", "Waverly's Restaurant"],
     nearbyActivityIdeas: ["Shelling walks", "Kayak launch at Blind Pass", "Wildlife watching"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Some of the best shelling on the Gulf Coast", "No crowds compared to Siesta Key", "Bring your own shade — minimal facilities"],
   },
@@ -269,9 +262,8 @@ const beaches = [
     cautionNotes: "[DEMO] Check current conditions and flag system before swimming.",
     nearbyFoodIdeas: ["Lemon Bay Oyster Bar", "The Pub at Englewood", "The Waverly"],
     nearbyActivityIdeas: ["Stump Pass Beach State Park nearby", "Fishing", "Kayak rentals"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Less crowded than Sarasota beaches", "Stump Pass State Park is a short drive for more nature", "Easier and cheaper parking than farther north"],
   },
@@ -295,9 +287,8 @@ const beaches = [
     cautionNotes: "[DEMO] Pass currents can be strong near the south end. Check conditions before swimming.",
     nearbyFoodIdeas: ["The Loose Caboose", "The Pink Elephant", "Temptation Restaurant"],
     nearbyActivityIdeas: ["Tarpon fishing charters", "Gasparilla Island State Park", "Boca Grande Lighthouse", "Bike rentals"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Toll road to island — have cash or card ready", "Tarpon season peaks in spring and early summer", "Rent a bike to explore the charming village"],
   },
@@ -321,9 +312,8 @@ const beaches = [
     cautionNotes: "[DEMO] Check current rip current conditions — can be elevated near the pass. Verify before swimming.",
     nearbyFoodIdeas: ["Doc Ford's Rum Bar", "Nervous Nellie's", "Lani Kai Island Resort"],
     nearbyActivityIdeas: ["Times Square shopping and dining", "Boat and jet ski rentals", "Estero Bay kayaking", "Shelling cruises"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Moderate",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Times Square area is walkable for food and entertainment", "Parking is easier on the north end of Estero Blvd", "Afternoon thunderstorms common in summer — plan accordingly"],
   },
@@ -347,9 +337,8 @@ const beaches = [
     cautionNotes: "[DEMO] Check current conditions before swimming. Always observe posted flag warnings.",
     nearbyFoodIdeas: ["The Dock at Crayton Cove", "Sea Salt Naples", "Bha! Bha! Persian Bistro"],
     nearbyActivityIdeas: ["Naples Pier fishing", "5th Avenue South shopping", "Dolphin watching", "Kayak tours"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Sunset at the pier is a Naples institution — arrive 20 min early", "5th Ave South has excellent dining a short walk away", "Dolphins frequently spotted near the pier"],
   },
@@ -373,9 +362,8 @@ const beaches = [
     cautionNotes: "[DEMO] Check local flag conditions before entering the water.",
     nearbyFoodIdeas: ["The Turtle Club", "Baleen at LaPlaya", "Buzz's Lighthouse"],
     nearbyActivityIdeas: ["Kayak rentals", "Paddleboarding", "Delnor-Wiggins Pass State Park (nearby)"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Less crowded than Naples Pier — good alternative", "Delnor-Wiggins Pass State Park just north for more nature", "Parking garage fills by mid-morning in winter season"],
   },
@@ -399,9 +387,8 @@ const beaches = [
     cautionNotes: "[DEMO] Rip current risk can be elevated — always check flags before swimming. Verify current conditions locally.",
     nearbyFoodIdeas: ["Frenchy's Rockaway Grill", "Crabby's Dockside", "Palm Pavilion Beachside Grill"],
     nearbyActivityIdeas: ["Pier 60 nightly sunset festival", "Dolphin watch tours", "Parasailing", "Jet ski rentals"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Moderate",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "Low",
     tips: ["Pier 60 sunset festival is free and runs nightly", "Parking is expensive and limited — arrive early or use rideshare", "Dolphin watch cruises depart from the marina"],
   },
@@ -425,9 +412,8 @@ const beaches = [
     cautionNotes: "[DEMO] Always check posted flags before swimming. Conditions vary by location along the beach.",
     nearbyFoodIdeas: ["Hurricane Seafood Restaurant", "Undertow Beach Bar", "Sea Critters Cafe"],
     nearbyActivityIdeas: ["Don CeSar hotel visit", "Parasailing", "Sunset cruise from Corey Ave marina", "Corey Ave Sunday Market"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["The pink Don CeSar hotel is a Gulf Coast landmark", "Corey Ave Sunday Market is excellent", "Gulf Blvd has a continuous strip of beachside dining"],
   },
@@ -451,9 +437,8 @@ const beaches = [
     cautionNotes: "[DEMO] Check current conditions before swimming. Some areas have boat traffic — stay within designated swim zones.",
     nearbyFoodIdeas: ["Snack bar and concessions inside the park", "Tierra Verde restaurants (short drive)", "Fresco's Waterfront Bistro (nearby)"],
     nearbyActivityIdeas: ["Historic Fort De Soto tour", "Dog beach", "Kayak and canoe rentals", "Camping", "Birdwatching trails", "Fishing pier"],
-    // Demo/mock safety data — NOT live. Air/water temperature, wind, UV and
-    // weather condition are fetched live from Open-Meteo (see services/weatherService.js).
-    ripCurrentRisk: "Low",
+    // Demo/mock — NOT live. Red tide has no free live feed wired in yet; the
+    // detail page links to FWC's official red tide status instead.
     redTideStatus: "None",
     tips: ["Small toll to enter — have cash or E-Pass", "Dog beach is one of the best in Florida", "Book campsites well in advance — fills up fast"],
   },

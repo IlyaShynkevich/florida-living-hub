@@ -5,6 +5,7 @@ const beachRoutes = require("./routes/beaches");
 const utilityRoutes = require("./routes/utility");
 const errorHandler = require("./middleware/errorHandler");
 const weatherService = require("./services/weatherService");
+const alertsService = require("./services/alertsService");
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -45,9 +46,11 @@ app.get("/", (req, res) => {
 // feed is stale or unavailable so an uptime monitor catches a silent break.
 app.get("/api/live-data-status", (req, res) => {
   const status = weatherService.getStatus();
-  res.status(status.status === "live" ? 200 : 503).json({
-    success: status.status === "live",
-    data: status,
+  const alerts = alertsService.getStatus();
+  const ok = status.status === "live" && alerts.status === "live";
+  res.status(ok ? 200 : 503).json({
+    success: ok,
+    data: { ...status, alerts },
   });
 });
 
@@ -64,6 +67,8 @@ app.use(errorHandler);
 // logged with a [weather] ERROR prefix and surfaced via meta.liveData on
 // /api/beaches and /api/live-data-status — they are never swallowed.
 weatherService.start();
+// Same idea for NWS alerts (rip current statements + all weather warnings).
+alertsService.start();
 
 // PORT is assigned by the host in production (Render, Heroku, Fly, ...) and
 // falls back to 3001 for local dev. Express binds all interfaces by default, so

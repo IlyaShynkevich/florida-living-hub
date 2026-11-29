@@ -22,7 +22,7 @@ export default function Footer() {
           <a href="/about#roadmap">Roadmap</a>
         </nav>
         <p className={styles.copy}>
-          Weather, UV and water temperature are live from Open-Meteo. Rip current, red tide and utility data are demo only.
+          Weather, UV, waves and tides are live from Open-Meteo. Rip current and weather alerts are live from the National Weather Service. Red tide and utility data are demo only.
         </p>
         <p className={styles.copy}>© {new Date().getFullYear()} Florida Living Hub</p>
       </div>

@@ -3,9 +3,10 @@
  * Returns a 0–100 score, a Go/Caution/Avoid label, an explanation,
  * a list of warning reasons, and a list of positive reasons.
  *
- * Inputs are mixed-provenance: uvIndex, airTemperature, windSpeed and
- * weatherCondition are LIVE (Open-Meteo, via services/weatherService.js), while
- * ripCurrentRisk and redTideStatus are still demo/mock values.
+ * Inputs are mixed-provenance: uvIndex, airTemperature, windSpeed,
+ * weatherCondition, waveHeightFt and rainChanceRestOfDay are LIVE (Open-Meteo,
+ * via services/weatherService.js); ripCurrentRisk/ripCurrentStatus and alerts
+ * are LIVE (NWS, via services/alertsService.js); redTideStatus is still demo.
  *
  * When a live weather input is missing (null), it is NOT defaulted — the factor
  * is skipped, a visible warning is added, and the label is capped at "Caution"
@@ -18,7 +19,11 @@ function calculateBeachScore(beach) {
   const {
     uvIndex,
     airTemperature,
-    ripCurrentRisk,   // 'Low' | 'Moderate' | 'High'
+    ripCurrentRisk,   // 'Moderate' | 'High' | null (null = no NWS statement, NOT "low")
+    ripCurrentStatus, // 'alert' | 'no-alert' | 'unavailable'
+    alerts = [],      // active NWS alerts (normalized, see alertsService.js)
+    waveHeightFt,
+    rainChanceRestOfDay,
     redTideStatus,    // 'None' | 'Low' | 'Medium' | 'High'
     weatherCondition, // 'Sunny' | 'Partly Cloudy' | 'Cloudy' | 'Rainy' | 'Stormy'
     windSpeed,
@@ -32,15 +37,38 @@ function calculateBeachScore(beach) {
   const warnings = [];
   const positives = [];
 
-  // --- Rip current (major safety factor) ---
+  // --- Rip current (major safety factor, live from NWS statements) ---
   if (ripCurrentRisk === "High") {
     score -= 40;
-    warnings.push("High rip current risk — swimming is not recommended. Check flags and stay out of the water.");
+    warnings.push("NWS warns of a high rip current risk — swimming is not recommended. Check flags and stay out of the water.");
   } else if (ripCurrentRisk === "Moderate") {
     score -= 18;
-    warnings.push("Moderate rip current risk — swim near a lifeguard and stay close to shore.");
-  } else if (ripCurrentRisk === "Low") {
-    positives.push("Low rip current risk.");
+    warnings.push("NWS beach hazards statement for rip currents — swim near a lifeguard and stay close to shore.");
+  } else if (ripCurrentStatus === "no-alert") {
+    // No statement is not the same as "low risk" — say only what is true.
+    positives.push("No NWS rip current warning in effect. Still check the beach flags.");
+  } else if (ripCurrentStatus === "unavailable") {
+    warnings.push("Rip current alerts could not be checked right now — look at the beach flags before swimming.");
+  }
+
+  // --- Other active NWS alerts (storms, tropical, flood, heat, marine...) ---
+  const otherAlerts = alerts.filter(
+    (a) => a.event !== "Rip Current Statement" && a.event !== "Beach Hazards Statement"
+  );
+  const severe = otherAlerts.filter((a) => a.severity === "Extreme" || a.severity === "Severe");
+  const moderate = otherAlerts.filter((a) => a.severity === "Moderate");
+  const minor = otherAlerts.filter((a) => a.severity === "Minor");
+  if (severe.length > 0) {
+    score -= 45;
+    warnings.push(`${severe.map((a) => a.event).join(", ")} in effect — follow official instructions and avoid the beach.`);
+  }
+  if (moderate.length > 0) {
+    score -= 12;
+    warnings.push(`${moderate.map((a) => a.event).join(", ")} in effect — read the alert before going.`);
+  }
+  if (minor.length > 0) {
+    score -= 4;
+    warnings.push(`${minor.map((a) => a.event).join(", ")} in effect.`);
   }
 
   // --- Red tide (major safety factor) ---
@@ -54,7 +82,7 @@ function calculateBeachScore(beach) {
     score -= 10;
     warnings.push("Low red tide levels — sensitive individuals should take precautions.");
   } else if (redTideStatus === "None") {
-    positives.push("No red tide reported.");
+    positives.push("No red tide listed (demo data — confirm with FWC).");
   }
 
   // --- Weather ---
@@ -108,6 +136,24 @@ function calculateBeachScore(beach) {
     positives.push("Light winds — calm water conditions.");
   }
 
+  // --- Waves (live, Open-Meteo marine) ---
+  if (waveHeightFt >= 6) {
+    score -= 15;
+    warnings.push(`Rough surf — waves around ${waveHeightFt} ft. Swimming is risky.`);
+  } else if (waveHeightFt >= 4) {
+    score -= 6;
+    warnings.push(`Choppy surf — waves around ${waveHeightFt} ft.`);
+  } else if (waveHeightFt != null && waveHeightFt < 2) {
+    positives.push("Small waves — calm water for swimming.");
+  }
+
+  // --- Rain later today (live, Open-Meteo hourly) ---
+  // Only when it is not already raining; the weather factor covers that case.
+  if (rainChanceRestOfDay >= 60 && weatherCondition !== "Rainy" && weatherCondition !== "Stormy") {
+    score -= 5;
+    warnings.push(`Rain likely later today (up to ${rainChanceRestOfDay}% chance) — plan around it.`);
+  }
+
   // --- Parking (convenience only — small impact) ---
   if (parkingDifficulty === "Difficult") {
     score -= 6;
@@ -130,7 +176,7 @@ function calculateBeachScore(beach) {
   let label, explanation;
   if (score >= 70) {
     label = "Go";
-    explanation = "Conditions look favorable for a beach day based on live weather plus demo rip current / red tide data. Confirm with official local sources before going.";
+    explanation = "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.";
   } else if (score >= 40) {
     label = "Caution";
     explanation = "One or more factors warrant attention. Review the warnings below and check official local advisories.";

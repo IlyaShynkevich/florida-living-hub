@@ -1,7 +1,7 @@
 import styles from './AboutPage.module.css'
 
 const beachSoon = [
-  'NOAA rip current and red tide feeds replacing the last demo fields',
+  'Live red tide data from FWC replacing the last demo field',
   'Interactive Gulf Coast beach map with condition overlays',
   'East Coast and South Florida beach regions',
   'Crowd and parking condition indicators',
@@ -89,9 +89,11 @@ export default function AboutPage() {
           <h2>Data Notice</h2>
           <p>
             Beach weather is live: air temperature, water temperature, wind speed, UV index and
-            weather condition come from the Open-Meteo forecast and marine APIs, refreshed on the
-            server every 60 minutes. Rip current risk, red tide status and the utility cost
-            estimates are still demo data and are not live. Nothing here should be used for safety
+            weather condition, plus waves, tide times, sunrise/sunset and rain chance, come from the
+            Open-Meteo forecast and marine APIs, refreshed on the server every 60 minutes. Rip
+            current statements and weather alerts come live from the National Weather Service,
+            checked every 15 minutes. Red tide status and the utility cost estimates are still demo
+            data and are not live. Nothing here should be used for safety
             decisions — always check official local sources and posted beach flags before swimming.
           </p>
         </section>

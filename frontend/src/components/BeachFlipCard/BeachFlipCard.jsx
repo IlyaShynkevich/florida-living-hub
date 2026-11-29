@@ -7,7 +7,7 @@ import styles from './BeachFlipCard.module.css'
 const riskColor = { Low: styles.riskLow, Moderate: styles.riskMod, High: styles.riskHigh }
 const tideColor = { None: styles.tideNone, Low: styles.tideLow, Medium: styles.tideMed, High: styles.tideHigh }
 
-// Weather/UV/temps come from Open-Meteo; rip current and red tide are still demo.
+// Weather/UV/temps come from Open-Meteo; rip current from NWS alerts; red tide is still demo.
 // A degraded or unavailable feed is called out on the card rather than hidden.
 const DATA_BADGE = {
   'live-weather': { text: 'Live Weather', broken: false },
@@ -63,7 +63,7 @@ export default function BeachFlipCard({ beach }) {
               {dataBadge && (
                 <span
                   className={`${styles.demoBadge} ${dataBadge.broken ? styles.brokenBadge : styles.liveBadge}`}
-                  title={beach.liveDataError || 'Weather, UV and water temperature are live from Open-Meteo. Rip current and red tide are demo data.'}
+                  title={beach.liveDataError || 'Weather, UV and water temperature are live from Open-Meteo. Rip current comes from live NWS alerts. Red tide is demo data.'}
                 >
                   {dataBadge.text}
                 </span>
@@ -142,13 +142,16 @@ export default function BeachFlipCard({ beach }) {
 
             <div className={styles.risks}>
               <span className={`${styles.riskBadge} ${riskColor[beach.ripCurrentRisk] || ''}`}>
-                Rip Current: {beach.ripCurrentRisk ?? '—'}
+                Rip Current: {beach.ripCurrent?.label ?? '—'}
               </span>
               <span className={`${styles.riskBadge} ${tideColor[beach.redTideStatus] || ''}`}>
                 Red Tide: {beach.redTideStatus ?? '—'}
               </span>
             </div>
-            <p className={styles.demoNote}>Rip current &amp; red tide are demo data — not live.</p>
+            {beach.alerts?.length > 0 && (
+              <p className={styles.liveError} role="alert">⚠ {beach.alerts.map((a) => a.event).join(', ')}</p>
+            )}
+            <p className={styles.demoNote}>Rip current from NWS alerts. Red tide is demo data — not live.</p>
 
             <BeachScore score={beach.beachScore} />
 
