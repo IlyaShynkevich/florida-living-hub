@@ -159,8 +159,6 @@ export default function BeachDetails({ beach, notice = null }) {
             </p>
             {beach.cautionNotes && <div className={styles.cautionBox}>{beach.cautionNotes}</div>}
           </section>
-
-          <BeachAmenities amenities={beach.amenities} />
         </div>
 
         <div className={`${styles.column} ${styles.aside}`}>
@@ -190,6 +188,22 @@ export default function BeachDetails({ beach, notice = null }) {
             </ul>
           </section>
 
+          <OfficialSources sources={beach.officialSources} />
+        </div>
+      </div>
+
+      {/* Amenities (long, different per beach) runs full width, then Nearby
+          shares a row with "Good for" and local tips. That keeps the two
+          columns above close in height, so neither ends with an empty gap. */}
+      <div className={styles.extras}>
+        <BeachAmenities amenities={beach.amenities} />
+      </div>
+      <div className={styles.pair}>
+        <NearbySection
+          foodIdeas={beach.nearbyFoodIdeas}
+          activityIdeas={beach.nearbyActivityIdeas}
+        />
+        <div className={styles.stack}>
           {beach.bestFor && beach.bestFor.length > 0 && (
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>Good for</h2>
@@ -204,7 +218,7 @@ export default function BeachDetails({ beach, notice = null }) {
           )}
 
           {beach.tips && beach.tips.length > 0 && (
-            <section className={styles.section}>
+            <section className={`${styles.section} ${styles.tipsSection}`}>
               <h2 className={styles.sectionTitle}>Local tips</h2>
               <ul className={styles.tipsList}>
                 {beach.tips.map((tip, i) => (
@@ -213,19 +227,7 @@ export default function BeachDetails({ beach, notice = null }) {
               </ul>
             </section>
           )}
-
-          <OfficialSources sources={beach.officialSources} />
         </div>
-      </div>
-
-      {/* Nearby ideas run full width under both columns. That keeps the side
-          column about as tall as the main one, so neither leaves a big empty
-          gap, even when a live section like the timeline is missing. */}
-      <div className={styles.extras}>
-        <NearbySection
-          foodIdeas={beach.nearbyFoodIdeas}
-          activityIdeas={beach.nearbyActivityIdeas}
-        />
       </div>
 
       <section className={`${styles.section} ${styles.disclaimerSection}`}>

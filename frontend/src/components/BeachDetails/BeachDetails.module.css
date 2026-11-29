@@ -21,13 +21,60 @@
 @media (min-width: 1024px) {
   .layout {
     grid-template-columns: minmax(0, 1fr) var(--aside-w);
+    align-items: stretch;
+  }
+  /* Both columns end on the same line: each column is a flex stack and its
+     last card takes up whatever height is left, spreading its content (see
+     OfficialSources and the "In the water" card). The sections are sized so
+     the difference is small; long, variable cards (Amenities, Nearby) sit
+     in the full-width rows below instead. */
+  .column {
+    display: flex;
+    flex-direction: column;
+  }
+  .column.column > :last-child {
+    flex: 1;
+    margin-bottom: 0;
+  }
+  .layout {
+    margin-bottom: var(--card-gap);
   }
 }
 
-/* Full-width row under both columns (Nearby). The doubled class beats the
-   card's own bottom margin from its module. */
-.extras.extras > * {
+/* Full-width rows under both columns. Amenities is long and its length
+   changes per beach, so it gets the full width instead of unbalancing a
+   column. Nearby pairs with "Good for" and local tips on the same
+   two-column grid, stretched to one height. Doubled classes beat each card's own
+   bottom margin from its module. */
+.extras.extras > *,
+.pair.pair > * {
   margin: 0 0 var(--card-gap);
+}
+/* Right side of the pair: cards stacked, the last one takes spare height. */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+.stack.stack > section {
+  margin-bottom: var(--card-gap);
+}
+.stack.stack > :last-child {
+  flex: 1;
+  margin-bottom: 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-6);
+}
+@media (min-width: 1024px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+    align-items: stretch;
+  }
+  .pair > * {
+    container-type: inline-size;
+  }
 }
 
 .topBar {
@@ -271,7 +318,21 @@
   color: var(--text-mid);
 }
 
+/* If this card is stretched to end level with the main column, the tips
+   share the extra height. */
+.tipsSection {
+  display: flex;
+  flex-direction: column;
+}
+.tipsList {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
 .tipsList li {
+  flex: 1;
+  display: flex;
+  align-items: center;
   padding: 0.35rem 0;
   padding-left: 1.2rem;
   position: relative;
@@ -288,6 +349,8 @@
   content: '✓';
   position: absolute;
   left: 0;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--green);
   font-weight: 600;
 }

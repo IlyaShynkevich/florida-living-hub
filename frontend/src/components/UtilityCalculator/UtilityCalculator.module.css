@@ -4,9 +4,6 @@
   gap: var(--space-6);
   align-items: stretch;
 }
-.form {
-  align-self: start;
-}
 
 .output {
   min-width: 0;
@@ -97,6 +94,7 @@
 }
 
 .btn {
+  margin-top: auto;
   padding: 0.85rem;
   background: var(--coral-strong);
   color: var(--white);
@@ -128,6 +126,11 @@
 }
 
 .results {
+  /* Same height as the form beside it: the card stretches and the rows
+     spread out to fill it, so the two boxes always end on one line. */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   background: var(--white);
   border-radius: var(--radius);
   padding: 1.75rem;
@@ -144,12 +147,14 @@
 }
 
 .breakdown {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0;
 }
 
 .breakdown li {
+  flex: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;

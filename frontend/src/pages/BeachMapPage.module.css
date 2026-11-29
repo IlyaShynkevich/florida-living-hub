@@ -99,7 +99,8 @@
 }
 @media (min-width: 1024px) {
   .list {
-    max-height: clamp(420px, 68vh, 720px);
+    /* same height as the map beside it; the list scrolls inside */
+    height: clamp(420px, 68vh, 720px);
     overflow-y: auto;
   }
 }
