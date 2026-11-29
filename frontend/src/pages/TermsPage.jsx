@@ -34,8 +34,8 @@ export default function TermsPage() {
               third-party data. They can be late, incomplete or wrong.
             </li>
             <li>
-              Some information is clearly labelled as demo data (for example red tide and utility
-              rates) and is not real.
+              Some information is an estimate (for example utility rates), and red tide readings
+              come from FWC samples that can be several days old.
             </li>
             <li>Utility estimates are rough guides, not quotes or prices from any provider.</li>
             <li>Nothing here is safety, medical, legal, financial or real-estate advice.</li>

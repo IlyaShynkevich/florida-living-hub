@@ -51,13 +51,13 @@ test("Back returns to the Beach Finder", async ({ page }) => {
   await expect(page).toHaveURL(/\/beach-finder$/);
 });
 
-test("the first screen shows the score gauge and six meters", async ({ page }) => {
+test("the first screen shows the score gauge and seven meters", async ({ page }) => {
   await page.goto("/beaches/siesta-key");
   const glance = page.getByRole("region", { name: "Today at a glance" });
   await expect(glance.getByText(/^\d{1,3}$/).first()).toBeVisible();
   await expect(glance.getByText("Beach score of 100")).toBeVisible();
   const meters = glance.getByRole("list", { name: "Today's conditions" }).getByRole("listitem");
-  await expect(meters).toHaveCount(6);
+  await expect(meters).toHaveCount(7); // six conditions + red tide
   await expect(meters.first()).toContainText("Stay out of the water");
   // The verdict is on screen without scrolling, on laptops and phones.
   const box = await glance.boundingBox();

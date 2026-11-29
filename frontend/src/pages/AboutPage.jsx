@@ -12,7 +12,10 @@ const plan = [
       'Live weather, UV and water temperature from Open-Meteo',
       'Live rip current statements and weather alerts from the National Weather Service',
       'Waves, tide times, sunrise, sunset and rain chance',
+      'Red tide from FWC water samples near each beach',
       'A beach map with today’s flag on every beach',
+      'An hour-by-hour beach day timeline',
+      'Favorite beaches saved on your device, and a Share button',
       'Side-by-side beach comparison',
       'Parking, amenities and best time to go for each beach',
       'Monthly utility cost estimates for Florida cities',
@@ -21,12 +24,7 @@ const plan = [
   {
     id: 'next',
     title: 'Next',
-    items: [
-      'Live red tide data from FWC, replacing the last demo field',
-      'East Coast and South Florida beaches',
-      'Crowd and parking indicators',
-      'Saved favorite beaches',
-    ],
+    items: ['East Coast and South Florida beaches', 'Crowd and parking indicators'],
   },
   {
     id: 'later',
@@ -84,7 +82,9 @@ export default function AboutPage() {
           Air and water temperature, wind, UV, weather, waves, tide times, sunrise, sunset and rain
           chance come from the Open-Meteo forecast and marine APIs, refreshed every 60 minutes. Rip
           current statements and weather alerts come from the National Weather Service, checked
-          every 15 minutes. Red tide status and the utility cost estimates are still demo data.
+          every 15 minutes. Red tide comes from FWC (Florida Fish and Wildlife) water samples near
+          each beach from the last two weeks, shown with the sample date. Utility costs are
+          estimates.
         </p>
         <p>
           Nothing here replaces official warnings. Check posted beach flags and local sources before

@@ -70,6 +70,28 @@ function marinePayload(now = new Date()) {
   }));
 }
 
+// FWC red tide samples: background near Siesta Key, "low" (50,000 cells/L)
+// off Fort Myers Beach, nothing near the other beaches.
+function redTidePayload(now = new Date()) {
+  const day = 24 * 3600e3;
+  const sample = (lat, lon, count, daysAgo, location) => ({
+    attributes: {
+      SAMPLE_DATE: now.getTime() - daysAgo * day,
+      LOCATION: location,
+      COUNT_: count,
+      LATITUDE: lat,
+      LONGITUDE: lon,
+    },
+  });
+  return {
+    features: [
+      sample(27.268, -82.556, 0, 1, "Siesta Key Beach"),
+      sample(26.452, -81.952, 50000, 2, "Fort Myers Beach Pier"),
+      sample(26.452, -81.952, 2000000, 6, "Fort Myers Beach Pier"), // older, ignored
+    ],
+  };
+}
+
 function ripAlert(now = new Date()) {
   return {
     properties: {
@@ -93,10 +115,12 @@ function ripAlert(now = new Date()) {
  * Options:
  *   ripAlertBeaches: ids that get an active Rip Current Statement
  *   openMeteoStatus: set to 429/500 to simulate an outage
+ *   redTideStatus: set to 500 to simulate an FWC outage
  */
 function createFakeFetch({
   ripAlertBeaches = ["siesta-key"],
   openMeteoStatus = 200,
+  redTideStatus = 200,
   passthrough,
 } = {}) {
   const calls = [];
@@ -114,6 +138,11 @@ function createFakeFetch({
         ? json(marinePayload(now))
         : json({ error: true, reason: "fake outage" }, openMeteoStatus);
     }
+    if (u.startsWith("https://gis.myfwc.com/")) {
+      return redTideStatus === 200
+        ? json(redTidePayload(now))
+        : json({ error: { message: "fake outage" } }, redTideStatus);
+    }
     if (u.startsWith("https://api.weather.gov/alerts/active")) {
       const point = new URL(u).searchParams.get("point");
       const hit = beaches.find(
@@ -130,4 +159,12 @@ function createFakeFetch({
   return fakeFetch;
 }
 
-module.exports = { createFakeFetch, forecastPayload, marinePayload, ripAlert, json, OFFSET };
+module.exports = {
+  createFakeFetch,
+  forecastPayload,
+  marinePayload,
+  redTidePayload,
+  ripAlert,
+  json,
+  OFFSET,
+};

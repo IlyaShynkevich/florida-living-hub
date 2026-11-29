@@ -60,7 +60,7 @@ export default function HomePage() {
           ))}
         </div>
         <p className={styles.next}>
-          Coming next: live red tide data, saved favorite beaches and East Coast beaches.{' '}
+          Coming next: East Coast and South Florida beaches.{' '}
           <Link to="/about#roadmap">See the plan</Link>
         </p>
       </section>

@@ -121,7 +121,7 @@ test("the backend only calls the upstreams it is supposed to", () => {
   for (const u of global.fetch.calls) {
     assert.match(
       u,
-      /^https:\/\/(api\.open-meteo\.com|marine-api\.open-meteo\.com|api\.weather\.gov)\//,
+      /^https:\/\/(api\.open-meteo\.com|marine-api\.open-meteo\.com|api\.weather\.gov|gis\.myfwc\.com)\//,
       u
     );
   }

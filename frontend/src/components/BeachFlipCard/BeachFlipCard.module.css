@@ -264,10 +264,6 @@
   background: var(--yellow-light);
   color: var(--amber-text);
 }
-.tideMed {
-  background: #ffe8cc;
-  color: #b34700;
-}
 .tideHigh {
   background: var(--red-light);
   color: var(--red);

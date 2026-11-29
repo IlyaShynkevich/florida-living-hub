@@ -3,6 +3,7 @@ const { createApp } = require("./app");
 const { resolveAllowedOrigins } = require("./security");
 const weatherService = require("./services/weatherService");
 const alertsService = require("./services/alertsService");
+const redTideService = require("./services/redTideService");
 
 const PORT = process.env.PORT || 3001;
 
@@ -27,6 +28,8 @@ const app = createApp({ allowedOrigins, isProduction: IS_PRODUCTION });
 weatherService.start();
 // Same idea for NWS alerts (rip current statements + all weather warnings).
 alertsService.start();
+// Red tide from FWC's public sampling data, every 3 hours.
+redTideService.start();
 
 // PORT is assigned by the host in production (Render, Heroku, Fly, ...) and
 // falls back to 3001 for local dev. Express binds all interfaces by default, so

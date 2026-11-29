@@ -56,8 +56,8 @@ export default function SafetyPage() {
               labelled.
             </li>
             <li>
-              Red tide status is currently demo data and is not real. Check FWC for actual red tide
-              reports.
+              Red tide comes from FWC water samples near each beach, shown with the sample date.
+              Samples are not daily, so check FWC for the latest reports.
             </li>
             <li>
               We do not have live lifeguard, water-quality, bacteria, shark or jellyfish data.

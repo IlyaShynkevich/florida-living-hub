@@ -5,8 +5,8 @@
 //     airTemperature, waterTemperature, windSpeed, uvIndex, weatherCondition
 //   - LIVE (added at request time by services/alertsService.js from NWS):
 //     ripCurrentRisk (from Rip Current / Beach Hazards Statements), alerts
-//   - DEMO (hardcoded below, not connected to any feed):
-//     redTideStatus
+//   - LIVE (added at request time by services/redTideService.js from FWC):
+//     redTideStatus, redTide
 //
 // `latitude`/`longitude` are the coordinates used for the Open-Meteo lookups.
 //
@@ -45,9 +45,6 @@ const beaches = [
       "Kayak and paddleboard rentals",
       "Siesta Key Village shops",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Arrive early – parking fills fast",
       "UV typically high, use SPF 50+",
@@ -77,9 +74,6 @@ const beaches = [
       "The Daiquiri Deck",
     ],
     nearbyActivityIdeas: ["St. Armands Circle shops", "Mote Marine Laboratory", "Kayak rentals"],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "St. Armands Circle is walkable for dining",
       "Shallow water good for small children",
@@ -110,9 +104,6 @@ const beaches = [
       "Kayak and paddleboard rental",
       "Longboat Key Club golf",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "No lifeguards – stay aware of conditions",
       "Public access points can be hard to find – check maps beforehand",
@@ -139,9 +130,6 @@ const beaches = [
       "[DEMO] Check flag conditions at the beach before swimming. Water can have boat traffic near passes.",
     nearbyFoodIdeas: ["The Sandbar Restaurant", "Anna Maria Oyster Bar", "Beach Bistro"],
     nearbyActivityIdeas: ["Island trolley tour", "Fishing pier", "Kayak and boat rentals"],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Use the free island trolley – parking is very limited",
       "Dolphins frequently spotted near the pier",
@@ -172,9 +160,6 @@ const beaches = [
       "Fishing off the historic bridge",
       "Boat tours",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Bridge Street has great small restaurants",
       "Use the island trolley for parking ease",
@@ -205,9 +190,6 @@ const beaches = [
       "The Waterfront Restaurant",
     ],
     nearbyActivityIdeas: ["Picnic pavilions", "Beach volleyball", "Kayak launch access"],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Best parking on the island",
       "Pavilion has covered picnic areas",
@@ -237,9 +219,6 @@ const beaches = [
       "Venice Fishing Pier",
       "Historic Venice Ave downtown",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Bring a mesh sifting scoop for shark tooth hunting",
       "Sharky's pier restaurant right on the beach",
@@ -265,9 +244,6 @@ const beaches = [
     cautionNotes: "[DEMO] Swim near a staffed lifeguard tower and check the flags before swimming.",
     nearbyFoodIdeas: ["Pop's Sunset Grill", "Nokomis Beach Snack Shack", "Casey Key Fish House"],
     nearbyActivityIdeas: ["Tuesday & Friday drum circles at sunset", "Kayak launches", "Fishing"],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Drum circle Tues & Fri at sunset – free and popular",
       "Parking fills fast on drum circle evenings",
@@ -294,9 +270,6 @@ const beaches = [
       "[DEMO] Lifeguards are listed at Manasota Beach. Check conditions before swimming at other access points.",
     nearbyFoodIdeas: ["Flounders on the Beach", "Gulf View Grill", "Waverly's Restaurant"],
     nearbyActivityIdeas: ["Shelling walks", "Kayak launch at Blind Pass", "Wildlife watching"],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Some of the best shelling on the Gulf Coast",
       "No crowds compared to Siesta Key",
@@ -322,9 +295,6 @@ const beaches = [
     cautionNotes: "[DEMO] Check current conditions and flag system before swimming.",
     nearbyFoodIdeas: ["Lemon Bay Oyster Bar", "The Pub at Englewood", "The Waverly"],
     nearbyActivityIdeas: ["Stump Pass Beach State Park nearby", "Fishing", "Kayak rentals"],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Less crowded than Sarasota beaches",
       "Stump Pass State Park is a short drive for more nature",
@@ -356,9 +326,6 @@ const beaches = [
       "Boca Grande Lighthouse",
       "Bike rentals",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Toll road to island – have cash or card ready",
       "Tarpon season peaks in spring and early summer",
@@ -390,9 +357,6 @@ const beaches = [
       "Estero Bay kayaking",
       "Shelling cruises",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Times Square area is walkable for food and entertainment",
       "Parking is easier on the north end of Estero Blvd",
@@ -423,9 +387,6 @@ const beaches = [
       "Dolphin watching",
       "Kayak tours",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Sunset at the pier is a Naples institution – arrive 20 min early",
       "5th Ave South has excellent dining a short walk away",
@@ -455,9 +416,6 @@ const beaches = [
       "Paddleboarding",
       "Delnor-Wiggins Pass State Park (nearby)",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Less crowded than Naples Pier – good alternative",
       "Delnor-Wiggins Pass State Park just north for more nature",
@@ -493,9 +451,6 @@ const beaches = [
       "Parasailing",
       "Jet ski rentals",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "Low",
     tips: [
       "Pier 60 sunset festival is free and runs nightly",
       "Parking is expensive and limited – arrive early or use rideshare",
@@ -527,9 +482,6 @@ const beaches = [
       "Sunset cruise from Corey Ave marina",
       "Corey Ave Sunday Market",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "The pink Don CeSar hotel is a Gulf Coast landmark",
       "Corey Ave Sunday Market is excellent",
@@ -567,9 +519,6 @@ const beaches = [
       "Birdwatching trails",
       "Fishing pier",
     ],
-    // Demo/mock – NOT live. Red tide has no free live feed wired in yet; the
-    // detail page links to FWC's official red tide status instead.
-    redTideStatus: "None",
     tips: [
       "Park parking is paid and cashless, so have a phone or card ready",
       "Dog beach is one of the best in Florida",
