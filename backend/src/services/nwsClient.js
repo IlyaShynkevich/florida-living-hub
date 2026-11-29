@@ -1,7 +1,7 @@
 /**
  * Tiny shared client for api.weather.gov (National Weather Service).
  * Free, no key, US-government public data. NWS asks every client to send a
- * User-Agent naming the app and a contact — set NWS_USER_AGENT in the env.
+ * User-Agent naming the app and a contact – set NWS_USER_AGENT in the env.
  */
 const USER_AGENT =
   process.env.NWS_USER_AGENT || "FloridaLivingHub/1.0 (github.com/IlyaShynkevich/florida-living-hub)";

@@ -37,7 +37,7 @@ const HomeIcon = () => (
   </Icon>
 )
 
-// Sun over the brand wave curve — same Q/T control points as the navbar mark,
+// Sun over the brand wave curve – same Q/T control points as the navbar mark,
 // scaled from its 32px grid to 24px. The sun sits off-centre: centred above the
 // waves it reads as a swimmer's head at 20px.
 const BeachIcon = () => (

@@ -34,7 +34,7 @@
 
 @media (max-width: 760px) {
   .footer { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
-  /* links measured 22px tall — give each a 44px hit box and tighten the gap
+  /* links measured 22px tall – give each a 44px hit box and tighten the gap
      so the row still fits on one or two lines at 375px */
   .links { gap: 0.35rem 0.75rem; }
   .links a {

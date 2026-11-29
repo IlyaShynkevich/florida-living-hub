@@ -25,7 +25,7 @@ export default function AboutPage() {
         <span className="eyebrow">About</span>
         <h1 className={styles.title}>A calm, honest guide to the Gulf Coast</h1>
         <p className={styles.lede}>
-          Florida Living Hub answers one question well before it tries to do anything else&mdash;
+          Florida Living Hub answers one question well before it tries to do anything else &ndash;
           which beach today, and what to watch out for.
         </p>
       </div>
@@ -40,12 +40,12 @@ export default function AboutPage() {
           <p style={{ marginTop: '0.6rem' }}>
             We are launching first on the Gulf Coast, helping locals and visitors choose the best beach
             based on weather, UV, red tide, rip-current risk, and practical local tips.
-            The longer-term goal is a full Florida living resource — for visitors, new residents, and locals.
+            The longer-term goal is a full Florida living resource – for visitors, new residents, and locals.
           </p>
         </section>
 
         <section className={styles.section}>
-          <h2>Current Features — Gulf Coast Beta</h2>
+          <h2>Current Features – Gulf Coast Beta</h2>
           <ul>
             <li>Beach conditions for 17 Gulf Coast beaches</li>
             <li>Beach Day Score based on UV, rip current, red tide, wind, and heat</li>
@@ -56,7 +56,7 @@ export default function AboutPage() {
         </section>
 
         <section className={styles.section}>
-          <h2>Beach Planner — Coming Soon</h2>
+          <h2>Beach Planner – Coming Soon</h2>
           <p style={{ marginBottom: '0.75rem' }}>Near-term improvements to the beach planning features:</p>
           <ul>
             {beachSoon.map((f) => <li key={f}>{f}</li>)}
@@ -64,10 +64,10 @@ export default function AboutPage() {
         </section>
 
         <section className={styles.section} id="roadmap">
-          <h2>Florida Living Platform — Planned</h2>
+          <h2>Florida Living Platform – Planned</h2>
           <p style={{ marginBottom: '1rem' }}>
             After the beach planner is solid, Florida Living Hub will expand into a broader Florida resource.
-            These sections are <strong>not built yet</strong> — they are planned for future phases.
+            These sections are <strong>not built yet</strong> – they are planned for future phases.
           </p>
           <div className={styles.platformGrid}>
             {platformLater.map((item) => (
@@ -94,7 +94,7 @@ export default function AboutPage() {
             current statements and weather alerts come live from the National Weather Service,
             checked every 15 minutes. Red tide status and the utility cost estimates are still demo
             data and are not live. Nothing here should be used for safety
-            decisions — always check official local sources and posted beach flags before swimming.
+            decisions – always check official local sources and posted beach flags before swimming.
           </p>
         </section>
       </div>

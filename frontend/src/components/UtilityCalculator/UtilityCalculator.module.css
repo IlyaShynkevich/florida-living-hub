@@ -155,7 +155,7 @@
   transition-duration: var(--tap-dur);
 }
 
-/* Controls only tint their border — :focus-visible still owns the focus ring. */
+/* Controls only tint their border – :focus-visible still owns the focus ring. */
 .field select,
 .field input { transition: border-color var(--tap-dur) ease, box-shadow 0.15s ease; }
 .field select:active,

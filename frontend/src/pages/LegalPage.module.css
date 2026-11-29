@@ -46,7 +46,7 @@
   padding-left: 1rem;
   position: relative;
 }
-.section ul li::before { content: '—'; position: absolute; left: 0; color: var(--blue); }
+.section ul li::before { content: '–'; position: absolute; left: 0; color: var(--blue); }
 
 .section a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
 

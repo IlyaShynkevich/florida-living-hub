@@ -5,7 +5,7 @@
 //
 // They are long-term averages, not today's weather. Every consumer labels
 // them as "typical for <month>", and the Beach Day Score is not computed from
-// them (weatherCondition is left null, so the score shows "—").
+// them (weatherCondition is left null, so the score shows "–").
 //
 // Sources: rounded long-term NOAA climate normals (average daily high air
 // temperature for Sarasota/Fort Myers), NOAA coastal water temperature

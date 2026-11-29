@@ -6,6 +6,7 @@ import NearbySection from '../NearbySection/NearbySection'
 import TodayAtBeach from '../TodayAtBeach/TodayAtBeach'
 import BeachAlerts from '../BeachAlerts/BeachAlerts'
 import OfficialSources from '../OfficialSources/OfficialSources'
+import BeachAmenities from '../BeachAmenities/BeachAmenities'
 import { formatBeachTime } from '../../utils/formatTime'
 import styles from './BeachDetails.module.css'
 
@@ -58,10 +59,10 @@ export default function BeachDetails({ beach }) {
 
         <div className={styles.recTop}>
           <div className={styles.recScoreBlock}>
-            {/* rec.score is null when live weather was unavailable — show "—",
+            {/* rec.score is null when live weather was unavailable – show "–",
                 never an incomplete number that reads as a real score. */}
             <span className={`${styles.recScoreNum} ${styles[`score${rec.label}`]}`}>
-              {rec.score ?? '—'}
+              {rec.score ?? '–'}
             </span>
             {rec.score != null && <span className={styles.recScoreOf}>/100</span>}
           </div>
@@ -85,7 +86,7 @@ export default function BeachDetails({ beach }) {
 
         <p className={styles.recFooter}>
           This score combines live weather and waves from Open-Meteo, live National Weather Service alerts
-          (including rip current statements), and a <strong>demo</strong> red tide value. It is decision-support information — not a safety guarantee. Always check official local warnings before swimming and follow posted beach flags.
+          (including rip current statements), and a <strong>demo</strong> red tide value. It is decision-support information – not a safety guarantee. Always check official local warnings before swimming and follow posted beach flags.
         </p>
       </section>
 
@@ -113,17 +114,17 @@ export default function BeachDetails({ beach }) {
             </span>
           </div>
           <ul className={styles.detailList}>
-            <li><span>Condition</span><strong>{beach.weatherCondition ?? '—'}</strong></li>
-            <li><span>Air Temperature</span><strong>{beach.airTemperature ?? '—'}°F</strong></li>
-            <li><span>Water Temperature</span><strong>{beach.waterTemperature ?? '—'}°F</strong></li>
-            <li><span>Wind Speed</span><strong>{beach.windSpeed ?? '—'} mph</strong></li>
-            <li><span>UV Index</span><strong>{beach.uvIndex ?? '—'}</strong></li>
+            <li><span>Condition</span><strong>{beach.weatherCondition ?? '–'}</strong></li>
+            <li><span>Air Temperature</span><strong>{beach.airTemperature ?? '–'}°F</strong></li>
+            <li><span>Water Temperature</span><strong>{beach.waterTemperature ?? '–'}°F</strong></li>
+            <li><span>Wind Speed</span><strong>{beach.windSpeed ?? '–'} mph</strong></li>
+            <li><span>UV Index</span><strong>{beach.uvIndex ?? '–'}</strong></li>
           </ul>
           {beach.liveDataError && (
             <div className={styles.cautionBox} role="alert">
               ⚠️ {beach.liveDataError}
               {['degraded', 'unavailable', 'backup-weather'].includes(beach.dataStatus) &&
-                ' Missing values are shown as “—” rather than estimated.'}
+                ' Missing values are shown as “–” rather than estimated.'}
             </div>
           )}
         </section>
@@ -136,25 +137,19 @@ export default function BeachDetails({ beach }) {
           <ul className={styles.detailList}>
             <li>
               <span>Rip Current</span>
-              <strong className={styles[ripClass]}>{rip.label ?? '—'}</strong>
+              <strong className={styles[ripClass]}>{rip.label ?? '–'}</strong>
             </li>
             <li>
               <span>Red Tide <em className={styles.inlineDemo}>(demo)</em></span>
-              <strong className={styles[`tide${beach.redTideStatus}`]}>{beach.redTideStatus ?? '—'}</strong>
+              <strong className={styles[`tide${beach.redTideStatus}`]}>{beach.redTideStatus ?? '–'}</strong>
             </li>
           </ul>
           <p className={styles.sourceNote}>
             {rip.status === 'alert' && <>NWS {rip.alertEvent} in effect{rip.until ? ` until ${formatBeachTime(rip.until)}` : ''}. </>}
-            {rip.status === 'no-alert' && <>No NWS rip current statement is active. That is not a guarantee of calm water — always check the flags. </>}
+            {rip.status === 'no-alert' && <>No NWS rip current statement is active. That is not a guarantee of calm water – always check the flags. </>}
             {rip.status === 'unavailable' && <>NWS alerts could not be reached. Check the beach flags before swimming. </>}
-            Red tide is demo data — see FWC under “Check before you go”.
+            Red tide is demo data – see FWC under “Check before you go”.
           </p>
-          <ul className={styles.noteList}>
-            <li className={styles.noteItem}>
-              <div className={styles.noteLabel}>Lifeguard Info</div>
-              <div className={styles.noteValue}>{beach.lifeguardInfo ?? '—'}</div>
-            </li>
-          </ul>
           {beach.cautionNotes && (
             <div className={styles.cautionBox}>
               ⚠️ {beach.cautionNotes}
@@ -163,50 +158,33 @@ export default function BeachDetails({ beach }) {
         </section>
       </div>
 
-      <div className={styles.grid}>
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Beach Facilities</h2>
-          <ul className={styles.detailList}>
-            <li><span>Family Friendly</span><strong>{beach.familyFriendly ? '✅ Yes' : '❌ No'}</strong></li>
-            <li><span>Restrooms</span><strong>{beach.restroomAvailability ? '✅ Available' : '❌ Not available'}</strong></li>
-            <li><span>Showers</span><strong>{beach.showersAvailability ? '✅ Available' : '❌ Not available'}</strong></li>
-          </ul>
-          {beach.dogRules && (
-            <ul className={styles.noteList} style={{ marginTop: '0.75rem' }}>
-              <li className={styles.noteItem}>
-                <div className={styles.noteLabel}>Dog Rules</div>
-                <div className={styles.noteValue}>{beach.dogRules}</div>
-              </li>
-            </ul>
-          )}
-        </section>
+      <BeachAmenities amenities={beach.amenities} />
 
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Parking & Access</h2>
-          <ul className={styles.detailList}>
-            <li>
-              <span>Parking difficulty</span>
-              <strong className={styles[difficultyStyle]}>{parkingDifficulty}</strong>
-            </li>
-          </ul>
-          <ul className={styles.noteList} style={{ marginTop: '0.5rem' }}>
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Parking & Access</h2>
+        <ul className={styles.detailList}>
+          <li>
+            <span>Parking difficulty</span>
+            <strong className={styles[difficultyStyle]}>{parkingDifficulty}</strong>
+          </li>
+        </ul>
+        <ul className={styles.noteList} style={{ marginTop: '0.5rem' }}>
+          <li className={styles.noteItem}>
+            <div className={styles.noteLabel}>Parking notes</div>
+            <div className={styles.noteValue}>{beach.parkingNotes ?? '–'}</div>
+          </li>
+          <li className={styles.noteItem}>
+            <div className={styles.noteLabel}>Arrival tip</div>
+            <div className={styles.noteValue}>{arrivalTip}</div>
+          </li>
+          {beach.accessNotes && (
             <li className={styles.noteItem}>
-              <div className={styles.noteLabel}>Parking notes</div>
-              <div className={styles.noteValue}>{beach.parkingNotes ?? '—'}</div>
+              <div className={styles.noteLabel}>Getting there</div>
+              <div className={styles.noteValue}>{beach.accessNotes}</div>
             </li>
-            <li className={styles.noteItem}>
-              <div className={styles.noteLabel}>Arrival tip</div>
-              <div className={styles.noteValue}>{arrivalTip}</div>
-            </li>
-            {beach.accessNotes && (
-              <li className={styles.noteItem}>
-                <div className={styles.noteLabel}>Getting there</div>
-                <div className={styles.noteValue}>{beach.accessNotes}</div>
-              </li>
-            )}
-          </ul>
-        </section>
-      </div>
+          )}
+        </ul>
+      </section>
 
       {beach.bestFor && beach.bestFor.length > 0 && (
         <section className={styles.section}>
@@ -245,7 +223,7 @@ export default function BeachDetails({ beach }) {
           from the Open-Meteo forecast and marine APIs
           {beach.conditionsObservedAt ? ` (observation time ${beach.conditionsObservedAt.replace('T', ' ')} local)` : ''}.{' '}
           <strong>Rip current and weather alerts are live from the National Weather Service.</strong>{' '}
-          <strong>Red tide status is demo / illustrative data</strong> — it is not connected to any
+          <strong>Red tide status is demo / illustrative data</strong> – it is not connected to any
           live feed and does not reflect current real-world conditions.
         </p>
         {beach.liveDataError && (
@@ -257,7 +235,7 @@ export default function BeachDetails({ beach }) {
           <li>Always check official local sources before swimming or visiting.</li>
           <li>Observe posted beach safety flags and follow lifeguard instructions.</li>
           <li>Red tide data shown here is demo data and is not accurate for today. Check FWC.</li>
-          <li>“No NWS warning” means no statement was issued — not that rip currents are absent.</li>
+          <li>“No NWS warning” means no statement was issued – not that rip currents are absent.</li>
           <li>Live weather is a forecast model output, not an on-site measurement.</li>
           <li>This page does not guarantee beach safety. Use your own judgment.</li>
         </ul>

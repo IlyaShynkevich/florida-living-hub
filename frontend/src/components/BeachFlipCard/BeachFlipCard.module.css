@@ -214,7 +214,7 @@
 }
 
 @media (max-width: 760px) {
-  /* "View Details" measured 97x22 — the text stays the same size, but the
+  /* "View Details" measured 97x22 – the text stays the same size, but the
      link now carries a full 44px hit box so a finger lands on it reliably.
      Negative inline margin keeps the row visually aligned as before. */
   .detailsLink {
@@ -235,7 +235,7 @@
 .inner:active .face {
   --face-press: var(--tap-sink);
   /* The scale is the whole press cue, and --tap-sink flattens it to 1 under
-     prefers-reduced-motion — which would leave those users with no feedback at
+     prefers-reduced-motion – which would leave those users with no feedback at
      all. The shadow tightening is not motion, so it survives and still reads
      as "pressed into the page". */
   box-shadow: 0 1px 3px rgba(9,42,74,0.16);

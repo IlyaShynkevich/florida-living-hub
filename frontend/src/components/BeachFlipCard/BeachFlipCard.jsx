@@ -120,22 +120,22 @@ export default function BeachFlipCard({ beach }) {
               <div className={styles.stat}>
                 <span className={styles.statIcon}>🌡️</span>
                 <span className={styles.statLabel}>Air</span>
-                <span className={`${styles.statValue} tnum`}>{beach.airTemperature ?? '—'}°F</span>
+                <span className={`${styles.statValue} tnum`}>{beach.airTemperature ?? '–'}°F</span>
               </div>
               <div className={styles.stat}>
                 <span className={styles.statIcon}>🌊</span>
                 <span className={styles.statLabel}>Water</span>
-                <span className={`${styles.statValue} tnum`}>{beach.waterTemperature ?? '—'}°F</span>
+                <span className={`${styles.statValue} tnum`}>{beach.waterTemperature ?? '–'}°F</span>
               </div>
               <div className={styles.stat}>
                 <span className={styles.statIcon}>💨</span>
                 <span className={styles.statLabel}>Wind</span>
-                <span className={`${styles.statValue} tnum`}>{beach.windSpeed ?? '—'} mph</span>
+                <span className={`${styles.statValue} tnum`}>{beach.windSpeed ?? '–'} mph</span>
               </div>
               <div className={styles.stat}>
                 <span className={styles.statIcon}>☀️</span>
                 <span className={styles.statLabel}>UV</span>
-                <span className={`${styles.statValue} tnum`}>{beach.uvIndex ?? '—'}</span>
+                <span className={`${styles.statValue} tnum`}>{beach.uvIndex ?? '–'}</span>
               </div>
             </div>
 
@@ -145,16 +145,16 @@ export default function BeachFlipCard({ beach }) {
 
             <div className={styles.risks}>
               <span className={`${styles.riskBadge} ${riskColor[beach.ripCurrentRisk] || ''}`}>
-                Rip Current: {beach.ripCurrent?.label ?? '—'}
+                Rip Current: {beach.ripCurrent?.label ?? '–'}
               </span>
               <span className={`${styles.riskBadge} ${tideColor[beach.redTideStatus] || ''}`}>
-                Red Tide: {beach.redTideStatus ?? '—'}
+                Red Tide: {beach.redTideStatus ?? '–'}
               </span>
             </div>
             {beach.alerts?.length > 0 && (
               <p className={styles.liveError} role="alert">⚠ {beach.alerts.map((a) => a.event).join(', ')}</p>
             )}
-            <p className={styles.demoNote}>Rip current from NWS alerts. Red tide is demo data — not live.</p>
+            <p className={styles.demoNote}>Rip current from NWS alerts. Red tide is demo data – not live.</p>
 
             <BeachScore score={beach.beachScore} />
 

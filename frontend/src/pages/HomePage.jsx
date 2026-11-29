@@ -6,11 +6,11 @@ import styles from './HomePage.module.css'
 const features = [
   { icon: '🏖️', title: 'Gulf Coast Beach Finder', description: '17 Gulf Coast beaches with conditions, scores, and local tips to help you pick the right one.', to: '/beach-finder' },
   { icon: '🌤️', title: 'Weather & UV Info', description: 'Live UV index, wind speed, air and water temperature per beach, refreshed from Open-Meteo.', to: '/beach-finder' },
-  { icon: '⚠️', title: 'Safety Conditions', description: 'Live NWS rip current and weather alerts per beach. Red tide is still demo data — always verify with official local sources before swimming.', to: '/beach-finder' },
+  { icon: '⚠️', title: 'Safety Conditions', description: 'Live NWS rip current and weather alerts per beach. Red tide is still demo data – always verify with official local sources before swimming.', to: '/beach-finder' },
   { icon: '🏠', title: 'Utility Cost Calculator', description: 'Estimate monthly electricity, water, and internet costs for Florida cities. Demo estimates only.', to: '/calculator' },
 ]
 
-// A real, ordered roadmap — so it's shown as a timeline, not a card grid.
+// A real, ordered roadmap – so it's shown as a timeline, not a card grid.
 const timeline = [
   {
     phase: 'Now',

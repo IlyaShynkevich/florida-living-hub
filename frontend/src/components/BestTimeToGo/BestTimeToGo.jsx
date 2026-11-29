@@ -26,12 +26,12 @@ export default function BestTimeToGo({ uvIndex, heatRisk, weatherCondition, rain
 
       {ripCurrentRisk === 'High' && (
         <p className={styles.reason}>
-          🚩 NWS rip current warning in effect — fine for the sand, but stay out of the water.
+          🚩 NWS rip current warning in effect – fine for the sand, but stay out of the water.
         </p>
       )}
       {showRain && (
         <p className={styles.reason}>
-          🌧️ Rain chance climbs to {wet.peakChance}% from {formatBeachTime(wet.start)} to {formatBeachTime(wet.end)} — plan to be off the sand before then. Leave at the first thunder.
+          🌧️ Rain chance climbs to {wet.peakChance}% from {formatBeachTime(wet.start)} to {formatBeachTime(wet.end)} – plan to be off the sand before then. Leave at the first thunder.
         </p>
       )}
       {sunset && (
@@ -44,7 +44,7 @@ export default function BestTimeToGo({ uvIndex, heatRisk, weatherCondition, rain
       </div>
 
       <p className={styles.footer}>
-        Guidance derived from live Open-Meteo UV, temperature and hourly rain chance — not an official advisory. Verify conditions before visiting.
+        Guidance derived from live Open-Meteo UV, temperature and hourly rain chance – not an official advisory. Verify conditions before visiting.
       </p>
     </section>
   )

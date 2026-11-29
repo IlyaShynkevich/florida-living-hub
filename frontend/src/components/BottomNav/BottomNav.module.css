@@ -46,7 +46,7 @@
   .tab.active { color: var(--blue-dark); }
   .tab.active::before { opacity: 1; }
 
-  /* SVG line icons — sized explicitly rather than by font-size. `display: block`
+  /* SVG line icons – sized explicitly rather than by font-size. `display: block`
      keeps the inline text baseline from adding a phantom gap under the glyph. */
   .icon {
     width: 22px;
