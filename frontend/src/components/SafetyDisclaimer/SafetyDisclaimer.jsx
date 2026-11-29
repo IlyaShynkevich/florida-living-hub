@@ -30,9 +30,9 @@ export default function SafetyDisclaimer({ showDataStatus = true, liveData = nul
       liveData.lastSuccessAt ? ` (${new Date(liveData.lastSuccessAt).toLocaleString()})` : ''
     }. They may be out of date. Red tide is demo data.`
   } else if (status === 'fallback') {
-    broken = true
+    // Live data, from the National Weather Service instead of Open-Meteo. Not an error.
     statusText =
-      'Main weather feed is temporarily unavailable — showing the National Weather Service forecast instead. UV, water temperature, waves and tides are missing until it returns. Red tide is demo data.'
+      'Live weather from the National Weather Service. UV, water temperature, waves and tides are not included in this source right now. Rip current and alerts are live from NWS. Red tide is demo data.'
   } else if (status === 'typical') {
     broken = true
     statusText = `Live weather is temporarily paused. Numbers shown are typical for ${liveData.typicalMonth ?? 'this month'}, not today — check a current forecast. Rip current and alerts are live from NWS.`

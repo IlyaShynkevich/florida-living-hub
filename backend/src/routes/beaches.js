@@ -78,9 +78,10 @@ function enrichBeach(beach, now = new Date()) {
   // Typical monthly values are shown to users but never scored as if they
   // were today's weather: the scorer sees nulls, so the score reads "—".
   const isTypical = live && live.source === "typical";
+  const isNws = live && live.source === "nws";
   const scoringInput = isTypical
     ? { ...merged, airTemperature: null, waterTemperature: null, windSpeed: null, uvIndex: null, weatherCondition: null }
-    : merged;
+    : { ...merged, uvNotProvided: isNws };
   const scored = calculateBeachScore(scoringInput);
   const { parkingDifficulty, heatRisk, missingLiveInputs } = scored;
   let { score, label, explanation } = scored;
@@ -118,10 +119,11 @@ function enrichBeach(beach, now = new Date()) {
     liveDataError = `Weather feed is paused. Showing the last reading, from ${ageText} ago.`;
   } else if (live && live.source === "nws") {
     // Backup source: real, but fewer fields. Say exactly what is missing.
+    // Real, current data — just from a different source with fewer fields.
     dataStatus = "backup-weather";
     liveDataError =
-      "Main weather feed (Open-Meteo) is temporarily unavailable, so this beach is using the " +
-      "National Weather Service forecast. UV, water temperature, waves and tides are not available from it.";
+      "Weather is live from the National Weather Service right now. It doesn't include UV, " +
+      "water temperature, waves or tides, so those show “—” for now.";
   } else if (!live) {
     dataStatus = "unavailable";
     liveDataError = "Live weather data could not be retrieved from Open-Meteo.";

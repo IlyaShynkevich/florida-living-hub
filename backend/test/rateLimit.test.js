@@ -88,6 +88,8 @@ test("429 -> back off, serve NWS backup, label it", async () => {
     assert.equal(b.uvIndex, null, "UV is never invented");
     assert.equal(b.waterTemperature, null);
     assert.match(b.liveDataError, /National Weather Service/);
+    assert.equal(typeof b.beachScore, "number", "NWS weather is live, so the beach still gets a score");
+    assert.ok(b.recommendation.warnings.some((w) => /UV index isn.t included/.test(w)));
     assert.equal(b.today.rainOutlook.wetWindow.peakChance, 55);
 
     // A second refresh inside the back-off window must NOT call Open-Meteo again.
