@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { afterEach, vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
 import { resetBeachStore } from '../data/beachStore'
+import { resetFavorites } from '../data/favorites'
 
 afterEach(() => {
   cleanup()
@@ -9,6 +10,7 @@ afterEach(() => {
   // Beach data is shared across the site and saved in the browser: start each test clean.
   resetBeachStore()
   localStorage.clear()
+  resetFavorites()
 })
 
 // jsdom has no scrollTo; ScrollToTop calls it on every route change.

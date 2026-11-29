@@ -156,3 +156,23 @@ describe('Legal pages', () => {
     }
   )
 })
+
+describe('Favorites on Beach Finder', () => {
+  it('shows a favorites filter once a beach is saved', async () => {
+    const user = userEvent.setup()
+    mockApi()
+    renderAt(<BeachFinderPage />)
+    await screen.findAllByRole('button', { name: /showing the overview/ })
+    const filters = screen.getByRole('group', { name: 'Filter by region' })
+    expect(within(filters).queryByRole('button', { name: /Your favorites/ })).toBeNull()
+
+    await user.click(screen.getByRole('button', { name: 'Save Lido Key Beach to favorites' }))
+    await user.click(within(filters).getByRole('button', { name: 'Your favorites (1)' }))
+    const cards = screen.getAllByRole('button', { name: /showing the overview/ })
+    expect(cards).toHaveLength(1)
+    expect(cards[0]).toHaveAccessibleName(/^Lido Key Beach/)
+
+    await user.click(screen.getByRole('button', { name: 'Remove Lido Key Beach from favorites' }))
+    expect(screen.getByText(/No favorites yet/)).toBeInTheDocument()
+  })
+})

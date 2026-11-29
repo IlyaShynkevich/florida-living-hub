@@ -3,6 +3,7 @@ import BeachImage from '../BeachImage/BeachImage'
 import { Link } from 'react-router-dom'
 import StatusBadge from '../StatusBadge/StatusBadge'
 import BeachScore from '../BeachScore/BeachScore'
+import FavoriteButton from '../FavoriteButton/FavoriteButton'
 import styles from './BeachFlipCard.module.css'
 
 const riskColor = { Low: styles.riskLow, Moderate: styles.riskMod, High: styles.riskHigh }
@@ -44,6 +45,15 @@ export default function BeachFlipCard({ beach }) {
 
   return (
     <div className={`${styles.card} ${styles[beach.status?.replace(' ', '')] || ''}`}>
+      {/* Outside the flip button (no button inside a button); hidden on the back. */}
+      {!flipped && (
+        <FavoriteButton
+          beachId={beach.id}
+          beachName={beach.name}
+          variant="overlay"
+          className={styles.favorite}
+        />
+      )}
       <div
         className={`${styles.inner} ${flipped ? styles.flipped : ''}`}
         role="button"
