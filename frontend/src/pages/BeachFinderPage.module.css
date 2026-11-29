@@ -175,3 +175,14 @@
   border-color: var(--ocean-900);
   color: var(--white);
 }
+
+.compareLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.6rem;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

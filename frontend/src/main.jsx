@@ -8,7 +8,7 @@ import { fetchLiveBeaches } from './data/beachStore'
 
 // Pages that show beaches start loading them right now, before React has
 // even drawn the page. The page picks up the same request when it mounts.
-if (/^\/(beach-finder\/?)?$/.test(window.location.pathname)) {
+if (/^\/(beach-finder\/?|compare\/?)?$/.test(window.location.pathname)) {
   fetchLiveBeaches().catch(() => {})
 }
 

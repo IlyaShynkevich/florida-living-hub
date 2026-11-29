@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import useBeaches from '../hooks/useBeaches'
 import BeachFlipCard from '../components/BeachFlipCard/BeachFlipCard'
 import { SkeletonCardGrid } from '../components/Skeleton/Skeleton'
@@ -49,6 +50,9 @@ export default function BeachFinderPage() {
           beach flies a flag &ndash; green to go, yellow for caution, red to stay out. Tap any card
           to flip between the overview and today&rsquo;s conditions.
         </p>
+        <Link to="/compare" className={styles.compareLink}>
+          Compare beaches side by side
+        </Link>
       </div>
 
       <div className={styles.filters} role="group" aria-label="Filter by region">

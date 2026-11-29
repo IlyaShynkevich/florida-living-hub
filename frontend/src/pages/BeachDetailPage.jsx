@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import useFetch from '../hooks/useFetch'
 import { apiUrl } from '../config/api'
 import { findKnownBeach } from '../data/beachStore'
@@ -29,6 +29,13 @@ export default function BeachDetailPage() {
       {loading && !beach && <SkeletonPage label="Loading beach details..." />}
       {error && !beach && <ErrorState message={`Could not load beach: ${error}`} />}
       {beach && <BeachDetails beach={beach} />}
+      {beach && (
+        <p className={styles.compare}>
+          <Link to={`/compare?beaches=${encodeURIComponent(beach.id)}`}>
+            Compare {beach.name} with other beaches
+          </Link>
+        </p>
+      )}
     </div>
   )
 }

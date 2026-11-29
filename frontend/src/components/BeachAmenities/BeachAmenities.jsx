@@ -1,13 +1,5 @@
+import { AMENITY_ROWS as ROWS, amenityText } from '../../utils/amenities'
 import styles from './BeachAmenities.module.css'
-
-// Labels for each status. "unknown" is shown on purpose: a gap in the
-// official info is more honest than a guess.
-const STATUS_TEXT = {
-  parking: { free: 'Free', paid: 'Paid', unknown: 'Not confirmed' },
-  default: { yes: 'Yes', limited: 'Limited', no: 'No', nearby: 'Nearby', unknown: 'Not confirmed' },
-  dogs: { yes: 'Allowed', limited: 'Limited', no: 'Not allowed', unknown: 'Not confirmed' },
-  food: { yes: 'On site', nearby: 'Nearby', no: 'None on site', unknown: 'Not confirmed' },
-}
 
 const TONE = {
   free: 'good',
@@ -18,16 +10,6 @@ const TONE = {
   no: 'bad',
   unknown: 'unknown',
 }
-
-const ROWS = [
-  { key: 'parking', label: 'Parking' },
-  { key: 'restrooms', label: 'Restrooms' },
-  { key: 'showers', label: 'Showers' },
-  { key: 'lifeguards', label: 'Lifeguards' },
-  { key: 'dogs', label: 'Dogs' },
-  { key: 'accessibility', label: 'Accessibility' },
-  { key: 'food', label: 'Food' },
-]
 
 function formatChecked(iso) {
   if (!iso) return null
@@ -55,8 +37,8 @@ export default function BeachAmenities({ amenities }) {
 
       <ul className={styles.list}>
         {ROWS.map(({ key, label }) => {
-          const item = amenities[key] || { status: 'unknown', note: null }
-          const text = (STATUS_TEXT[key] || STATUS_TEXT.default)[item.status] ?? 'Not confirmed'
+          const item = amenityText(amenities, key)
+          const text = item.text
           const tone = TONE[item.status] || 'unknown'
           return (
             <li key={key} className={styles.row}>
