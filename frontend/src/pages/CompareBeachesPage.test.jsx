@@ -8,9 +8,9 @@ const nameOf = (id) => fixture.data.find((b) => b.id === id).name
 
 // Column headers of the table head: "Fact" plus one per beach.
 const headNames = () =>
-  within(document.querySelector('thead'))
-    .getAllByRole('columnheader')
-    .map((h) => h.textContent)
+  [...document.querySelectorAll('thead tr:first-child th')].map((h, i) =>
+    i === 0 ? 'Fact' : h.textContent
+  )
 
 function renderCompare(query = '') {
   return renderAt(<CompareBeachesPage />, { path: `/compare${query}`, route: '/compare' })
@@ -44,12 +44,38 @@ describe('CompareBeachesPage', () => {
     expect(within(water).getAllByRole('cell')).toHaveLength(2)
   })
 
-  it('stays neutral: no winner, no "best", no ranking words', async () => {
-    mockApi()
-    renderCompare('?beaches=siesta-key,lido-key,clearwater-beach')
+  it('marks the better value green and the worse red, with icons and a summary', async () => {
+    const id = 'lido-key'
+    mockApi((url) => {
+      if (!url.endsWith('/api/beaches')) return undefined
+      const body = structuredClone(fixture)
+      const s = body.data.find((b) => b.id === 'siesta-key')
+      const l = body.data.find((b) => b.id === id)
+      s.windSpeed = 5
+      l.windSpeed = 15
+      l.uvIndex = s.uvIndex
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) })
+    })
+    renderCompare(`?beaches=siesta-key,${id}`)
     const table = await screen.findByRole('table')
-    expect(table.textContent).not.toMatch(/winner|best choice|better|worse|#1|ranked/i)
-    expect(document.body.textContent).toMatch(/no ranking and no winner/)
+    const wind = within(table).getByRole('rowheader', { name: 'Wind' }).closest('tr')
+    const [siesta, lido] = within(wind).getAllByRole('cell')
+    expect(siesta).toHaveAttribute('data-mark', 'better')
+    expect(siesta).toHaveTextContent('(better)')
+    expect(lido).toHaveAttribute('data-mark', 'worse')
+    expect(lido).toHaveTextContent('(worse)')
+    // Equal values are not marked.
+    const uv = within(table).getByRole('rowheader', { name: 'UV index' }).closest('tr')
+    for (const cell of within(uv).getAllByRole('cell'))
+      expect(cell).not.toHaveAttribute('data-mark')
+    // Rows that can't be compared are never marked.
+    const sunrise = within(table).getByRole('rowheader', { name: 'Sunrise' }).closest('tr')
+    for (const cell of within(sunrise).getAllByRole('cell')) {
+      expect(cell).not.toHaveAttribute('data-mark')
+    }
+    const summary = within(table).getByRole('rowheader', { name: 'Summary' }).closest('tr')
+    expect(within(summary).getAllByRole('cell')[0]).toHaveTextContent(/\d+ better/)
+    expect(within(summary).getAllByRole('cell')[0]).toHaveTextContent(/\d+ worse/)
   })
 
   it('adds a third beach and removes one with the pickers', async () => {

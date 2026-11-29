@@ -10,13 +10,16 @@ test("compare two beaches from Beach Finder, then add a third", async ({ page })
   await page.getByLabel("Second beach").selectOption({ label: "Lido Key Beach" });
   const table = page.getByRole("table", { name: "Beach comparison" });
   await expect(table).toBeVisible();
-  await expect(table.locator("thead th")).toHaveText(["Fact", "Siesta Key Beach", "Lido Key Beach"]);
+  await expect(table.locator("thead tr").first().locator("th").nth(1)).toHaveText("Siesta Key Beach");
+  await expect(table.locator("thead tr").first().locator("th").nth(2)).toHaveText("Lido Key Beach");
   await expect(page).toHaveURL(/\/compare\?beaches=siesta-key%2Clido-key|\/compare\?beaches=siesta-key,lido-key/);
 
   await page.getByLabel("Third beach (optional)").selectOption({ label: "Clearwater Beach" });
-  await expect(table.locator("thead th")).toHaveCount(4);
-  // Neutral: facts only, nothing marked as the winner.
-  await expect(table).not.toContainText(/winner|best choice|better|worse/i);
+  await expect(table.locator("thead tr").first().locator("th")).toHaveCount(4);
+  // Better/worse highlights and a per-beach summary.
+  await expect(table.getByRole("rowheader", { name: "Summary" })).toBeVisible();
+  await expect(table.locator("td[data-mark='better']").first()).toBeVisible();
+  await expect(table.locator("td[data-mark='worse']").first()).toBeVisible();
 });
 
 test("a beach page links to the comparison with that beach chosen", async ({ page }) => {

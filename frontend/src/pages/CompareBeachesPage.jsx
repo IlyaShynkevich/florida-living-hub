@@ -5,7 +5,7 @@ import ErrorState from '../components/ErrorState/ErrorState'
 import SafetyDisclaimer from '../components/SafetyDisclaimer/SafetyDisclaimer'
 import SavedDataNote from '../components/SavedDataNote/SavedDataNote'
 import { SkeletonCardGrid } from '../components/Skeleton/Skeleton'
-import { COMPARE_GROUPS, MAX_COMPARE, parseSelection } from './compareRows'
+import { COMPARE_GROUPS, MAX_COMPARE, parseSelection, rowMarks, summarize } from './compareRows'
 import styles from './CompareBeachesPage.module.css'
 
 const SLOTS = ['First beach', 'Second beach', 'Third beach (optional)']
@@ -31,6 +31,8 @@ export default function CompareBeachesPage() {
     setParams(clean.length ? { beaches: clean.join(',') } : {}, { replace: true })
   }
 
+  const totals = selected.length >= 2 ? summarize(selected) : []
+
   const slotCount = Math.min(MAX_COMPARE, Math.max(2, selectedIds.length + 1))
 
   return (
@@ -39,8 +41,9 @@ export default function CompareBeachesPage() {
         <span className="eyebrow">Side by side</span>
         <h1 className={styles.title}>Compare beaches</h1>
         <p className={styles.subtitle}>
-          Pick two or three beaches to see today&rsquo;s facts next to each other. There is no
-          ranking and no winner: the right beach depends on your day.
+          Pick two or three beaches to see today&rsquo;s facts next to each other. In each row,
+          green marks the better value and red the worse one, so you can scan instead of reading
+          every line.
         </p>
       </div>
 
@@ -94,11 +97,21 @@ export default function CompareBeachesPage() {
             <p className={styles.empty}>Choose at least two beaches to compare them.</p>
           ) : (
             <div className={styles.tableWrap}>
-              <table className={styles.table} aria-label="Beach comparison">
+              <table
+                className={`${styles.table} ${selected.length > 2 ? styles.three : ''}`}
+                aria-label="Beach comparison"
+              >
                 <thead>
                   <tr>
                     <th scope="col" className={styles.corner}>
                       <span className="sr-only">Fact</span>
+                      <span className={styles.legend} aria-hidden="true">
+                        <span className={`${styles.legendItem} ${styles.better}`}>✓ Better</span>
+                        <span className={`${styles.legendItem} ${styles.worse}`}>✗ Worse</span>
+                        <span className={styles.legendNote}>
+                          Plain rows can&rsquo;t be compared.
+                        </span>
+                      </span>
                     </th>
                     {selected.map((b) => (
                       <th key={b.id} scope="col" className={styles.beachHead}>
@@ -116,6 +129,23 @@ export default function CompareBeachesPage() {
                       </th>
                     ))}
                   </tr>
+                  <tr className={styles.summaryRow}>
+                    <th scope="row" className={styles.rowLabel}>
+                      Summary
+                    </th>
+                    {selected.map((b, i) => (
+                      <td key={b.id}>
+                        <div className={styles.summaryCell}>
+                          <span className={`${styles.pill} ${styles.better}`}>
+                            ✓ {totals[i].better} better
+                          </span>
+                          <span className={`${styles.pill} ${styles.worse}`}>
+                            ✗ {totals[i].worse} worse
+                          </span>
+                        </div>
+                      </td>
+                    ))}
+                  </tr>
                 </thead>
                 {COMPARE_GROUPS.map((group) => (
                   <tbody key={group.title}>
@@ -124,18 +154,31 @@ export default function CompareBeachesPage() {
                         {group.title}
                       </th>
                     </tr>
-                    {group.rows.map((row) => (
-                      <tr key={row.label}>
-                        <th scope="row" className={styles.rowLabel}>
-                          {row.label}
-                        </th>
-                        {selected.map((b) => (
-                          <td key={b.id} className={styles.cell}>
-                            {row.value(b)}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
+                    {group.rows.map((row) => {
+                      const marks = rowMarks(row, selected)
+                      return (
+                        <tr key={row.label}>
+                          <th scope="row" className={styles.rowLabel}>
+                            {row.label}
+                          </th>
+                          {selected.map((b, i) => (
+                            <td
+                              key={b.id}
+                              className={`${styles.cell} ${marks[i] ? styles[marks[i]] : ''}`}
+                              data-mark={marks[i] || undefined}
+                            >
+                              {marks[i] && (
+                                <span className={styles.markIcon} aria-hidden="true">
+                                  {marks[i] === 'better' ? '✓' : '✗'}
+                                </span>
+                              )}
+                              {marks[i] && <span className="sr-only">{`(${marks[i]}) `}</span>}
+                              {row.value(b)}
+                            </td>
+                          ))}
+                        </tr>
+                      )
+                    })}
                   </tbody>
                 ))}
               </table>
@@ -143,9 +186,12 @@ export default function CompareBeachesPage() {
           )}
 
           <p className={styles.footnote}>
-            Weather and alerts are live when available; red tide is still demo data. Amenities come
-            from official park pages, and &ldquo;Not confirmed&rdquo; means we could not find it
-            there. Always check official local sources before swimming.
+            Green and red compare these beaches only, for a typical beach day: calmer wind and
+            waves, lower UV and rain, warmer water, air near 82&deg;F, easier parking and more
+            amenities count as better. Red tide is demo data, so it is never marked. Weather and
+            alerts are live when available. Amenities come from official park pages, and &ldquo;Not
+            confirmed&rdquo; means we could not find it there. Always check official local sources
+            before swimming.
           </p>
         </>
       )}
