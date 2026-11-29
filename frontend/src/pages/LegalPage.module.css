@@ -1,7 +1,15 @@
-.page { max-width: var(--maxw-read); margin: 0 auto; padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter); }
+.page {
+  max-width: var(--maxw-read);
+  margin: 0 auto;
+  padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter);
+}
 
-.header { margin-bottom: 2rem; }
-.header :global(.eyebrow) { margin-bottom: 0.85rem; }
+.header {
+  margin-bottom: 2rem;
+}
+.header :global(.eyebrow) {
+  margin-bottom: 0.85rem;
+}
 
 .title {
   font-size: clamp(2rem, 4.5vw, 2.9rem);
@@ -12,18 +20,31 @@
   margin-bottom: 0.85rem;
 }
 
-.lede { font-size: 1.1rem; color: var(--text-mid); line-height: 1.6; max-width: 36rem; }
+.lede {
+  font-size: 1.1rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  max-width: 36rem;
+}
 
-.updated { margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-mid); }
+.updated {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-mid);
+}
 
-.content { display: flex; flex-direction: column; gap: 1.25rem; }
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
 
 .section {
   background: var(--white);
   border-radius: var(--radius);
   padding: 1.6rem 1.75rem;
   box-shadow: var(--shadow);
-  border: 1px solid rgba(11,48,87,0.06);
+  border: 1px solid rgba(11, 48, 87, 0.06);
 }
 
 .section h2 {
@@ -35,10 +56,21 @@
   margin-bottom: 0.8rem;
 }
 
-.section p { color: var(--text-mid); line-height: 1.7; font-size: 0.97rem; }
-.section p + p { margin-top: 0.6rem; }
+.section p {
+  color: var(--text-mid);
+  line-height: 1.7;
+  font-size: 0.97rem;
+}
+.section p + p {
+  margin-top: 0.6rem;
+}
 
-.section ul { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.4rem; }
+.section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
 .section ul li {
   font-size: 0.95rem;
   line-height: 1.6;
@@ -46,9 +78,18 @@
   padding-left: 1rem;
   position: relative;
 }
-.section ul li::before { content: '–'; position: absolute; left: 0; color: var(--blue); }
+.section ul li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+}
 
-.section a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+.section a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 .callout {
   background: #fff4e5;
@@ -61,5 +102,7 @@
 }
 
 @media (max-width: 560px) {
-  .section { padding: 1.25rem 1.15rem; }
+  .section {
+    padding: 1.25rem 1.15rem;
+  }
 }

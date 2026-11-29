@@ -131,7 +131,9 @@ let usingMirror = false;
 async function tryMirror() {
   if (!MIRROR_URL) return false;
   try {
-    const res = await fetch(`${MIRROR_URL}?t=${Date.now()}`, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+    const res = await fetch(`${MIRROR_URL}?t=${Date.now()}`, {
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (data.version !== 1 || !Array.isArray(data.snapshot) || !data.fetchedAt) {
@@ -168,7 +170,8 @@ async function tryMirror() {
 const CACHE_FILE =
   process.env.WEATHER_CACHE_FILE === "off"
     ? null
-    : process.env.WEATHER_CACHE_FILE || path.join(os.tmpdir(), "florida-living-hub-weather-cache.json");
+    : process.env.WEATHER_CACHE_FILE ||
+      path.join(os.tmpdir(), "florida-living-hub-weather-cache.json");
 
 function saveCache() {
   if (!CACHE_FILE) return;
@@ -195,7 +198,9 @@ function loadCache() {
     if (data.rateLimitedUntil > Date.now()) {
       rateLimitedUntil = data.rateLimitedUntil;
       rateLimitStreak = data.rateLimitStreak || 1;
-      logInfo(`cache: Open-Meteo still rate-limited until ${new Date(rateLimitedUntil).toISOString()}`);
+      logInfo(
+        `cache: Open-Meteo still rate-limited until ${new Date(rateLimitedUntil).toISOString()}`
+      );
     }
     if (!data.fetchedAt || !Array.isArray(data.snapshot)) return null;
     const age = Date.now() - Date.parse(data.fetchedAt);
@@ -204,7 +209,9 @@ function loadCache() {
     snapshot = new Map(data.snapshot);
     fetchedAt = new Date(data.fetchedAt);
     lastSuccessAt = fetchedAt;
-    logInfo(`cache: reusing Open-Meteo snapshot from ${data.fetchedAt} (${Math.round(age / 60000)} min old)`);
+    logInfo(
+      `cache: reusing Open-Meteo snapshot from ${data.fetchedAt} (${Math.round(age / 60000)} min old)`
+    );
     return age;
   } catch (err) {
     logWarn(`could not read cache file ${CACHE_FILE}: ${err.message}`);
@@ -245,11 +252,7 @@ function weatherCodeToCondition(code) {
   if (code === 0 || code === 1) return "Sunny";
   if (code === 2) return "Partly Cloudy";
   if (code === 3 || code === 45 || code === 48) return "Cloudy";
-  if (
-    (code >= 51 && code <= 67) ||
-    (code >= 71 && code <= 77) ||
-    (code >= 80 && code <= 86)
-  ) {
+  if ((code >= 51 && code <= 67) || (code >= 71 && code <= 77) || (code >= 80 && code <= 86)) {
     return "Rainy";
   }
   if (code >= 95 && code <= 99) return "Stormy";
@@ -586,7 +589,10 @@ async function refresh() {
 
       if (err.status === 429) {
         rateLimitStreak += 1;
-        const mins = Math.min(RATE_LIMIT_BASE_MINUTES * 2 ** (rateLimitStreak - 1), RATE_LIMIT_MAX_MINUTES);
+        const mins = Math.min(
+          RATE_LIMIT_BASE_MINUTES * 2 ** (rateLimitStreak - 1),
+          RATE_LIMIT_MAX_MINUTES
+        );
         rateLimitedUntil = Date.now() + mins * 60 * 1000;
         logError(
           `Open-Meteo rate limit hit (HTTP 429) – pausing Open-Meteo for ${mins} min. ` +
@@ -620,10 +626,13 @@ async function refresh() {
 function scheduleRetry(minutes = RETRY_MINUTES) {
   if (!refreshTimer || retryTimer) return;
   logInfo(`retrying in ${minutes} min`);
-  retryTimer = setTimeout(() => {
-    retryTimer = null;
-    refresh();
-  }, minutes * 60 * 1000);
+  retryTimer = setTimeout(
+    () => {
+      retryTimer = null;
+      refresh();
+    },
+    minutes * 60 * 1000
+  );
   if (retryTimer.unref) retryTimer.unref();
 }
 
@@ -702,10 +711,19 @@ function getStatus() {
     ageMinutes: ageMs === null ? null : Math.round(ageMs / 60000),
     refreshIntervalMinutes: REFRESH_MINUTES,
     liveFields: ["airTemperature", "waterTemperature", "windSpeed", "uvIndex", "weatherCondition"],
-    liveExtras: ["sunrise", "sunset", "uvIndexMax", "waveHeightFt", "wavePeriodSeconds", "rainOutlook", "tides"],
+    liveExtras: [
+      "sunrise",
+      "sunset",
+      "uvIndexMax",
+      "waveHeightFt",
+      "wavePeriodSeconds",
+      "rainOutlook",
+      "tides",
+    ],
     demoFields: ["redTideStatus"],
     error: lastError,
-    rateLimitedUntil: rateLimitedUntil > Date.now() ? new Date(rateLimitedUntil).toISOString() : null,
+    rateLimitedUntil:
+      rateLimitedUntil > Date.now() ? new Date(rateLimitedUntil).toISOString() : null,
     via: openMeteoIsFresh() && usingMirror ? "github-mirror" : "direct",
     backup: status === "fallback" ? nwsBackup.getStatus() : null,
     typicalMonth: status === "typical" ? typicalFor().month : null,

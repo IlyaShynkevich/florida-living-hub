@@ -17,7 +17,9 @@ const RESULT = {
 describe('UtilityCalculator', () => {
   it('posts the form and shows the estimate', async () => {
     const user = userEvent.setup()
-    const fetchFn = mockApi((url) => (url.endsWith('/api/utility-estimate') ? jsonResponse(RESULT) : undefined))
+    const fetchFn = mockApi((url) =>
+      url.endsWith('/api/utility-estimate') ? jsonResponse(RESULT) : undefined
+    )
     const { container } = render(<UtilityCalculator />)
     const [city, size] = container.querySelectorAll('select')
     await user.selectOptions(city, 'Miami')
@@ -28,14 +30,21 @@ describe('UtilityCalculator', () => {
     await user.click(screen.getByLabelText(/Include Internet/))
     await user.click(screen.getByRole('button', { name: 'Calculate Estimate' }))
 
-    expect(await screen.findByText(/Estimated Monthly Utilities – Miami, 2 Bedroom/)).toBeInTheDocument()
+    expect(
+      await screen.findByText(/Estimated Monthly Utilities – Miami, 2 Bedroom/)
+    ).toBeInTheDocument()
     expect(screen.getByText('$217/mo')).toBeInTheDocument()
     expect(screen.queryByText(/Internet$/)).not.toBeInTheDocument()
 
     const [url, init] = fetchFn.mock.calls[0]
     expect(url).toBe('/api/utility-estimate')
     expect(init.method).toBe('POST')
-    expect(JSON.parse(init.body)).toEqual({ city: 'Miami', apartmentSize: '2 Bedroom', numberOfPeople: 3, internetNeeded: false })
+    expect(JSON.parse(init.body)).toEqual({
+      city: 'Miami',
+      apartmentSize: '2 Bedroom',
+      numberOfPeople: 3,
+      internetNeeded: false,
+    })
   })
 
   it('shows the server error message', async () => {
@@ -49,7 +58,12 @@ describe('UtilityCalculator', () => {
   it('disables the button while calculating', async () => {
     const user = userEvent.setup()
     let resolve
-    mockApi(() => new Promise((r) => { resolve = r }))
+    mockApi(
+      () =>
+        new Promise((r) => {
+          resolve = r
+        })
+    )
     render(<UtilityCalculator />)
     await user.click(screen.getByRole('button', { name: 'Calculate Estimate' }))
     expect(screen.getByRole('button', { name: 'Calculating...' })).toBeDisabled()

@@ -37,7 +37,9 @@ export default function useFetch(url) {
         }
       })
 
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+    }
   }, [url])
 
   return { data, meta, loading, error }

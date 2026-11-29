@@ -37,12 +37,8 @@ export default function TermsPage() {
               Some information is clearly labelled as demo data (for example red tide and utility
               rates) and is not real.
             </li>
-            <li>
-              Utility estimates are rough guides, not quotes or prices from any provider.
-            </li>
-            <li>
-              Nothing here is safety, medical, legal, financial or real-estate advice.
-            </li>
+            <li>Utility estimates are rough guides, not quotes or prices from any provider.</li>
+            <li>Nothing here is safety, medical, legal, financial or real-estate advice.</li>
           </ul>
           <p>
             Read our <Link to="/safety">Beach Safety Disclaimer</Link> before relying on any beach
@@ -112,8 +108,10 @@ export default function TermsPage() {
           </p>
           <p>
             Questions? Open an issue on our{' '}
-            <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">GitHub page</a>. See
-            also our <Link to="/privacy">Privacy Policy</Link>.
+            <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">
+              GitHub page
+            </a>
+            . See also our <Link to="/privacy">Privacy Policy</Link>.
           </p>
         </section>
       </div>

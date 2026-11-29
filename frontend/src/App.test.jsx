@@ -33,12 +33,17 @@ describe('App routes', () => {
     expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument()
     expect(screen.getByRole('main')).toBeInTheDocument()
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '#main-content')
+    expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute(
+      'href',
+      '#main-content'
+    )
   })
 
   it('old /beaches link redirects to the Beach Finder', async () => {
     renderApp('/beaches')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Beach Finder' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Beach Finder' })
+    ).toBeInTheDocument()
     expect(window.location.pathname).toBe('/beach-finder')
   })
 
@@ -48,8 +53,14 @@ describe('App routes', () => {
     const legal = within(footer).getByRole('navigation', { name: 'Legal' })
     expect(within(legal).getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy')
     expect(within(legal).getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms')
-    expect(within(legal).getByRole('link', { name: 'Beach Safety' })).toHaveAttribute('href', '/safety')
-    expect(within(footer).getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact')
+    expect(within(legal).getByRole('link', { name: 'Beach Safety' })).toHaveAttribute(
+      'href',
+      '/safety'
+    )
+    expect(within(footer).getByRole('link', { name: 'Contact' })).toHaveAttribute(
+      'href',
+      '/contact'
+    )
   })
 
   it('bottom nav switches pages and marks the active tab', async () => {
@@ -57,7 +68,12 @@ describe('App routes', () => {
     renderApp('/')
     const nav = screen.getByRole('navigation', { name: 'Main navigation' })
     await user.click(within(nav).getByRole('link', { name: 'Utility' }))
-    expect(await screen.findByRole('heading', { level: 1, name: 'Florida Utility Cost Calculator' })).toBeInTheDocument()
-    expect(within(nav).getByRole('link', { name: 'Utility' })).toHaveAttribute('aria-current', 'page')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Florida Utility Cost Calculator' })
+    ).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'Utility' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
   })
 })

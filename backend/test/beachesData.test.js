@@ -20,7 +20,15 @@ test("there are exactly 17 beaches with unique ids and names", () => {
 test("every beach has the fields the frontend renders", () => {
   for (const b of beaches) {
     assert.match(b.id, /^[a-z0-9-]+$/, `${b.id}: id must be URL safe`);
-    for (const f of ["name", "region", "cityOrArea", "shortDescription", "parkingNotes", "accessNotes", "cautionNotes"]) {
+    for (const f of [
+      "name",
+      "region",
+      "cityOrArea",
+      "shortDescription",
+      "parkingNotes",
+      "accessNotes",
+      "cautionNotes",
+    ]) {
       assert.equal(typeof b[f], "string", `${b.id}.${f}`);
       assert.ok(b[f].length > 0, `${b.id}.${f} is empty`);
     }
@@ -50,8 +58,16 @@ test("every beach photo exists in frontend/public", () => {
 
 test("the four home page beaches exist by exact name", () => {
   // Must match HERO_BEACHES in frontend/src/components/HeroBeachSwitcher.
-  for (const name of ["Siesta Key Beach", "Clearwater Beach", "Anna Maria Island Beach", "St. Pete Beach"]) {
-    assert.ok(beaches.some((b) => b.name === name), `missing ${name}`);
+  for (const name of [
+    "Siesta Key Beach",
+    "Clearwater Beach",
+    "Anna Maria Island Beach",
+    "St. Pete Beach",
+  ]) {
+    assert.ok(
+      beaches.some((b) => b.name === name),
+      `missing ${name}`
+    );
   }
 });
 

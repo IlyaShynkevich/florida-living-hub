@@ -19,16 +19,22 @@ const alerts = require("../src/services/alertsService");
 
   await alerts.refresh();
   const a = alerts.getStatus();
-  console.log(`NWS alerts: ${a.status}, ${a.beachesFetched}/${beaches.length} beaches, failing: ${a.beachesFailing.join(", ") || "none"}`);
+  console.log(
+    `NWS alerts: ${a.status}, ${a.beachesFetched}/${beaches.length} beaches, failing: ${a.beachesFailing.join(", ") || "none"}`
+  );
   if (a.beachesFetched !== beaches.length) failed = true;
 
   await nwsBackup.refresh();
   const b = nwsBackup.getStatus();
-  console.log(`NWS backup weather: ${b.beachesLoaded}/${beaches.length} beaches, failing: ${b.beachesFailing.join(", ") || "none"}`);
+  console.log(
+    `NWS backup weather: ${b.beachesLoaded}/${beaches.length} beaches, failing: ${b.beachesFailing.join(", ") || "none"}`
+  );
   for (const beach of beaches) {
     const c = nwsBackup.getConditions(beach.id);
     if (!c) continue;
-    console.log(`  ${beach.id}: ${c.airTemperature}°F, wind ${c.windSpeed} mph, ${c.weatherCondition}, rain max ${c.extras.rainChanceMaxToday}%`);
+    console.log(
+      `  ${beach.id}: ${c.airTemperature}°F, wind ${c.windSpeed} mph, ${c.weatherCondition}, rain max ${c.extras.rainChanceMaxToday}%`
+    );
     if (c.airTemperature == null || c.windSpeed == null || c.weatherCondition == null) {
       console.log(`    ^ incomplete: ${c.issues.join("; ")}`);
       failed = true;
@@ -40,7 +46,9 @@ const alerts = require("../src/services/alertsService");
   const w = weather.getStatus();
   if (w.status === "live") {
     const c = weather.getConditions(beaches[0].id);
-    console.log(`Open-Meteo: live. ${beaches[0].id}: ${c.airTemperature}°F, water ${c.waterTemperature}°F, UV ${c.uvIndex}, waves ${c.extras.waveHeightFt} ft, ${c.extras.tides.length} tide turns, sunset ${c.extras.sunset}`);
+    console.log(
+      `Open-Meteo: live. ${beaches[0].id}: ${c.airTemperature}°F, water ${c.waterTemperature}°F, UV ${c.uvIndex}, waves ${c.extras.waveHeightFt} ft, ${c.extras.tides.length} tide turns, sunset ${c.extras.sunset}`
+    );
     if (c.extras.missing.length) {
       console.log(`  missing extras: ${c.extras.missing.join(", ")}`);
       failed = true;

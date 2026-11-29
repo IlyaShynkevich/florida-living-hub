@@ -19,7 +19,8 @@
   gap: 1.25rem;
 }
 
-.column {}
+.column {
+}
 
 .columnTitle {
   font-size: 0.78rem;
@@ -47,7 +48,9 @@
   line-height: 1.4;
 }
 
-.item:last-child { border-bottom: none; }
+.item:last-child {
+  border-bottom: none;
+}
 
 .itemIcon {
   font-size: 1rem;
@@ -55,7 +58,9 @@
   margin-top: 1px;
 }
 
-.itemText { flex: 1; }
+.itemText {
+  flex: 1;
+}
 
 .partnerNote {
   display: flex;
@@ -66,7 +71,11 @@
   border-top: 1px solid var(--sand-dark);
 }
 
-.partnerIcon { font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+.partnerIcon {
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
 
 .partnerText {
   font-size: 0.75rem;
@@ -75,6 +84,10 @@
 }
 
 @media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; }
-  .column + .column { margin-top: 1rem; }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .column + .column {
+    margin-top: 1rem;
+  }
 }

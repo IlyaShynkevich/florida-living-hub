@@ -23,7 +23,9 @@ const weather = require("../src/services/weatherService");
   const status = weather.getStatus();
   weather.stop();
   if (status.status !== "live" || status.via !== "direct") {
-    console.error(`Open-Meteo not live (${status.status}): ${status.error && status.error.message}`);
+    console.error(
+      `Open-Meteo not live (${status.status}): ${status.error && status.error.message}`
+    );
     process.exit(1);
   }
   console.log(`snapshot written to ${out} (fetched ${status.fetchedAt})`);

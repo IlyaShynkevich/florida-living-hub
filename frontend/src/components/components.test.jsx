@@ -29,7 +29,9 @@ describe('BeachScore', () => {
 describe('StatusBadge', () => {
   it.each(['Go', 'Caution', 'Avoid'])('labels the %s flag for screen readers', (status) => {
     render(<StatusBadge status={status} />)
-    expect(screen.getByRole('img', { name: `Beach flag status: ${status}` })).toHaveTextContent(status)
+    expect(screen.getByRole('img', { name: `Beach flag status: ${status}` })).toHaveTextContent(
+      status
+    )
   })
   it('renders nothing without a status', () => {
     const { container } = render(<StatusBadge status={null} />)
@@ -44,7 +46,10 @@ describe('StatusBadge', () => {
 describe('SafetyDisclaimer', () => {
   it('always links to the full safety page', () => {
     inRouter(<SafetyDisclaimer />)
-    expect(screen.getByRole('link', { name: /full safety disclaimer/i })).toHaveAttribute('href', '/safety')
+    expect(screen.getByRole('link', { name: /full safety disclaimer/i })).toHaveAttribute(
+      'href',
+      '/safety'
+    )
   })
   it('shows freshness when live', () => {
     inRouter(<SafetyDisclaimer liveData={{ status: 'live', ageMinutes: 5 }} />)
@@ -74,7 +79,7 @@ describe('BeachAlerts', () => {
   it('lists each active alert with what to do', () => {
     const siesta = beach('siesta-key')
     render(<BeachAlerts alerts={siesta.alerts} status="live" />)
-    expect(screen.getByText("⚠️ Rip Current Statement")).toBeInTheDocument()
+    expect(screen.getByText('⚠️ Rip Current Statement')).toBeInTheDocument()
     expect(screen.getByText(/Swim near a lifeguard/)).toBeInTheDocument()
   })
   it('says so when alerts could not be checked', () => {
@@ -87,7 +92,15 @@ describe('BeachAmenities', () => {
   it('shows all seven amenity rows and official sources', () => {
     const b = beach('siesta-key')
     render(<BeachAmenities amenities={b.amenities} />)
-    for (const label of ['Parking', 'Restrooms', 'Showers', 'Lifeguards', 'Dogs', 'Accessibility', 'Food']) {
+    for (const label of [
+      'Parking',
+      'Restrooms',
+      'Showers',
+      'Lifeguards',
+      'Dogs',
+      'Accessibility',
+      'Food',
+    ]) {
       expect(screen.getByText(label)).toBeInTheDocument()
     }
     const links = screen.getAllByRole('link')
@@ -132,7 +145,9 @@ describe('OfficialSources', () => {
 
 describe('BestTimeToGo', () => {
   it('warns to stay out of the water during a high rip current', () => {
-    render(<BestTimeToGo uvIndex={3} heatRisk="Low" weatherCondition="Sunny" ripCurrentRisk="High" />)
+    render(
+      <BestTimeToGo uvIndex={3} heatRisk="Low" weatherCondition="Sunny" ripCurrentRisk="High" />
+    )
     expect(screen.getByText('Anytime today')).toBeInTheDocument()
     expect(screen.getByText(/stay out of the water/)).toBeInTheDocument()
   })

@@ -18,7 +18,10 @@ const realFetch = global.fetch;
 const calls = { openMeteo: 0, points: 0, hourly: 0 };
 
 function json(body, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
 }
 
 function hourlyPayload() {
@@ -36,17 +39,28 @@ function hourlyPayload() {
 }
 
 test.before(() => {
-  try { fs.unlinkSync(CACHE); } catch {}
+  try {
+    fs.unlinkSync(CACHE);
+  } catch {
+    // cache file may not exist yet
+  }
   global.fetch = async (url, opts) => {
     const u = String(url);
     if (u.includes("open-meteo.com")) {
       calls.openMeteo += 1;
-      return json({ error: true, reason: "Daily API request limit exceeded. Please try again tomorrow." }, 429);
+      return json(
+        { error: true, reason: "Daily API request limit exceeded. Please try again tomorrow." },
+        429
+      );
     }
     if (u.startsWith("https://api.weather.gov/points/")) {
       calls.points += 1;
       const [lat, lon] = u.split("/points/")[1].split(",");
-      return json({ properties: { forecastHourly: `https://api.weather.gov/gridpoints/TBW/${lat}/${lon}/forecast/hourly` } });
+      return json({
+        properties: {
+          forecastHourly: `https://api.weather.gov/gridpoints/TBW/${lat}/${lon}/forecast/hourly`,
+        },
+      });
     }
     if (u.includes("/forecast/hourly")) {
       calls.hourly += 1;
@@ -59,7 +73,11 @@ test.before(() => {
 
 test.after(() => {
   global.fetch = realFetch;
-  try { fs.unlinkSync(CACHE); } catch {}
+  try {
+    fs.unlinkSync(CACHE);
+  } catch {
+    // cache file may not exist yet
+  }
 });
 
 test("429 -> back off, serve NWS backup, label it", async () => {
@@ -89,7 +107,11 @@ test("429 -> back off, serve NWS backup, label it", async () => {
     assert.equal(b.uvIndex, null, "UV is never invented");
     assert.equal(b.waterTemperature, null);
     assert.match(b.liveDataError, /National Weather Service/);
-    assert.equal(typeof b.beachScore, "number", "NWS weather is live, so the beach still gets a score");
+    assert.equal(
+      typeof b.beachScore,
+      "number",
+      "NWS weather is live, so the beach still gets a score"
+    );
     assert.ok(b.recommendation.warnings.some((w) => /UV index isn.t included/.test(w)));
     assert.equal(b.today.rainOutlook.wetWindow.peakChance, 55);
 

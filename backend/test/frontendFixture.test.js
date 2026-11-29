@@ -15,7 +15,10 @@ const { createFakeFetch } = require("./helpers/fakeUpstream");
 function keysOf(value, prefix = "") {
   if (Array.isArray(value)) return value.length ? keysOf(value[0], `${prefix}[]`) : [];
   if (value && typeof value === "object") {
-    return Object.keys(value).flatMap((k) => [`${prefix}.${k}`, ...keysOf(value[k], `${prefix}.${k}`)]);
+    return Object.keys(value).flatMap((k) => [
+      `${prefix}.${k}`,
+      ...keysOf(value[k], `${prefix}.${k}`),
+    ]);
   }
   return [];
 }
@@ -25,7 +28,9 @@ test("frontend fixture matches the current API shape (run `npm run fixture` if n
   global.fetch = createFakeFetch({ ripAlertBeaches: ["siesta-key"] });
   const server = createApp({ allowedOrigins: [], isProduction: false }).listen(0);
   try {
-    const live = await (await realFetch(`http://127.0.0.1:${server.address().port}/api/beaches`)).json();
+    const live = await (
+      await realFetch(`http://127.0.0.1:${server.address().port}/api/beaches`)
+    ).json();
     assert.equal(fixture.data.length, live.data.length);
     const liveSiesta = live.data.find((b) => b.id === "siesta-key");
     const fixSiesta = fixture.data.find((b) => b.id === "siesta-key");

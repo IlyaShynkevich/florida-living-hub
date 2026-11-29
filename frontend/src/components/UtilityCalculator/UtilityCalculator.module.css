@@ -1,4 +1,9 @@
-.wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch; }
+.wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
 
 .form {
   background: var(--white);
@@ -10,7 +15,11 @@
   gap: 1.1rem;
 }
 
-.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
 
 .field label {
   font-size: 0.75rem;
@@ -29,13 +38,15 @@
   font-family: inherit;
   color: var(--text-dark);
   background: var(--white);
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 .field select:focus,
 .field input:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(20,90,148,0.15);
+  box-shadow: 0 0 0 3px rgba(20, 90, 148, 0.15);
   outline: none;
 }
 
@@ -47,8 +58,15 @@
   color: var(--text-mid);
 }
 
-.checkboxField input { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
-.checkboxField label { cursor: pointer; }
+.checkboxField input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.checkboxField label {
+  cursor: pointer;
+}
 
 .btn {
   padding: 0.85rem;
@@ -58,14 +76,28 @@
   border-radius: 999px;
   font-size: 1rem;
   font-weight: 700;
-  transition: background 0.15s, transform 0.15s;
+  transition:
+    background 0.15s,
+    transform 0.15s;
   margin-top: 0.5rem;
 }
 
-.btn:hover:not(:disabled) { background: var(--coral); transform: translateY(-1px); }
-.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn:hover:not(:disabled) {
+  background: var(--coral);
+  transform: translateY(-1px);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
-.error { color: var(--red); font-size: 0.9rem; padding: 0.75rem; background: var(--red-light); border-radius: 8px; }
+.error {
+  color: var(--red);
+  font-size: 0.9rem;
+  padding: 0.75rem;
+  background: var(--red-light);
+  border-radius: 8px;
+}
 
 .results {
   background: var(--white);
@@ -83,7 +115,11 @@
   margin-bottom: 1.35rem;
 }
 
-.breakdown { display: flex; flex-direction: column; gap: 0; }
+.breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
 
 .breakdown li {
   display: flex;
@@ -95,8 +131,14 @@
   color: var(--text-mid);
 }
 
-.breakdown li:last-child { border-bottom: none; }
-.breakdown strong { color: var(--text-dark); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.breakdown li:last-child {
+  border-bottom: none;
+}
+.breakdown strong {
+  color: var(--text-dark);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
 
 .total {
   font-weight: 700;
@@ -116,9 +158,18 @@
   font-variant-numeric: tabular-nums;
 }
 
-.disclaimer { margin-top: 1rem; font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+.disclaimer {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
 
-@media (max-width: 700px) { .wrapper { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 760px) {
   /* 16px is the threshold below which iOS Safari zooms the page on focus.
@@ -132,11 +183,22 @@
     min-height: 44px;
     gap: 0.75rem;
   }
-  .checkboxField input { width: 22px; height: 22px; transition: transform var(--tap-dur) ease; }
-  .checkboxField input:active { transform: scale(var(--tap-press)); }
+  .checkboxField input {
+    width: 22px;
+    height: 22px;
+    transition: transform var(--tap-dur) ease;
+  }
+  .checkboxField input:active {
+    transform: scale(var(--tap-press));
+  }
   /* whole label tappable, not just the box */
-  .checkboxField label { flex: 1; padding: 0.5rem 0; }
-  .btn { min-height: 48px; }
+  .checkboxField label {
+    flex: 1;
+    padding: 0.5rem 0;
+  }
+  .btn {
+    min-height: 48px;
+  }
 }
 
 /* The :focus rule above swaps the shared amber ring for a blue glow. Keep the
@@ -157,11 +219,25 @@
 
 /* Controls only tint their border – :focus-visible still owns the focus ring. */
 .field select,
-.field input { transition: border-color var(--tap-dur) ease, box-shadow 0.15s ease; }
+.field input {
+  transition:
+    border-color var(--tap-dur) ease,
+    box-shadow 0.15s ease;
+}
 .field select:active,
-.field input:active { border-color: var(--blue); }
+.field input:active {
+  border-color: var(--blue);
+}
 
-.checkboxField { transition: color var(--tap-dur) ease; }
-.checkboxField input { transition: transform var(--tap-dur) ease; }
-.checkboxField input:active { transform: scale(var(--tap-press)); }
-.checkboxField:active { color: var(--blue-dark); }
+.checkboxField {
+  transition: color var(--tap-dur) ease;
+}
+.checkboxField input {
+  transition: transform var(--tap-dur) ease;
+}
+.checkboxField input:active {
+  transform: scale(var(--tap-press));
+}
+.checkboxField:active {
+  color: var(--blue-dark);
+}

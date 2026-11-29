@@ -9,13 +9,41 @@ const beachSoon = [
 ]
 
 const platformLater = [
-  { icon: '🍽️', title: 'Restaurants & Local Guides', note: 'Curated dining by area, not paid placement.' },
-  { icon: '🏨', title: 'Hotels & Vacation Rentals', note: 'Accommodation guides for Gulf Coast communities.' },
-  { icon: '📦', title: 'Moving to Florida Guides', note: 'Neighborhoods, cost of living, and what to expect.' },
-  { icon: '🌀', title: 'Hurricane Preparation', note: 'Checklists, supply lists, and evacuation zone basics.' },
-  { icon: '🏡', title: 'Flood Zone & Insurance Basics', note: 'Understanding flood maps and what to ask before buying.' },
-  { icon: '✅', title: 'New Resident Checklist', note: 'License, registration, utilities, and Florida admin in one place.' },
-  { icon: '🔧', title: 'Local Service Providers', note: 'Vetted contractor and service recommendations by region.' },
+  {
+    icon: '🍽️',
+    title: 'Restaurants & Local Guides',
+    note: 'Curated dining by area, not paid placement.',
+  },
+  {
+    icon: '🏨',
+    title: 'Hotels & Vacation Rentals',
+    note: 'Accommodation guides for Gulf Coast communities.',
+  },
+  {
+    icon: '📦',
+    title: 'Moving to Florida Guides',
+    note: 'Neighborhoods, cost of living, and what to expect.',
+  },
+  {
+    icon: '🌀',
+    title: 'Hurricane Preparation',
+    note: 'Checklists, supply lists, and evacuation zone basics.',
+  },
+  {
+    icon: '🏡',
+    title: 'Flood Zone & Insurance Basics',
+    note: 'Understanding flood maps and what to ask before buying.',
+  },
+  {
+    icon: '✅',
+    title: 'New Resident Checklist',
+    note: 'License, registration, utilities, and Florida admin in one place.',
+  },
+  {
+    icon: '🔧',
+    title: 'Local Service Providers',
+    note: 'Vetted contractor and service recommendations by region.',
+  },
 ]
 
 export default function AboutPage() {
@@ -38,9 +66,10 @@ export default function AboutPage() {
             <strong> which beach should I go to today, and what should I watch out for?</strong>
           </p>
           <p style={{ marginTop: '0.6rem' }}>
-            We are launching first on the Gulf Coast, helping locals and visitors choose the best beach
-            based on weather, UV, red tide, rip-current risk, and practical local tips.
-            The longer-term goal is a full Florida living resource – for visitors, new residents, and locals.
+            We are launching first on the Gulf Coast, helping locals and visitors choose the best
+            beach based on weather, UV, red tide, rip-current risk, and practical local tips. The
+            longer-term goal is a full Florida living resource – for visitors, new residents, and
+            locals.
           </p>
         </section>
 
@@ -57,17 +86,22 @@ export default function AboutPage() {
 
         <section className={styles.section}>
           <h2>Beach Planner – Coming Soon</h2>
-          <p style={{ marginBottom: '0.75rem' }}>Near-term improvements to the beach planning features:</p>
+          <p style={{ marginBottom: '0.75rem' }}>
+            Near-term improvements to the beach planning features:
+          </p>
           <ul>
-            {beachSoon.map((f) => <li key={f}>{f}</li>)}
+            {beachSoon.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
           </ul>
         </section>
 
         <section className={styles.section} id="roadmap">
           <h2>Florida Living Platform – Planned</h2>
           <p style={{ marginBottom: '1rem' }}>
-            After the beach planner is solid, Florida Living Hub will expand into a broader Florida resource.
-            These sections are <strong>not built yet</strong> – they are planned for future phases.
+            After the beach planner is solid, Florida Living Hub will expand into a broader Florida
+            resource. These sections are <strong>not built yet</strong> – they are planned for
+            future phases.
           </p>
           <div className={styles.platformGrid}>
             {platformLater.map((item) => (
@@ -93,8 +127,8 @@ export default function AboutPage() {
             Open-Meteo forecast and marine APIs, refreshed on the server every 60 minutes. Rip
             current statements and weather alerts come live from the National Weather Service,
             checked every 15 minutes. Red tide status and the utility cost estimates are still demo
-            data and are not live. Nothing here should be used for safety
-            decisions – always check official local sources and posted beach flags before swimming.
+            data and are not live. Nothing here should be used for safety decisions – always check
+            official local sources and posted beach flags before swimming.
           </p>
         </section>
       </div>

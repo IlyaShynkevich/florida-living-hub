@@ -1,7 +1,15 @@
-.page { max-width: var(--maxw-read); margin: 0 auto; padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter); }
+.page {
+  max-width: var(--maxw-read);
+  margin: 0 auto;
+  padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter);
+}
 
-.header { margin-bottom: 2.25rem; }
-.header .eyebrow { margin-bottom: 0.85rem; }
+.header {
+  margin-bottom: 2.25rem;
+}
+.header .eyebrow {
+  margin-bottom: 0.85rem;
+}
 
 .title {
   font-size: clamp(2rem, 4.5vw, 2.9rem);
@@ -12,16 +20,25 @@
   margin-bottom: 0.85rem;
 }
 
-.lede { font-size: 1.15rem; color: var(--text-mid); line-height: 1.6; max-width: 34rem; }
+.lede {
+  font-size: 1.15rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  max-width: 34rem;
+}
 
-.content { display: flex; flex-direction: column; gap: 1.25rem; }
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
 
 .section {
   background: var(--white);
   border-radius: var(--radius);
   padding: 1.6rem 1.75rem;
   box-shadow: var(--shadow);
-  border: 1px solid rgba(11,48,87,0.06);
+  border: 1px solid rgba(11, 48, 87, 0.06);
 }
 
 .section h2 {
@@ -33,9 +50,17 @@
   margin-bottom: 0.8rem;
 }
 
-.section p { color: var(--text-mid); line-height: 1.7; font-size: 0.97rem; }
+.section p {
+  color: var(--text-mid);
+  line-height: 1.7;
+  font-size: 0.97rem;
+}
 
-.section ul { display: flex; flex-direction: column; gap: 0.4rem; }
+.section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
 
 .section ul li {
   font-size: 0.95rem;
@@ -44,7 +69,12 @@
   position: relative;
 }
 
-.section ul li::before { content: '–'; position: absolute; left: 0; color: var(--blue); }
+.section ul li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+}
 
 .platformGrid {
   display: flex;
@@ -61,9 +91,16 @@
   border-radius: 8px;
 }
 
-.platformIcon { font-size: 1.15rem; flex-shrink: 0; margin-top: 2px; }
+.platformIcon {
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
 
-.platformBody { flex: 1; min-width: 0; }
+.platformBody {
+  flex: 1;
+  min-width: 0;
+}
 
 .platformHeader {
   display: flex;
@@ -99,5 +136,7 @@
 }
 
 @media (max-width: 660px) {
-  .page { padding: 1.5rem 1rem; }
+  .page {
+    padding: 1.5rem 1rem;
+  }
 }

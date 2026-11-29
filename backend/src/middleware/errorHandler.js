@@ -10,7 +10,8 @@ function errorHandler(err, req, res, next) {
   if (err.type === "entity.too.large") {
     return res.status(413).json({ success: false, message: "Request body is too large" });
   }
-  const status = Number.isInteger(err.status) && err.status >= 400 && err.status < 500 ? err.status : 500;
+  const status =
+    Number.isInteger(err.status) && err.status >= 400 && err.status < 500 ? err.status : 500;
   if (status < 500) {
     return res.status(status).json({ success: false, message: "Bad request" });
   }

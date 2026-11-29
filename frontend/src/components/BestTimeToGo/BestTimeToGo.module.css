@@ -8,10 +8,18 @@
 }
 
 /* severity border colors */
-.good          { border-left-color: var(--green); }
-.mild-caution  { border-left-color: var(--blue); }
-.caution       { border-left-color: var(--yellow); }
-.avoid         { border-left-color: var(--red); }
+.good {
+  border-left-color: var(--green);
+}
+.mild-caution {
+  border-left-color: var(--blue);
+}
+.caution {
+  border-left-color: var(--yellow);
+}
+.avoid {
+  border-left-color: var(--red);
+}
 
 .header {
   display: flex;
@@ -44,7 +52,10 @@
   margin-bottom: 0.65rem;
 }
 
-.icon { font-size: 1.25rem; flex-shrink: 0; }
+.icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
 
 .window {
   font-size: 1.2rem;
@@ -54,10 +65,18 @@
 }
 
 /* tint window text per severity – applied via data attribute on .card */
-.card[data-severity="good"]         .window { color: var(--green); }
-.card[data-severity="mild-caution"] .window { color: var(--blue-dark); }
-.card[data-severity="caution"]      .window { color: #7b4f00; }
-.card[data-severity="avoid"]        .window { color: var(--red); }
+.card[data-severity='good'] .window {
+  color: var(--green);
+}
+.card[data-severity='mild-caution'] .window {
+  color: var(--blue-dark);
+}
+.card[data-severity='caution'] .window {
+  color: #7b4f00;
+}
+.card[data-severity='avoid'] .window {
+  color: var(--red);
+}
 
 .reason {
   font-size: 0.875rem;
@@ -101,7 +120,14 @@
 }
 
 @media (max-width: 640px) {
-  .window      { font-size: 1.05rem; }
-  .tip         { flex-direction: column; gap: 0.25rem; }
-  .tipLabel    { margin-top: 0; }
+  .window {
+    font-size: 1.05rem;
+  }
+  .tip {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .tipLabel {
+    margin-top: 0;
+  }
 }

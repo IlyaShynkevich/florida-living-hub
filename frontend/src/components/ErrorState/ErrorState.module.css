@@ -1,8 +1,21 @@
-.wrapper { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 4rem 2rem; text-align: center; }
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 2rem;
+  text-align: center;
+}
 
-.icon { font-size: 2.5rem; }
+.icon {
+  font-size: 2.5rem;
+}
 
-.message { color: var(--text-mid); font-size: 0.95rem; max-width: 400px; }
+.message {
+  color: var(--text-mid);
+  font-size: 0.95rem;
+  max-width: 400px;
+}
 
 .retry {
   padding: 0.6rem 1.4rem;
@@ -12,10 +25,15 @@
   border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 700;
-  transition: background 0.15s, transform 0.15s;
+  transition:
+    background 0.15s,
+    transform 0.15s;
 }
 
-.retry:hover { background: var(--coral); transform: translateY(-1px); }
+.retry:hover {
+  background: var(--coral);
+  transform: translateY(-1px);
+}
 
 /* ---- Tap feedback ---- */
 .retry:active {

@@ -37,8 +37,13 @@ describe('BeachFlipCard', () => {
 
   it('shows dashes, never zeros, for missing weather', () => {
     const b = beach('lido-key', {
-      airTemperature: null, waterTemperature: null, windSpeed: null, uvIndex: null,
-      beachScore: null, dataStatus: 'unavailable', liveDataError: 'Live weather data could not be retrieved from Open-Meteo.',
+      airTemperature: null,
+      waterTemperature: null,
+      windSpeed: null,
+      uvIndex: null,
+      beachScore: null,
+      dataStatus: 'unavailable',
+      liveDataError: 'Live weather data could not be retrieved from Open-Meteo.',
     })
     renderAt(<BeachFlipCard beach={b} />)
     expect(screen.getByText('Weather Unavailable')).toBeInTheDocument()

@@ -1,7 +1,16 @@
-.page { max-width: 920px; margin: 0 auto; padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter); }
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter);
+}
 
-.header { margin-bottom: 2rem; max-width: 640px; }
-.header .eyebrow { margin-bottom: 0.8rem; }
+.header {
+  margin-bottom: 2rem;
+  max-width: 640px;
+}
+.header .eyebrow {
+  margin-bottom: 0.8rem;
+}
 
 .title {
   font-size: clamp(2rem, 4vw, 2.7rem);
@@ -11,7 +20,12 @@
   margin-bottom: 0.6rem;
 }
 
-.subtitle { color: var(--text-mid); font-size: 1rem; line-height: 1.65; margin-bottom: 0.85rem; }
+.subtitle {
+  color: var(--text-mid);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-bottom: 0.85rem;
+}
 
 .demoNotice {
   font-size: 0.85rem;
@@ -30,7 +44,7 @@
   border-radius: var(--radius);
   padding: 1.4rem 1.6rem;
   box-shadow: var(--shadow);
-  border: 1px solid rgba(11,48,87,0.06);
+  border: 1px solid rgba(11, 48, 87, 0.06);
   border-left: 4px solid var(--teal);
 }
 
@@ -49,5 +63,7 @@
 }
 
 @media (max-width: 660px) {
-  .page { padding: 1.5rem 1rem; }
+  .page {
+    padding: 1.5rem 1rem;
+  }
 }

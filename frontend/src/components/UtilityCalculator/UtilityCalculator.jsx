@@ -52,14 +52,18 @@ export default function UtilityCalculator() {
         <div className={styles.field}>
           <label>City</label>
           <select name="city" value={form.city} onChange={handleChange}>
-            {CITIES.map((c) => <option key={c}>{c}</option>)}
+            {CITIES.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
           </select>
         </div>
 
         <div className={styles.field}>
           <label>Apartment Size</label>
           <select name="apartmentSize" value={form.apartmentSize} onChange={handleChange}>
-            {SIZES.map((s) => <option key={s}>{s}</option>)}
+            {SIZES.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
           </select>
         </div>
 
@@ -99,13 +103,23 @@ export default function UtilityCalculator() {
             Estimated Monthly Utilities – {result.city}, {result.apartmentSize}
           </h3>
           <ul className={styles.breakdown}>
-            <li><span>⚡ Electricity</span><strong>${result.estimates.electricity}</strong></li>
-            <li><span>💧 Water</span><strong>${result.estimates.water}</strong></li>
+            <li>
+              <span>⚡ Electricity</span>
+              <strong>${result.estimates.electricity}</strong>
+            </li>
+            <li>
+              <span>💧 Water</span>
+              <strong>${result.estimates.water}</strong>
+            </li>
             {result.estimates.internet > 0 && (
-              <li><span>🌐 Internet</span><strong>${result.estimates.internet}</strong></li>
+              <li>
+                <span>🌐 Internet</span>
+                <strong>${result.estimates.internet}</strong>
+              </li>
             )}
             <li className={styles.total}>
-              <span>Total</span><strong>${result.estimates.total}/mo</strong>
+              <span>Total</span>
+              <strong>${result.estimates.total}/mo</strong>
             </li>
           </ul>
           <p className={styles.disclaimer}>⚠️ {result.disclaimer}</p>
