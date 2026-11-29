@@ -5,6 +5,7 @@ const os = require("os");
 const path = require("path");
 
 const CACHE = path.join(os.tmpdir(), `flh-weather-cache-test-${process.pid}.json`);
+process.env.WEATHER_MIRROR_URL = "off";
 process.env.WEATHER_CACHE_FILE = CACHE;
 
 const test = require("node:test");

@@ -107,6 +107,58 @@ const RATE_LIMIT_MAX_MINUTES = 180;
 let rateLimitedUntil = 0; // epoch ms; 0 = not rate-limited
 let rateLimitStreak = 0;
 
+// --- GitHub mirror -------------------------------------------------------------
+//
+// A GitHub Actions job (.github/workflows/weather-snapshot.yml) calls
+// Open-Meteo every 30 minutes from GitHub's servers — which are NOT on
+// Render's exhausted shared IP — and publishes the result as a JSON file on
+// the `weather-data` branch. When our own Open-Meteo call is rate-limited we
+// read that file instead: full data (UV, water, waves, tides, sun times), still
+// free, no keys. Same file format as the on-disk cache below.
+// WEATHER_MIRROR_URL=off disables it.
+const MIRROR_URL =
+  process.env.WEATHER_MIRROR_URL === "off"
+    ? null
+    : process.env.WEATHER_MIRROR_URL ||
+      "https://raw.githubusercontent.com/IlyaShynkevich/florida-living-hub/weather-data/weather-snapshot.json";
+const MIRROR_RETRY_MINUTES = 15;
+let usingMirror = false;
+
+/**
+ * Adopts the mirror's snapshot if it is fresh and newer than what we have.
+ * Returns true when it did. Never throws.
+ */
+async function tryMirror() {
+  if (!MIRROR_URL) return false;
+  try {
+    const res = await fetch(`${MIRROR_URL}?t=${Date.now()}`, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data.version !== 1 || !Array.isArray(data.snapshot) || !data.fetchedAt) {
+      throw new Error("unexpected file format");
+    }
+    const mirrorAt = Date.parse(data.fetchedAt);
+    const age = Date.now() - mirrorAt;
+    if (!(age >= 0 && age <= STALE_AFTER_MS)) {
+      logWarn(`mirror snapshot is ${Math.round(age / 60000)} min old — not using it`);
+      return false;
+    }
+    if (fetchedAt && mirrorAt <= fetchedAt.getTime()) return openMeteoIsFresh();
+    snapshot = new Map(data.snapshot);
+    fetchedAt = new Date(mirrorAt);
+    lastSuccessAt = fetchedAt;
+    lastError = null;
+    consecutiveFailures = 0;
+    usingMirror = true;
+    saveCache();
+    logInfo(`using Open-Meteo data from the GitHub mirror (${Math.round(age / 60000)} min old)`);
+    return true;
+  } catch (err) {
+    logWarn(`GitHub weather mirror unavailable: ${err.message}`);
+    return false;
+  }
+}
+
 // --- on-disk cache ------------------------------------------------------------
 //
 // The last good Open-Meteo snapshot (and any active rate-limit back-off) is
@@ -517,8 +569,11 @@ async function refresh() {
       if (Date.now() < rateLimitedUntil) {
         const mins = Math.ceil((rateLimitedUntil - Date.now()) / 60000);
         logInfo(`Open-Meteo rate-limited — skipping it for another ${mins} min`);
+        await tryMirror();
+        scheduleRetry(MIRROR_RETRY_MINUTES);
       } else {
         await refreshNow();
+        usingMirror = false;
       }
     } catch (err) {
       consecutiveFailures += 1;
@@ -538,7 +593,11 @@ async function refresh() {
             "On shared hosts this quota is shared with other apps on the same IP."
         );
         saveCache();
+        await tryMirror();
+        scheduleRetry(MIRROR_RETRY_MINUTES);
       } else {
+        // Any other failure: the mirror can still cover the gap.
+        await tryMirror();
         scheduleRetry();
       }
     } finally {
@@ -558,13 +617,13 @@ async function refresh() {
  * Queues a single early retry after a NON-rate-limit failure. Only relevant
  * when the periodic refresh is running (i.e. inside the server).
  */
-function scheduleRetry() {
+function scheduleRetry(minutes = RETRY_MINUTES) {
   if (!refreshTimer || retryTimer) return;
-  logInfo(`retrying in ${RETRY_MINUTES} min`);
+  logInfo(`retrying in ${minutes} min`);
   retryTimer = setTimeout(() => {
     retryTimer = null;
     refresh();
-  }, RETRY_MINUTES * 60 * 1000);
+  }, minutes * 60 * 1000);
   if (retryTimer.unref) retryTimer.unref();
 }
 
@@ -647,6 +706,7 @@ function getStatus() {
     demoFields: ["redTideStatus"],
     error: lastError,
     rateLimitedUntil: rateLimitedUntil > Date.now() ? new Date(rateLimitedUntil).toISOString() : null,
+    via: openMeteoIsFresh() && usingMirror ? "github-mirror" : "direct",
     backup: status === "fallback" ? nwsBackup.getStatus() : null,
     typicalMonth: status === "typical" ? typicalFor().month : null,
   };

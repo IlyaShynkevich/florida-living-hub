@@ -2,6 +2,7 @@
 // fake Open-Meteo + NWS payloads go in, /api/beaches comes out.
 // Run with: npm test
 // Never touch the real on-disk weather cache from tests.
+process.env.WEATHER_MIRROR_URL = "off";
 process.env.WEATHER_CACHE_FILE = "off";
 
 const test = require("node:test");
