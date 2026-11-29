@@ -35,7 +35,16 @@
  * `liveDataError` — never a made-up default.
  */
 
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
 const beaches = require("../data/beaches");
+const nwsBackup = require("./nwsWeather");
+const { typicalFor } = require("../data/typicalConditions");
+
+// How long an old Open-Meteo reading is still worth showing as "last known"
+// (clearly labelled with its age) when nothing fresher is available.
+const LAST_KNOWN_MAX_MS = 7 * 24 * 60 * 60 * 1000;
 
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const MARINE_URL = "https://marine-api.open-meteo.com/v1/marine";
@@ -80,6 +89,84 @@ let refreshTimer = null;
 let retryTimer = null;
 let readyPromise = null;
 let inFlight = null;
+let firstRefreshTimer = null;
+
+// --- rate-limit handling ------------------------------------------------------
+//
+// Open-Meteo's free tier limits requests PER IP ADDRESS (~10k/day). On shared
+// hosts like Render's free tier, many unrelated apps leave from the same IP, so
+// the daily quota can be used up by OTHER apps and we get HTTP 429 even though
+// this app only makes ~2 requests an hour.
+//
+// After a 429 we stop calling Open-Meteo for a while (30 min, doubling up to
+// 3 h) instead of retrying every 2 minutes, and switch to the free NWS backup
+// (services/nwsWeather.js) so users still get real temperature, wind, sky and
+// rain chance.
+const RATE_LIMIT_BASE_MINUTES = 30;
+const RATE_LIMIT_MAX_MINUTES = 180;
+let rateLimitedUntil = 0; // epoch ms; 0 = not rate-limited
+let rateLimitStreak = 0;
+
+// --- on-disk cache ------------------------------------------------------------
+//
+// The last good Open-Meteo snapshot (and any active rate-limit back-off) is
+// saved to a small JSON file. A restart — nodemon reloading on every save in
+// local dev, or a Render restart — reuses it instead of spending quota again.
+// Set WEATHER_CACHE_FILE=off to disable.
+const CACHE_FILE =
+  process.env.WEATHER_CACHE_FILE === "off"
+    ? null
+    : process.env.WEATHER_CACHE_FILE || path.join(os.tmpdir(), "florida-living-hub-weather-cache.json");
+
+function saveCache() {
+  if (!CACHE_FILE) return;
+  try {
+    const data = {
+      version: 1,
+      fetchedAt: fetchedAt ? fetchedAt.toISOString() : null,
+      snapshot: snapshot ? [...snapshot.entries()] : null,
+      rateLimitedUntil,
+      rateLimitStreak,
+    };
+    fs.writeFileSync(CACHE_FILE, JSON.stringify(data));
+  } catch (err) {
+    logWarn(`could not write cache file ${CACHE_FILE}: ${err.message}`);
+  }
+}
+
+/** Loads the cache file if present. Returns the cached snapshot's age in ms, or null. */
+function loadCache() {
+  if (!CACHE_FILE || !fs.existsSync(CACHE_FILE)) return null;
+  try {
+    const data = JSON.parse(fs.readFileSync(CACHE_FILE, "utf8"));
+    if (data.version !== 1) return null;
+    if (data.rateLimitedUntil > Date.now()) {
+      rateLimitedUntil = data.rateLimitedUntil;
+      rateLimitStreak = data.rateLimitStreak || 1;
+      logInfo(`cache: Open-Meteo still rate-limited until ${new Date(rateLimitedUntil).toISOString()}`);
+    }
+    if (!data.fetchedAt || !Array.isArray(data.snapshot)) return null;
+    const age = Date.now() - Date.parse(data.fetchedAt);
+    // Kept up to a week as a labelled "last known" reading; older is dropped.
+    if (!(age >= 0 && age < LAST_KNOWN_MAX_MS)) return null;
+    snapshot = new Map(data.snapshot);
+    fetchedAt = new Date(data.fetchedAt);
+    lastSuccessAt = fetchedAt;
+    logInfo(`cache: reusing Open-Meteo snapshot from ${data.fetchedAt} (${Math.round(age / 60000)} min old)`);
+    return age;
+  } catch (err) {
+    logWarn(`could not read cache file ${CACHE_FILE}: ${err.message}`);
+    return null;
+  }
+}
+
+function snapshotAgeMs() {
+  return fetchedAt ? Date.now() - fetchedAt.getTime() : Infinity;
+}
+
+function openMeteoIsFresh() {
+  return Boolean(snapshot) && snapshotAgeMs() <= STALE_AFTER_MS;
+}
 
 // --- logging ----------------------------------------------------------------
 
@@ -136,7 +223,9 @@ async function fetchJson(url, source) {
     } catch {
       body = "<unreadable body>";
     }
-    throw new Error(`${source} returned HTTP ${res.status} ${res.statusText} :: ${body}`);
+    const err = new Error(`${source} returned HTTP ${res.status} ${res.statusText} :: ${body}`);
+    err.status = res.status;
+    throw err;
   }
 
   let json;
@@ -337,11 +426,10 @@ async function refreshNow() {
 
   // Both endpoints must succeed. A partial refresh would mean quietly mixing
   // fresh air data with an old sea temperature — exactly the kind of invisible
-  // drift this service exists to prevent.
-  const [forecast, marine] = await Promise.all([
-    fetchJson(forecastUrl, "Open-Meteo forecast API"),
-    fetchJson(marineUrl, "Open-Meteo marine API"),
-  ]);
+  // drift this service exists to prevent. They run one after the other so a
+  // 429 on the first doesn't spend quota on the second.
+  const forecast = await fetchJson(forecastUrl, "Open-Meteo forecast API");
+  const marine = await fetchJson(marineUrl, "Open-Meteo marine API");
 
   const next = new Map();
   let beachesWithIssues = 0;
@@ -398,6 +486,9 @@ async function refreshNow() {
   lastSuccessAt = fetchedAt;
   lastError = null;
   consecutiveFailures = 0;
+  rateLimitedUntil = 0;
+  rateLimitStreak = 0;
+  saveCache();
 
   const ms = Date.now() - startedAt;
   logInfo(
@@ -410,15 +501,25 @@ async function refreshNow() {
 
 /**
  * Runs a refresh. Never throws — a failure is logged loudly and recorded in
- * `lastError`, which /api/beaches reports back to the client. Any previous
- * snapshot is retained but reported as stale, never as live.
+ * `lastError`, which /api/beaches reports back to the client.
+ *
+ * Order of preference for what users see:
+ *   1. a fresh Open-Meteo snapshot (live)
+ *   2. an Open-Meteo snapshot under 90 min old while a refresh fails (stale)
+ *   3. the NWS backup forecast (fallback — fewer fields, clearly labelled)
+ *   4. nothing (unavailable)
  */
 async function refresh() {
   if (inFlight) return inFlight;
 
   inFlight = (async () => {
     try {
-      await refreshNow();
+      if (Date.now() < rateLimitedUntil) {
+        const mins = Math.ceil((rateLimitedUntil - Date.now()) / 60000);
+        logInfo(`Open-Meteo rate-limited — skipping it for another ${mins} min`);
+      } else {
+        await refreshNow();
+      }
     } catch (err) {
       consecutiveFailures += 1;
       lastError = {
@@ -427,18 +528,25 @@ async function refresh() {
         consecutiveFailures,
       };
       logError(`live weather refresh FAILED (failure #${consecutiveFailures})`, err.message);
-      if (snapshot) {
-        const ageMin = Math.round((Date.now() - fetchedAt.getTime()) / 60000);
+
+      if (err.status === 429) {
+        rateLimitStreak += 1;
+        const mins = Math.min(RATE_LIMIT_BASE_MINUTES * 2 ** (rateLimitStreak - 1), RATE_LIMIT_MAX_MINUTES);
+        rateLimitedUntil = Date.now() + mins * 60 * 1000;
         logError(
-          `serving CACHED weather from ${fetchedAt.toISOString()} (${ageMin} min old) — flagged stale to API clients`
+          `Open-Meteo rate limit hit (HTTP 429) — pausing Open-Meteo for ${mins} min. ` +
+            "On shared hosts this quota is shared with other apps on the same IP."
         );
+        saveCache();
       } else {
-        logError(
-          "no cached weather available — /api/beaches will return null condition values flagged as unavailable"
-        );
+        scheduleRetry();
       }
-      scheduleRetry();
     } finally {
+      // Fill the gap with the NWS backup whenever Open-Meteo can't give us
+      // fresh data. Refreshed at most every 30 min.
+      if (!openMeteoIsFresh() && nwsBackup.ageMs() > 30 * 60 * 1000) {
+        await nwsBackup.refresh();
+      }
       inFlight = null;
     }
   })();
@@ -447,8 +555,8 @@ async function refresh() {
 }
 
 /**
- * Queues a single early retry after a failure. Only relevant when the periodic
- * refresh is running (i.e. inside the server, not in a one-off script).
+ * Queues a single early retry after a NON-rate-limit failure. Only relevant
+ * when the periodic refresh is running (i.e. inside the server).
  */
 function scheduleRetry() {
   if (!refreshTimer || retryTimer) return;
@@ -464,7 +572,17 @@ function scheduleRetry() {
 
 /** Resolves once the first refresh attempt has settled (successfully or not). */
 function ensureReady() {
-  if (!readyPromise) readyPromise = refresh();
+  if (!readyPromise) {
+    const cachedAge = loadCache();
+    if (cachedAge !== null && cachedAge < REFRESH_MINUTES * 60 * 1000) {
+      // Recent enough: serve it and refresh when it would have been due.
+      readyPromise = Promise.resolve();
+      firstRefreshTimer = setTimeout(refresh, REFRESH_MINUTES * 60 * 1000 - cachedAge);
+      if (firstRefreshTimer.unref) firstRefreshTimer.unref();
+    } else {
+      readyPromise = refresh();
+    }
+  }
   return readyPromise;
 }
 
@@ -488,18 +606,30 @@ function stop() {
     clearTimeout(retryTimer);
     retryTimer = null;
   }
+  if (firstRefreshTimer) {
+    clearTimeout(firstRefreshTimer);
+    firstRefreshTimer = null;
+  }
 }
 
-/** Overall pipeline health: "live" | "stale" | "unavailable". */
+/**
+ * Overall pipeline health. Never "unavailable" to users any more:
+ *   "live"     fresh Open-Meteo
+ *   "stale"    Open-Meteo reading kept while refreshes fail (age is reported)
+ *   "fallback" NWS backup forecast
+ *   "typical"  nothing live or cached — monthly typical values, clearly labelled
+ */
 function getStatus() {
   const ageMs = fetchedAt ? Date.now() - fetchedAt.getTime() : null;
   let status;
-  if (!snapshot) {
-    status = "unavailable";
-  } else if (lastError || ageMs > STALE_AFTER_MS) {
+  if (openMeteoIsFresh()) {
+    status = lastError ? "stale" : "live";
+  } else if (nwsBackup.hasData()) {
+    status = "fallback";
+  } else if (snapshot && ageMs <= LAST_KNOWN_MAX_MS) {
     status = "stale";
   } else {
-    status = "live";
+    status = "typical";
   }
 
   return {
@@ -516,6 +646,9 @@ function getStatus() {
     liveExtras: ["sunrise", "sunset", "uvIndexMax", "waveHeightFt", "wavePeriodSeconds", "rainOutlook", "tides"],
     demoFields: ["redTideStatus"],
     error: lastError,
+    rateLimitedUntil: rateLimitedUntil > Date.now() ? new Date(rateLimitedUntil).toISOString() : null,
+    backup: status === "fallback" ? nwsBackup.getStatus() : null,
+    typicalMonth: status === "typical" ? typicalFor().month : null,
   };
 }
 
@@ -525,8 +658,40 @@ function getStatus() {
  * accompanied by `issues` describing exactly what the upstream API withheld.
  */
 function getConditions(beachId) {
-  if (!snapshot) return null;
-  return snapshot.get(beachId) || null;
+  // 1. Fresh Open-Meteo (or under 90 min old while a refresh is failing).
+  if (openMeteoIsFresh()) {
+    const c = snapshot.get(beachId);
+    if (c) return { source: "open-meteo", ...c };
+  }
+  // 2. The NWS backup: current, but fewer fields.
+  const backup = nwsBackup.getConditions(beachId);
+  if (backup) return backup;
+  // 3. The last Open-Meteo reading we had, up to a week old, with its age.
+  if (snapshot && snapshotAgeMs() <= LAST_KNOWN_MAX_MS) {
+    const c = snapshot.get(beachId);
+    if (c) {
+      return {
+        ...c,
+        source: "last-known",
+        ageMinutes: Math.round(snapshotAgeMs() / 60000),
+        fetchedAt: fetchedAt.toISOString(),
+      };
+    }
+  }
+  // 4. Last resort: typical values for this month. Never presented as today's weather.
+  const t = typicalFor();
+  return {
+    source: "typical",
+    typicalMonth: t.month,
+    airTemperature: t.airTemperature,
+    waterTemperature: t.waterTemperature,
+    windSpeed: t.windSpeed,
+    uvIndex: t.uvIndex,
+    weatherCondition: null,
+    observedAt: null,
+    issues: [`No live or cached weather — showing typical ${t.month} values`],
+    extras: null,
+  };
 }
 
 module.exports = {

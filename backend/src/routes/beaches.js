@@ -12,6 +12,13 @@ const RIP_LABEL = {
   unavailable: "Unavailable",
 };
 
+function formatAge(minutes) {
+  if (minutes < 90) return `${minutes} min`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 48) return `${hours} hours`;
+  return `${Math.round(hours / 24)} days`;
+}
+
 /** Builds the "today at the beach" block from Open-Meteo extras, relative to now. */
 function buildToday(live, now) {
   const extras = live && live.extras;
@@ -68,22 +75,54 @@ function enrichBeach(beach, now = new Date()) {
     waveHeightFt: today ? today.waveHeightFt : null,
     rainChanceRestOfDay: today ? today.rainOutlook.maxChanceRestOfDay : null,
   };
-  const {
-    score,
-    label,
-    explanation,
-    warnings,
-    positives,
-    parkingDifficulty,
-    heatRisk,
-    missingLiveInputs,
-  } = calculateBeachScore(merged);
+  // Typical monthly values are shown to users but never scored as if they
+  // were today's weather: the scorer sees nulls, so the score reads "—".
+  const isTypical = live && live.source === "typical";
+  const scoringInput = isTypical
+    ? { ...merged, airTemperature: null, waterTemperature: null, windSpeed: null, uvIndex: null, weatherCondition: null }
+    : merged;
+  const scored = calculateBeachScore(scoringInput);
+  const { parkingDifficulty, heatRisk, missingLiveInputs } = scored;
+  let { score, label, explanation } = scored;
+  const warnings = [...scored.warnings];
+  const positives = scored.positives;
+
+  const isLastKnown = live && live.source === "last-known";
+  const ageText = isLastKnown ? formatAge(live.ageMinutes) : null;
+  if (isLastKnown) {
+    // Old weather can still be useful, but never as a confident "Go".
+    warnings.unshift(`Based on the last weather reading, ${ageText} old — conditions may have changed.`);
+    if (label === "Go") {
+      label = "Caution";
+      explanation = `Looked good ${ageText} ago, but the weather feed hasn't updated since. Check a current forecast before going.`;
+    }
+  }
+  if (isTypical) {
+    warnings.shift(); // drop the generic "live weather unavailable" line; the one below is clearer
+    warnings.unshift(
+      `Live weather is temporarily unavailable. The numbers shown are typical for ${live.typicalMonth}, not today.`
+    );
+  }
 
   const missingFields = LIVE_FIELDS.filter((f) => conditions[f] === null);
 
   let dataStatus;
   let liveDataError = null;
-  if (!live) {
+  if (isTypical) {
+    dataStatus = "typical";
+    liveDataError =
+      `Live weather is temporarily unavailable. Showing typical ${live.typicalMonth} values ` +
+      "for this coast — not today's conditions.";
+  } else if (isLastKnown) {
+    dataStatus = "last-known";
+    liveDataError = `Weather feed is paused. Showing the last reading, from ${ageText} ago.`;
+  } else if (live && live.source === "nws") {
+    // Backup source: real, but fewer fields. Say exactly what is missing.
+    dataStatus = "backup-weather";
+    liveDataError =
+      "Main weather feed (Open-Meteo) is temporarily unavailable, so this beach is using the " +
+      "National Weather Service forecast. UV, water temperature, waves and tides are not available from it.";
+  } else if (!live) {
     dataStatus = "unavailable";
     liveDataError = "Live weather data could not be retrieved from Open-Meteo.";
   } else if (missingFields.length > 0) {
@@ -100,6 +139,9 @@ function enrichBeach(beach, now = new Date()) {
     liveDataError,
     liveDataIssues: live ? live.issues : [],
     conditionsObservedAt: live ? live.observedAt : null,
+    weatherSource: live ? live.source : null,
+    weatherAgeMinutes: isLastKnown ? live.ageMinutes : null,
+    typicalMonth: isTypical ? live.typicalMonth : null,
     today,
     ripCurrent: {
       ...nws.ripCurrent,

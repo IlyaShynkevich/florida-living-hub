@@ -4,6 +4,13 @@ import StatusBadge from '../StatusBadge/StatusBadge'
 import { apiUrl } from '../../config/api'
 import styles from './HeroBeachSwitcher.module.css'
 
+// When live weather isn't available the numbers come from a fallback — say which.
+const SOURCE_NOTE = {
+  'backup-weather': () => 'Backup forecast (National Weather Service)',
+  'last-known': (b) => `Last reading, ${b.weatherAgeMinutes >= 90 ? `${Math.round(b.weatherAgeMinutes / 60)} h` : `${b.weatherAgeMinutes} min`} ago`,
+  typical: (b) => `Typical for ${b.typicalMonth} — live weather paused`,
+}
+
 // Hero copy lives here so it can be changed in one place.
 export const HERO_HEADLINE = 'Is your beach good today?'
 export const HERO_LEAD =
@@ -166,18 +173,23 @@ export default function HeroBeachSwitcher() {
             <span className={styles.pillName}>{beach.name}</span>
           </div>
 
+          <div className={styles.bottom}>
+          {SOURCE_NOTE[beach.dataStatus] && (
+            <p className={styles.sourceNote}>{SOURCE_NOTE[beach.dataStatus](beach)}</p>
+          )}
           <ul className={styles.stats}>
             {stats.map((s) => (
               <li key={s.label} className={styles.stat}>
                 <span className={styles.statLabel}>{s.label}</span>
                 {s.value === null ? (
-                  <span className={styles.statMissing}>Weather unavailable</span>
+                  <span className={styles.statMissing}>Not available</span>
                 ) : (
                   <span className={`${styles.statValue} tnum`}>{s.value}</span>
                 )}
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </div>
     )

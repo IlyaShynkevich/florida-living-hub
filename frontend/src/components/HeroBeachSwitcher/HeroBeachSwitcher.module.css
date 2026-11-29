@@ -245,3 +245,16 @@
 @media (max-width: 620px) {
   .cta { width: 100%; min-height: 52px; }
 }
+
+.bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+.bottom .stats { align-self: stretch; }
+.sourceNote {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--amber-text);
+  background: var(--yellow-light);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  box-shadow: 0 6px 18px rgba(4,20,38,0.22);
+}
