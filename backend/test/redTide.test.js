@@ -66,9 +66,9 @@ test("bad rows are skipped, an error response throws", () => {
   assert.throws(() => redTide.normalize({}), /features/);
 });
 
-test("query asks FWC for the last 8 days around our beaches only", () => {
+test("query asks FWC for the last 14 days around our beaches only", () => {
   const u = new URL(redTide.buildQueryUrl(new Date(NOW)));
-  assert.equal(u.searchParams.get("where"), "SAMPLE_DATE >= DATE '2026-11-21'");
+  assert.equal(u.searchParams.get("where"), "SAMPLE_DATE >= DATE '2026-11-15'");
   assert.equal(u.searchParams.get("f"), "json");
   const box = JSON.parse(u.searchParams.get("geometry"));
   assert.ok(box.xmin < -82.8 && box.xmax > -81.8 && box.ymin < 26.2 && box.ymax > 28);

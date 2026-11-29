@@ -8,16 +8,19 @@
  * official "Red Tide Current Status" map. Attribution: "Red tide data: FWC
  * Fish and Wildlife Research Institute".
  *
- * One request per refresh: every sample from the last 8 days (FWC's own status
- * window) inside a box around our beaches. Refreshed every 3 hours; FWC posts
- * new results a few times a week.
+ * One request per refresh: every sample from the last 14 days inside a box
+ * around our beaches. Refreshed every 3 hours. FWC's own status map uses 8
+ * days, but the public layer can lag about a week behind (on 2026-11-29 the
+ * newest sample was from 2026-11-18), so 8 days would often show nothing. The
+ * sample date is always returned and shown, so an older reading is never
+ * passed off as today's.
  *
  * For each beach we look at sampling sites within 8 km (5 miles) and take the
  * MOST RECENT sample at each site. The beach gets the highest level among
  * those sites. Levels use FWC's own cell-count categories (cells per liter).
  *
  * HONESTY RULE: no sample nearby does NOT mean "no red tide". It means FWC did
- * not sample close to this beach in the last 8 days; the API says exactly that
+ * not sample close to this beach in the last 14 days; the API says exactly that
  * ("no-recent-sample") and redTideStatus stays null. A failed fetch reports
  * "unavailable". Nothing is ever filled in with a default.
  */
@@ -29,7 +32,7 @@ const LAYER_URL =
   "https://gis.myfwc.com/mapping/rest/services/Open_Data/Recent_Harmful_Algal_Bloom__HAB__Events_2024_present/MapServer/7/query";
 const REFRESH_MINUTES = Number(process.env.RED_TIDE_REFRESH_MINUTES || 180);
 const REQUEST_TIMEOUT_MS = Number(process.env.RED_TIDE_TIMEOUT_MS || 20000);
-const WINDOW_DAYS = 8;
+const WINDOW_DAYS = 14;
 const RADIUS_KM = 8;
 // Past this age the whole red tide feed is reported stale (missed refreshes).
 const STALE_AFTER_MS = 12 * 60 * 60 * 1000;
