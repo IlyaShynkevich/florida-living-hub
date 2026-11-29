@@ -7,7 +7,6 @@ import BeachAlerts from './BeachAlerts/BeachAlerts'
 import BeachAmenities from './BeachAmenities/BeachAmenities'
 import TodayAtBeach from './TodayAtBeach/TodayAtBeach'
 import OfficialSources from './OfficialSources/OfficialSources'
-import BestTimeToGo from './BestTimeToGo/BestTimeToGo'
 import { beach } from '../test/utils'
 
 const inRouter = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>)
@@ -140,15 +139,5 @@ describe('OfficialSources', () => {
       expect(a).toHaveAttribute('target', '_blank')
       expect(a.getAttribute('rel')).toMatch(/noopener/)
     }
-  })
-})
-
-describe('BestTimeToGo', () => {
-  it('warns to stay out of the water during a high rip current', () => {
-    render(
-      <BestTimeToGo uvIndex={3} heatRisk="Low" weatherCondition="Sunny" ripCurrentRisk="High" />
-    )
-    expect(screen.getByText('Anytime today')).toBeInTheDocument()
-    expect(screen.getByText(/stay out of the water/)).toBeInTheDocument()
   })
 })

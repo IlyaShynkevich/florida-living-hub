@@ -20,7 +20,6 @@ export default function TodayAtBeach({ today }) {
     )
   }
 
-  const rain = today.rainOutlook || {}
   const waves =
     today.waveHeightFt == null
       ? '–'
@@ -37,10 +36,6 @@ export default function TodayAtBeach({ today }) {
     {
       label: 'Next low tide',
       value: today.nextLowTide ? `${formatBeachTime(today.nextLowTide.at)}` : '–',
-    },
-    {
-      label: 'Rain chance (rest of day)',
-      value: rain.maxChanceRestOfDay == null ? '–' : `${rain.maxChanceRestOfDay}%`,
     },
     { label: 'Peak UV today', value: today.uvIndexMax ?? '–' },
   ]

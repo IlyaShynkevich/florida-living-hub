@@ -1,0 +1,217 @@
+/* At a glance: gauge on the left, six meters on the right on a laptop;
+   stacked on a phone. Neutral track, one colour per meter, always with a
+   word next to it. */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid rgba(11, 48, 87, 0.06);
+  box-shadow: var(--shadow);
+  padding: var(--space-6);
+  margin-bottom: var(--card-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+@media (min-width: 1024px) {
+  .card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--space-8);
+    align-items: center;
+  }
+  .source,
+  .dataError {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- Answer: gauge + flag + one reason ---- */
+.answer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+.gauge {
+  position: relative;
+  width: 140px;
+  flex-shrink: 0;
+}
+.gauge svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.gaugeTrack,
+.gaugeFill {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.gaugeTrack {
+  stroke: var(--sand-dark);
+}
+.gaugeFill.good {
+  stroke: var(--green);
+}
+.gaugeFill.poor {
+  stroke: var(--yellow);
+}
+.gaugeFill.bad {
+  stroke: var(--red);
+}
+.gaugeValue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34%;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px;
+}
+.gaugeNumber {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--blue-dark);
+}
+.gaugeCaption {
+  margin-top: var(--space-1);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.answerText {
+  min-width: 0;
+}
+.flagRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+.sky {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+}
+.reason {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+}
+
+/* ---- Meters ---- */
+.meters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+@media (min-width: 640px) {
+  .meters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  min-width: 0;
+}
+.meterLabel {
+  font-size: 0.8rem;
+  color: var(--text-mid);
+}
+.meterValue {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+.verdict {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+.verdict.good {
+  color: var(--green);
+}
+.verdict.fair {
+  color: var(--blue);
+}
+.verdict.poor {
+  color: var(--amber-text);
+}
+.verdict.bad {
+  color: var(--red);
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 6px;
+  margin-top: var(--space-2);
+  border-radius: 3px;
+  background: var(--sand-dark);
+  overflow: hidden;
+}
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+  background: var(--text-light);
+}
+.fill.good,
+.step.good {
+  background: var(--green);
+}
+.fill.fair,
+.step.fair {
+  background: var(--blue);
+}
+.fill.poor,
+.step.poor {
+  background: var(--yellow);
+}
+.fill.bad,
+.step.bad {
+  background: var(--red);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin-top: var(--space-2);
+}
+.step {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sand-dark);
+}
+
+/* ---- Source line and data problems ---- */
+.source {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+.dataError {
+  font-size: 0.875rem;
+  color: var(--red);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-4);
+  }
+  .answer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+}
