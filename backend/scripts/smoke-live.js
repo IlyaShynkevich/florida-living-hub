@@ -39,6 +39,28 @@ const redTide = require("../src/services/redTideService");
     );
   }
   redTide.stop();
+  // How fresh is FWC's layer at all? (Newest sample anywhere in Florida.)
+  try {
+    const qs = new URLSearchParams({
+      where: "1=1",
+      outFields: "SAMPLE_DATE,LOCATION,COUNT_,LATITUDE,LONGITUDE",
+      orderByFields: "SAMPLE_DATE DESC",
+      resultRecordCount: "5",
+      returnGeometry: "false",
+      f: "json",
+    });
+    const res = await fetch(`${redTide.LAYER_URL}?${qs}`);
+    const body = await res.json();
+    for (const f of body.features || []) {
+      const x = f.attributes;
+      console.log(
+        `  newest in layer: ${new Date(x.SAMPLE_DATE).toISOString().slice(0, 10)} ${x.LOCATION} ${x.COUNT_} cells/L (${x.LATITUDE}, ${x.LONGITUDE})`
+      );
+    }
+    if (body.error) console.log(`  newest query error: ${JSON.stringify(body.error)}`);
+  } catch (err) {
+    console.log(`  newest query failed: ${err.message}`);
+  }
 
   await nwsBackup.refresh();
   const b = nwsBackup.getStatus();
