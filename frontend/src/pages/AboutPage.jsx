@@ -2,7 +2,6 @@ import styles from './AboutPage.module.css'
 
 const beachSoon = [
   'Live red tide data from FWC replacing the last demo field',
-  'Interactive Gulf Coast beach map with condition overlays',
   'East Coast and South Florida beach regions',
   'Crowd and parking condition indicators',
   'Save favorite beaches',

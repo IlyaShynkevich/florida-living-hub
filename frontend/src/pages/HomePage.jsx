@@ -45,6 +45,7 @@ const timeline = [
       'Live NWS rip current statements and weather alerts per beach',
       'Waves, tide times, sunrise/sunset and rain chance for today',
       'Best Time To Go guidance and parking difficulty per beach',
+      'Beach map with today’s flag on every beach',
       'Monthly utility cost estimator for Florida cities',
     ],
   },
@@ -54,7 +55,6 @@ const timeline = [
     heading: 'Deeper, live beach data',
     items: [
       'Live red tide data from FWC replacing the last demo field',
-      'Interactive Gulf Coast beach map with condition overlays',
       'East Coast and South Florida beach regions',
     ],
   },

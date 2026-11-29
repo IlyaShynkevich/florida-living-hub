@@ -37,6 +37,11 @@ export default function Navbar() {
           </NavLink>
         </li>
         <li>
+          <NavLink to="/map" className={({ isActive }) => (isActive ? styles.active : '')}>
+            Map
+          </NavLink>
+        </li>
+        <li>
           <NavLink to="/calculator" className={({ isActive }) => (isActive ? styles.active : '')}>
             Utility Calculator
           </NavLink>

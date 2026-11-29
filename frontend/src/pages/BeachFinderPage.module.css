@@ -179,6 +179,7 @@
 }
 
 .compareLink {
+  margin-right: var(--space-4);
   display: inline-flex;
   align-items: center;
   min-height: 44px;

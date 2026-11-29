@@ -53,6 +53,9 @@ export default function BeachFinderPage() {
         <Link to="/compare" className={styles.compareLink}>
           Compare beaches side by side
         </Link>
+        <Link to="/map" className={styles.compareLink}>
+          See all beaches on a map
+        </Link>
       </div>
 
       <div className={styles.filters} role="group" aria-label="Filter by region">

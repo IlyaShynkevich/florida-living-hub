@@ -8,6 +8,7 @@ test("desktop navbar reaches every main page", async ({ page, isMobile }) => {
   const nav = page.locator("nav").first();
   for (const [name, h1] of [
     ["Beach Finder", "Beach Finder"],
+    ["Map", "Beach map"],
     ["Utility Calculator", "Florida Utility Cost Calculator"],
     ["About", "A calm, honest guide to the Gulf Coast"],
   ]) {
