@@ -50,3 +50,9 @@ jobs:
             commit -q -m "Weather snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" weather-data
           echo "published"
+      - name: Report production weather status (informational)
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: |
+          curl -s -m 90 https://florida-living-hub-api.onrender.com/api/live-data-status \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const d=JSON.parse(s).data;console.log(`production weather: ${d.status} via ${d.via||"?"} (fetched ${d.fetchedAt}); alerts: ${d.alerts&&d.alerts.status}`)}catch(e){console.log("could not read production status:",s.slice(0,200))}})'
