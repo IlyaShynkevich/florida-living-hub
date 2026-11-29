@@ -1,8 +1,38 @@
 .wrapper {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-6);
   align-items: stretch;
+}
+.form {
+  align-self: start;
+}
+
+.output {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Before the first calculation: a dashed outline the result will fill */
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1.5px dashed var(--sand-dark);
+  border-radius: var(--radius);
+  padding: var(--space-8) var(--space-6);
+}
+.empty .resultsTitle {
+  margin-bottom: var(--space-2);
+}
+.emptyText {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  max-width: 52ch;
 }
 
 .form {
@@ -168,6 +198,10 @@
 @media (max-width: 700px) {
   .wrapper {
     grid-template-columns: 1fr;
+  }
+  /* on phones the result lands right under the button; no placeholder */
+  .empty {
+    display: none;
   }
 }
 

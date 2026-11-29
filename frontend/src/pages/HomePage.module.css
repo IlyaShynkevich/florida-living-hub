@@ -56,15 +56,17 @@
 }
 
 /* ============ Features ============ */
+/* --page-maxw (content + gutters), so the cards line up with the hero and
+   roadmap content edges instead of sitting one gutter further in. */
 .features {
-  max-width: var(--maxw);
+  max-width: var(--page-maxw);
   margin: 0 auto;
   padding: var(--section-y) var(--gutter) clamp(2.5rem, 5vw, 3.5rem);
 }
 .featureGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
-  gap: 1.35rem;
+  gap: var(--space-6);
 }
 
 /* ============ Roadmap timeline ============ */
@@ -76,6 +78,24 @@
 .roadmapInner {
   max-width: var(--maxw);
   margin: 0 auto;
+}
+/* Laptop and up: the section header sits beside the timeline instead of above
+   a 780px column that left the right half of the screen empty. */
+@media (min-width: 1024px) {
+  .roadmapInner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+  .roadmapInner > .sectionHead {
+    position: sticky;
+    top: calc(64px + var(--space-8));
+    margin-bottom: 0;
+  }
+  .timeline {
+    max-width: none;
+  }
 }
 
 .timeline {

@@ -1,5 +1,5 @@
 .page {
-  max-width: var(--maxw-read);
+  max-width: var(--page-maxw);
   margin: 0 auto;
   padding: clamp(2.25rem, 5vw, 3.5rem) var(--gutter);
 }
@@ -28,9 +28,22 @@
 }
 
 .content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+/* Laptop and up: the three short cards sit in one row, the long ones span the
+   page. Paragraph text keeps a readable line length (--measure). */
+@media (min-width: 1024px) {
+  .content {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+.section p {
+  max-width: var(--measure);
 }
 
 .section {
@@ -77,9 +90,9 @@
 }
 
 .platformGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-2);
 }
 
 .platformCard {

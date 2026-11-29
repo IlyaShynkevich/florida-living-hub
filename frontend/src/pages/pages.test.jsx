@@ -129,6 +129,21 @@ describe('Legal pages', () => {
     expect(screen.getByRole('heading', { level: 2, name: section })).toBeInTheDocument()
   })
 
+  it.each([
+    [PrivacyPage, 'Cookies, analytics and tracking', 'cookies-analytics-and-tracking'],
+    [TermsPage, 'Information only, not advice', 'information-only-not-advice'],
+    [SafetyPage, 'Conditions change fast', 'conditions-change-fast'],
+  ])(
+    '%#: lists its sections under "On this page" with working anchors',
+    async (Page, label, id) => {
+      const { container } = renderAt(<Page />)
+      const toc = await screen.findByRole('navigation', { name: 'On this page' })
+      const link = within(toc).getByRole('link', { name: label })
+      expect(link).toHaveAttribute('href', `/#${id}`)
+      expect(container.querySelector(`section#${id} > h2`)).toHaveTextContent(label)
+    }
+  )
+
   it.each([PrivacyPage, TermsPage, SafetyPage, ContactPage])(
     'page %# never uses an em dash',
     (Page) => {

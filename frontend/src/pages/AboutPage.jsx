@@ -96,7 +96,7 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        <section className={styles.section} id="roadmap">
+        <section className={`${styles.section} ${styles.wide}`} id="roadmap">
           <h2>Florida Living Platform – Planned</h2>
           <p style={{ marginBottom: '1rem' }}>
             After the beach planner is solid, Florida Living Hub will expand into a broader Florida
@@ -119,7 +119,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className={styles.section}>
+        <section className={`${styles.section} ${styles.wide}`}>
           <h2>Data Notice</h2>
           <p>
             Beach weather is live: air temperature, water temperature, wind speed, UV index and

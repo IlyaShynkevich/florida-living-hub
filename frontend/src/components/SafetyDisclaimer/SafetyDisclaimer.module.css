@@ -7,8 +7,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 0 auto 24px;
-  max-width: 900px;
+  /* Spans the page's content width and starts on its left edge, like every
+     other block, instead of a centered 900px box that sat off the grid. */
+  margin: 0 0 var(--space-6);
   width: 100%;
 }
 
@@ -28,6 +29,8 @@
   font-size: 0.875rem;
   color: var(--text-dark);
   line-height: 1.5;
+  /* the box is page-wide now; keep each line readable (WCAG 1.4.8: 80 max) */
+  max-width: 80ch;
 }
 
 .text strong {
@@ -39,6 +42,7 @@
   align-items: center;
   gap: 6px;
   padding-left: 26px;
+  max-width: calc(80ch + 26px);
 }
 
 .dot {
