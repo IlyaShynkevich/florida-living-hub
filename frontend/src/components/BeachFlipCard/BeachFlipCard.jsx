@@ -13,6 +13,7 @@ const DATA_BADGE = {
   'live-weather': { text: 'Live Weather', broken: false },
   degraded: { text: 'Weather Data Incomplete', broken: true },
   unavailable: { text: 'Weather Unavailable', broken: true },
+  'backup-weather': { text: 'Backup Weather (NWS)', broken: true },
 }
 
 // One card, two sides:

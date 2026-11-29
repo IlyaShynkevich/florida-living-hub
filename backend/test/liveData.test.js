@@ -1,6 +1,9 @@
 // End-to-end check of the live-data pipeline with the network stubbed out:
 // fake Open-Meteo + NWS payloads go in, /api/beaches comes out.
 // Run with: npm test
+// Never touch the real on-disk weather cache from tests.
+process.env.WEATHER_CACHE_FILE = "off";
+
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const express = require("express");

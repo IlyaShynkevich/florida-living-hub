@@ -83,7 +83,13 @@ function enrichBeach(beach, now = new Date()) {
 
   let dataStatus;
   let liveDataError = null;
-  if (!live) {
+  if (live && live.source === "nws") {
+    // Backup source: real, but fewer fields. Say exactly what is missing.
+    dataStatus = "backup-weather";
+    liveDataError =
+      "Main weather feed (Open-Meteo) is temporarily unavailable, so this beach is using the " +
+      "National Weather Service forecast. UV, water temperature, waves and tides are not available from it.";
+  } else if (!live) {
     dataStatus = "unavailable";
     liveDataError = "Live weather data could not be retrieved from Open-Meteo.";
   } else if (missingFields.length > 0) {

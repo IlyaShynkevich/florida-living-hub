@@ -27,12 +27,10 @@
  */
 
 const beaches = require("../data/beaches");
+const { fetchNwsJson } = require("./nwsClient");
 
 const ALERTS_URL = "https://api.weather.gov/alerts/active";
-const USER_AGENT =
-  process.env.NWS_USER_AGENT || "FloridaLivingHub/1.0 (github.com/IlyaShynkevich/florida-living-hub)";
 const REFRESH_MINUTES = Number(process.env.ALERTS_REFRESH_MINUTES || 15);
-const REQUEST_TIMEOUT_MS = Number(process.env.ALERTS_TIMEOUT_MS || 15000);
 const CONCURRENCY = 4;
 // Alerts change fast. Past this age a beach's alert list is reported stale.
 const STALE_AFTER_MINUTES = 45;
@@ -125,36 +123,7 @@ async function fetchAlertsFor(beach) {
     point: `${beach.latitude},${beach.longitude}`,
     status: "actual",
   });
-  const url = `${ALERTS_URL}?${qs.toString()}`;
-
-  let res;
-  try {
-    res = await fetch(url, {
-      headers: { "User-Agent": USER_AGENT, Accept: "application/geo+json" },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-  } catch (err) {
-    const kind =
-      err.name === "TimeoutError" || err.name === "AbortError"
-        ? `timed out after ${REQUEST_TIMEOUT_MS}ms`
-        : `request failed (${err.name}: ${err.message})`;
-    throw new Error(`NWS alerts API ${kind}`);
-  }
-  if (!res.ok) {
-    let body = "";
-    try {
-      body = (await res.text()).slice(0, 300);
-    } catch {
-      body = "<unreadable body>";
-    }
-    throw new Error(`NWS alerts API returned HTTP ${res.status} :: ${body}`);
-  }
-  let json;
-  try {
-    json = await res.json();
-  } catch (err) {
-    throw new Error(`NWS alerts API returned a non-JSON body (${err.message})`);
-  }
+  const json = await fetchNwsJson(`${ALERTS_URL}?${qs.toString()}`, "NWS alerts API");
   if (!json || !Array.isArray(json.features)) {
     throw new Error("NWS alerts API returned no `features` array");
   }

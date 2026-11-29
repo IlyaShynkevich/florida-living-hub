@@ -104,7 +104,9 @@ export default function BeachDetails({ beach }) {
         <section className={styles.section}>
           <div className={styles.recHeader}>
             <h2 className={styles.sectionTitle}>Weather Conditions</h2>
-            <span className={styles.demoTag}>Live · Open-Meteo</span>
+            <span className={styles.demoTag}>
+              {beach.dataStatus === 'backup-weather' ? 'Backup · NWS forecast' : 'Live · Open-Meteo'}
+            </span>
           </div>
           <ul className={styles.detailList}>
             <li><span>Condition</span><strong>{beach.weatherCondition ?? '—'}</strong></li>
