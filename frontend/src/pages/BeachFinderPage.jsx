@@ -48,10 +48,10 @@ export default function BeachFinderPage() {
         </p>
         <div className={styles.headerLinks}>
           <Link to="/map" className={styles.compareLink}>
-            See them on a map
+            See all beaches on a map
           </Link>
           <Link to="/compare" className={styles.compareLink}>
-            Compare side by side
+            Compare beaches side by side
           </Link>
         </div>
       </div>
