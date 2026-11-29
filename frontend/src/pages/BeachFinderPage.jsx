@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import useBeaches from '../hooks/useBeaches'
+import useFavorites from '../hooks/useFavorites'
 import BeachFlipCard from '../components/BeachFlipCard/BeachFlipCard'
 import { SkeletonCardGrid } from '../components/Skeleton/Skeleton'
 import SavedDataNote from '../components/SavedDataNote/SavedDataNote'
@@ -26,11 +27,14 @@ function getGroup(beach) {
 export default function BeachFinderPage() {
   const { beaches, meta, loading, error, source, savedAt, refreshing, retry } = useBeaches()
   const [activeFilter, setActiveFilter] = useState('all')
+  const { favorites } = useFavorites()
 
   const visible = beaches
     ? activeFilter === 'all'
       ? beaches
-      : beaches.filter((b) => getGroup(b) === activeFilter)
+      : activeFilter === 'favorites'
+        ? beaches.filter((b) => favorites.includes(b.id))
+        : beaches.filter((b) => getGroup(b) === activeFilter)
     : []
 
   const grouped = REGION_GROUPS.map((group) => ({
@@ -63,6 +67,14 @@ export default function BeachFinderPage() {
         >
           All regions
         </button>
+        {(favorites.length > 0 || activeFilter === 'favorites') && (
+          <button
+            className={`${styles.filterBtn} ${activeFilter === 'favorites' ? styles.active : ''}`}
+            onClick={() => setActiveFilter('favorites')}
+          >
+            Your favorites ({favorites.length})
+          </button>
+        )}
         {REGION_GROUPS.map((g) => (
           <button
             key={g.id}
@@ -85,6 +97,12 @@ export default function BeachFinderPage() {
       />
       {loading && <SkeletonCardGrid count={6} label="Loading beaches..." />}
       {error && !beaches && <ErrorState message={`Could not load beach data: ${error.message}`} />}
+
+      {beaches && activeFilter === 'favorites' && visible.length === 0 && (
+        <p className={styles.empty}>
+          No favorites yet. Tap the heart on any beach to save it on this device.
+        </p>
+      )}
 
       {beaches &&
         grouped.map((group) => (

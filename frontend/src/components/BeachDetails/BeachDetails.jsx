@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import AtAGlance from '../AtAGlance/AtAGlance'
+import FavoriteButton from '../FavoriteButton/FavoriteButton'
 import NearbySection from '../NearbySection/NearbySection'
 import TodayAtBeach from '../TodayAtBeach/TodayAtBeach'
 import BeachDayTimeline from '../BeachDayTimeline/BeachDayTimeline'
@@ -53,6 +54,9 @@ export default function BeachDetails({ beach, notice = null }) {
             {beach.cityOrArea}, {beach.region}
           </p>
           <p className={styles.description}>{beach.shortDescription}</p>
+          <div className={styles.heroActions}>
+            <FavoriteButton beachId={beach.id} beachName={beach.name} />
+          </div>
         </div>
       </div>
 

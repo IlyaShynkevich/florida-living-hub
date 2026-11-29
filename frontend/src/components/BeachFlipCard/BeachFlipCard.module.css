@@ -373,3 +373,10 @@
   transform: scale(var(--tap-press));
   opacity: 1;
 }
+
+.favorite {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 3;
+}

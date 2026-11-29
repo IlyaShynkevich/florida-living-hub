@@ -1,0 +1,58 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: 600 0.9rem var(--font-sans);
+  transition:
+    transform var(--tap-dur) ease,
+    background 0.15s;
+}
+.button:active {
+  transform: scale(var(--tap-press));
+}
+
+.heart {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.saved .heart {
+  fill: var(--coral);
+  stroke: var(--coral);
+}
+
+/* On a photo: a round white chip. */
+.overlay {
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--blue-dark);
+  box-shadow: 0 1px 4px rgba(9, 42, 74, 0.25);
+}
+.overlay:hover {
+  background: var(--white);
+}
+
+/* In a page header: outlined pill with text. */
+.plain {
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1.5px solid var(--sand-dark);
+  background: var(--white);
+  color: var(--blue-dark);
+}
+.plain:hover {
+  border-color: var(--blue);
+}
+.plain.saved {
+  border-color: var(--coral);
+  color: var(--coral-strong);
+}

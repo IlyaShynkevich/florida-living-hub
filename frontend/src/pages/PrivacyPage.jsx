@@ -11,8 +11,8 @@ export default function PrivacyPage() {
       <div className={styles.header}>
         <h1 className={styles.title}>Privacy Policy</h1>
         <p className={styles.lede}>
-          The short version: we don&rsquo;t ask who you are, we don&rsquo;t use cookies, and we
-          don&rsquo;t track you or sell anything about you.
+          The short version: we don&rsquo;t ask who you are, we don&rsquo;t use cookies (favorites
+          stay on your device), and we don&rsquo;t track you or sell anything about you.
         </p>
         <p className={styles.updated}>Last updated: {UPDATED}</p>
       </div>
@@ -37,6 +37,17 @@ export default function PrivacyPage() {
             We do not set cookies, we do not use analytics or advertising tools, and we do not use
             tracking pixels. Because of that, you won&rsquo;t see a cookie banner here. If this ever
             changes, we will update this page first and ask for your consent where required.
+          </p>
+        </section>
+
+        <section className={styles.section}>
+          <h2>Saved on your device</h2>
+          <p>
+            Two things are saved in your browser&rsquo;s own storage (called local storage), never
+            on our server: the beaches you mark as favorites, and the last beach conditions we
+            showed you, so the site loads faster next time. This is not a cookie, it is not sent to
+            us, and it is not used to track you. You can remove it any time by un-hearting a beach
+            or clearing this site&rsquo;s data in your browser settings.
           </p>
         </section>
 

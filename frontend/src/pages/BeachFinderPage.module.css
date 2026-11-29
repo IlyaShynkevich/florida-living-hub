@@ -195,3 +195,8 @@
 .compareLink:hover {
   background: var(--blue-light);
 }
+
+.empty {
+  color: var(--text-mid);
+  margin: var(--space-6) 0;
+}
