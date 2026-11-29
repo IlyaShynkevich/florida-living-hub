@@ -14,6 +14,7 @@ A Gulf Coast beach-day planner that helps locals and visitors choose the right F
 - **Beach Day Score** – 0–100 score calculated from safety and comfort factors
 - **Safety Status** – Go / Caution / Avoid per beach, derived from the same score
 - **Best Time To Go** – recommended visit window based on live UV and heat
+- **Favorites & sharing** – heart a beach to keep it on this device (localStorage, no cookies); share a beach with the phone share sheet or a copied link. Each beach has its own link preview (title + photo), generated at build time as `dist/beaches/<id>.html`; set `SITE_URL` on Vercel if the production domain is not the Vercel one
 - **Your beach day** – hour-by-hour daylight timeline per beach (great / OK / poor from rain, storms, wind, UV and heat) with the best upcoming window, from the same Open-Meteo call (NWS backup hours when Open-Meteo is down)
 - **Parking & Access** – parking difficulty rating, arrival tip, and directions per beach
 - **Nearby Food & Activities** – curated suggestions with auto-detected icons

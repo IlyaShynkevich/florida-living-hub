@@ -1,6 +1,8 @@
+import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AtAGlance from '../AtAGlance/AtAGlance'
 import FavoriteButton from '../FavoriteButton/FavoriteButton'
+import ShareButton from '../ShareButton/ShareButton'
 import NearbySection from '../NearbySection/NearbySection'
 import TodayAtBeach from '../TodayAtBeach/TodayAtBeach'
 import BeachDayTimeline from '../BeachDayTimeline/BeachDayTimeline'
@@ -12,6 +14,15 @@ import styles from './BeachDetails.module.css'
 
 export default function BeachDetails({ beach, notice = null }) {
   const navigate = useNavigate()
+
+  // The tab title (and bookmarks) name the beach.
+  useEffect(() => {
+    const previous = document.title
+    document.title = `${beach.name} – Florida Living Hub`
+    return () => {
+      document.title = previous
+    }
+  }, [beach.name])
 
   const parkingDifficulty = beach.parkingDifficulty
 
@@ -56,6 +67,11 @@ export default function BeachDetails({ beach, notice = null }) {
           <p className={styles.description}>{beach.shortDescription}</p>
           <div className={styles.heroActions}>
             <FavoriteButton beachId={beach.id} beachName={beach.name} />
+            <ShareButton
+              title={`${beach.name} – Florida Living Hub`}
+              text={`${beach.name}: today's flag is ${beach.status ?? 'not set yet'}.`}
+              url={`${window.location.origin}/beaches/${beach.id}`}
+            />
           </div>
         </div>
       </div>
