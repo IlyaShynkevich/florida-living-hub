@@ -40,7 +40,7 @@ A Gulf Coast beach-day planner that helps locals and visitors choose the right F
 ## Setup & Running
 
 ### Prerequisites
-- Node.js 20+ (pinned via `engines` in both `package.json` files)
+- Node.js 20.19+ (pinned via `engines` in both `package.json` files)
 - npm
 - No `.env` files required **for local dev** — the backend defaults to port 3001 and allows `http://localhost:5173`, and the frontend proxies `/api` through Vite. **Production is different:** both services need environment variables set on the hosting platform — see [Deployment](#deployment).
   An optional root `.env` with `PEXELS_API_KEY` is only used by a one-off local script for sourcing beach photos, not by the app itself.
@@ -112,6 +112,12 @@ Two things worth knowing:
 ### Health checks
 
 Point platform health checks and uptime monitors at `/`, which returns 200 unconditionally. Do **not** use `/api/live-data-status` — it returns 503 by design when the weather feed goes stale, which would make the platform restart an otherwise healthy server.
+
+### Security
+
+- **Backend** (`backend/src/security.js`): helmet security headers, CORS limited to `CORS_ORIGINS` (GET/POST only), rate limits (300 requests / 15 min per IP on `/api`, 30 / min on the calculator), 10 KB JSON body limit, and an error handler that never sends stack traces to the browser. `CORS_ORIGINS` must be bare origins like `https://florida-living-hub.vercel.app`; a trailing slash is stripped, anything else fails at boot.
+- **Frontend** (`frontend/vercel.json`): Content-Security-Policy, HSTS, no framing, no camera/mic/location access. The CSP's `connect-src` allows `'self'` and `https://*.onrender.com`. **If the backend ever moves to another domain, add it to `connect-src`** or the browser will block API calls.
+- No secrets are needed or stored: all data sources are free and keyless. Never commit `.env` files (they are git-ignored).
 
 ---
 

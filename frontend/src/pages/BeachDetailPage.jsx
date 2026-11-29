@@ -9,7 +9,7 @@ import styles from './BeachDetailPage.module.css'
 
 export default function BeachDetailPage() {
   const { id } = useParams()
-  const { data: beach, meta, loading, error } = useFetch(apiUrl(`/api/beaches/${id}`))
+  const { data: beach, meta, loading, error } = useFetch(apiUrl(`/api/beaches/${encodeURIComponent(id)}`))
 
   return (
     <div className={styles.page}>
