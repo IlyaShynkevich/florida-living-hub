@@ -173,6 +173,11 @@ function enrichBeach(beach, now = new Date()) {
   };
 }
 
+// Browsers may reuse a beach response for a minute (and show it while
+// refreshing for 5 more), so moving between pages does not wait on the server.
+// Errors are never cached: the header is only set on success.
+const CACHE_CONTROL = "public, max-age=60, stale-while-revalidate=300";
+
 // GET /api/beaches
 router.get("/", async (req, res, next) => {
   try {
@@ -181,6 +186,7 @@ router.get("/", async (req, res, next) => {
     await Promise.all([weatherService.ensureReady(), alertsService.ensureReady()]);
     const now = new Date();
     const enriched = beaches.map((b) => enrichBeach(b, now));
+    res.set("Cache-Control", CACHE_CONTROL);
     res.json({
       success: true,
       data: enriched,
@@ -199,6 +205,7 @@ router.get("/:id", async (req, res, next) => {
     if (!beach) {
       return res.status(404).json({ success: false, message: "Beach not found" });
     }
+    res.set("Cache-Control", CACHE_CONTROL);
     res.json({
       success: true,
       data: enrichBeach(beach),

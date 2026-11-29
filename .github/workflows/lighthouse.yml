@@ -1,0 +1,78 @@
+name: Lighthouse speed check
+
+# Measures how fast the site loads on a phone and a laptop:
+#   - the live site (production, real Render backend, so cold starts count)
+#   - on a pull request: the main branch build and the PR build, side by side,
+#     served locally with the E2E mock backend so the numbers are comparable
+# Results appear in the run's Summary tab.
+
+on:
+  pull_request:
+    paths:
+      - "frontend/**"
+      - "e2e/lighthouse.js"
+      - ".github/workflows/lighthouse.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the main branch build for comparison
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Lighthouse
+        run: npm i -g lighthouse@13.6.0
+      - name: Install and build
+        if: github.event_name == 'pull_request'
+        env:
+          VITE_SNAPSHOT_URL: /api/beaches-snapshot
+        run: |
+          (cd backend && npm ci)
+          (cd frontend && npm ci && npm run build)
+          (cd base/frontend && npm ci && npm run build)
+      - name: Start mock backend and both builds
+        if: github.event_name == 'pull_request'
+        run: |
+          (cd e2e && nohup node mock-backend.js > /tmp/mock.log 2>&1 &)
+          (cd base/frontend && nohup npx vite preview --port 4174 --strictPort > /tmp/base.log 2>&1 &)
+          (cd frontend && nohup npx vite preview --port 4173 --strictPort > /tmp/pr.log 2>&1 &)
+          for p in 3001 4173 4174; do
+            for i in $(seq 1 30); do curl -sf "http://localhost:$p/" > /dev/null && break; sleep 1; done
+          done
+      - name: Measure
+        env:
+          LH_TARGETS: >-
+            ${{ github.event_name == 'pull_request' && '[
+              {"label":"Live site: home","url":"https://florida-living-hub.vercel.app/"},
+              {"label":"Live site: Beach Finder","url":"https://florida-living-hub.vercel.app/beach-finder"},
+              {"label":"main build: home","url":"http://localhost:4174/"},
+              {"label":"This PR: home","url":"http://localhost:4173/"},
+              {"label":"main build: Beach Finder","url":"http://localhost:4174/beach-finder"},
+              {"label":"This PR: Beach Finder","url":"http://localhost:4173/beach-finder"}
+            ]' || '[
+              {"label":"Live site: home","url":"https://florida-living-hub.vercel.app/"},
+              {"label":"Live site: Beach Finder","url":"https://florida-living-hub.vercel.app/beach-finder"}
+            ]' }}
+        run: node e2e/lighthouse.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-results
+          path: lighthouse-results.md
+          retention-days: 30

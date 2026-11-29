@@ -33,6 +33,8 @@ module.exports = defineConfig({
     },
     {
       command: "npm run build && npm run preview -- --port 4173 --strictPort",
+      // The saved-snapshot fallback reads from the mock backend, not GitHub.
+      env: { VITE_SNAPSHOT_URL: "/api/beaches-snapshot" },
       cwd: "../frontend",
       url: "http://localhost:4173/",
       reuseExistingServer: !CI,

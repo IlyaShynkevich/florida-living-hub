@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import useFetch from '../hooks/useFetch'
-import { apiUrl } from '../config/api'
+import useBeaches from '../hooks/useBeaches'
 import BeachFlipCard from '../components/BeachFlipCard/BeachFlipCard'
-import LoadingState from '../components/LoadingState/LoadingState'
+import { SkeletonCardGrid } from '../components/Skeleton/Skeleton'
+import SavedDataNote from '../components/SavedDataNote/SavedDataNote'
 import ErrorState from '../components/ErrorState/ErrorState'
 import SafetyDisclaimer from '../components/SafetyDisclaimer/SafetyDisclaimer'
 import styles from './BeachFinderPage.module.css'
@@ -23,7 +23,7 @@ function getGroup(beach) {
 }
 
 export default function BeachFinderPage() {
-  const { data: beaches, meta, loading, error } = useFetch(apiUrl('/api/beaches'))
+  const { beaches, meta, loading, error, source, savedAt, refreshing, retry } = useBeaches()
   const [activeFilter, setActiveFilter] = useState('all')
 
   const visible = beaches
@@ -71,8 +71,15 @@ export default function BeachFinderPage() {
 
       <SafetyDisclaimer liveData={meta?.liveData} />
 
-      {loading && <LoadingState message="Loading beaches..." />}
-      {error && <ErrorState message={`Could not load beach data: ${error}`} />}
+      <SavedDataNote
+        source={source}
+        savedAt={savedAt}
+        refreshing={refreshing}
+        error={error}
+        onRetry={retry}
+      />
+      {loading && <SkeletonCardGrid count={6} label="Loading beaches..." />}
+      {error && !beaches && <ErrorState message={`Could not load beach data: ${error.message}`} />}
 
       {beaches &&
         grouped.map((group) => (
