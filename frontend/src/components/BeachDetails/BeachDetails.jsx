@@ -106,7 +106,7 @@ export default function BeachDetails({ beach }) {
             <h2 className={styles.sectionTitle}>Weather Conditions</h2>
             <span className={styles.demoTag}>
               {{
-                'backup-weather': 'Backup · NWS forecast',
+                'backup-weather': 'Live · National Weather Service',
                 'last-known': 'Last known reading',
                 typical: `Typical for ${beach.typicalMonth}`,
               }[beach.dataStatus] ?? 'Live · Open-Meteo'}

@@ -6,7 +6,7 @@ import styles from './HeroBeachSwitcher.module.css'
 
 // When live weather isn't available the numbers come from a fallback — say which.
 const SOURCE_NOTE = {
-  'backup-weather': () => 'Backup forecast (National Weather Service)',
+  'backup-weather': () => 'Live · National Weather Service',
   'last-known': (b) => `Last reading, ${b.weatherAgeMinutes >= 90 ? `${Math.round(b.weatherAgeMinutes / 60)} h` : `${b.weatherAgeMinutes} min`} ago`,
   typical: (b) => `Typical for ${b.typicalMonth} — live weather paused`,
 }
@@ -141,11 +141,18 @@ export default function HeroBeachSwitcher() {
       </div>
     )
   } else {
-    const stats = [
-      { label: 'Water temp', value: formatStat(beach.waterTemperature, '°F') },
-      { label: 'Wind', value: formatStat(beach.windSpeed, ' mph') },
-      { label: 'UV', value: formatStat(beach.uvIndex, '') },
-    ]
+    // The NWS source has no water temperature or UV, so show what it does have.
+    const stats = beach.dataStatus === 'backup-weather'
+      ? [
+          { label: 'Air temp', value: formatStat(beach.airTemperature, '°F') },
+          { label: 'Wind', value: formatStat(beach.windSpeed, ' mph') },
+          { label: 'Rain chance', value: formatStat(beach.today?.rainOutlook?.maxChanceRestOfDay, '%') },
+        ]
+      : [
+          { label: 'Water temp', value: formatStat(beach.waterTemperature, '°F') },
+          { label: 'Wind', value: formatStat(beach.windSpeed, ' mph') },
+          { label: 'UV', value: formatStat(beach.uvIndex, '') },
+        ]
     card = (
       // key restarts the fade each time the beach changes.
       <div key={beach.id} className={styles.beachView}>

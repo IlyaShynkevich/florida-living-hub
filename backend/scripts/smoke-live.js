@@ -7,6 +7,7 @@
  * quota may already be used up by others — that is exactly what the backup is for.
  */
 process.env.WEATHER_CACHE_FILE = "off";
+process.env.WEATHER_MIRROR_URL = "off";
 
 const beaches = require("../src/data/beaches");
 const weather = require("../src/services/weatherService");

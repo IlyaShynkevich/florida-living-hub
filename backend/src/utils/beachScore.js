@@ -28,6 +28,7 @@ function calculateBeachScore(beach) {
     weatherCondition, // 'Sunny' | 'Partly Cloudy' | 'Cloudy' | 'Rainy' | 'Stormy'
     windSpeed,
     parkingNotes,
+    uvNotProvided,    // true when the active weather source has no UV at all (NWS)
   } = beach;
 
   const heatRisk = deriveHeatRisk(airTemperature);
@@ -167,7 +168,10 @@ function calculateBeachScore(beach) {
   // --- Missing live inputs (never silently defaulted) ---
   const missingLive = [];
   if (airTemperature == null) missingLive.push("air temperature");
-  if (uvIndex == null) missingLive.push("UV index");
+  if (uvIndex == null && !uvNotProvided) missingLive.push("UV index");
+  if (uvIndex == null && uvNotProvided) {
+    warnings.push("UV index isn't included in today's weather source — in Florida, assume strong midday sun and use SPF 30+.");
+  }
   if (windSpeed == null) missingLive.push("wind speed");
   if (weatherCondition == null) missingLive.push("weather condition");
 

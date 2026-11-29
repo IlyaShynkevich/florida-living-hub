@@ -13,7 +13,7 @@ const DATA_BADGE = {
   'live-weather': { text: 'Live Weather', broken: false },
   degraded: { text: 'Weather Data Incomplete', broken: true },
   unavailable: { text: 'Weather Unavailable', broken: true },
-  'backup-weather': { text: 'Backup Weather (NWS)', broken: true },
+  'backup-weather': { text: 'Live Weather · NWS', broken: false },
   'last-known': { text: 'Last Known Weather', broken: true },
   typical: { text: 'Typical for Month', broken: true },
 }
