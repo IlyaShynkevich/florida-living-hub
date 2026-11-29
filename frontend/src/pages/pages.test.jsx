@@ -67,10 +67,9 @@ describe('BeachDetailPage', () => {
       await screen.findByRole('heading', { level: 1, name: 'Siesta Key Beach' })
     ).toBeInTheDocument()
     for (const h of [
-      'Should you go today?',
-      'Best time to go',
+      'Today at a glance',
+      'Why this score',
       'Sun, tides and waves',
-      'Weather',
       'In the water',
       'Amenities',
       'Check before you go',
@@ -78,7 +77,7 @@ describe('BeachDetailPage', () => {
       expect(screen.getByRole('heading', { level: 2, name: h })).toBeInTheDocument()
     }
     expect(screen.getAllByText('Caution').length).toBeGreaterThan(0)
-    expect(screen.getByText(/high rip current risk/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/high rip current risk/i).length).toBeGreaterThan(0)
   })
 
   it('shows an error for a beach that does not exist', async () => {

@@ -5,17 +5,15 @@ test("Siesta Key shows its rip current alert and Caution", async ({ page }) => {
   await page.goto("/beaches/siesta-key");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Siesta Key Beach");
   await expect(page.getByText("Rip Current Statement", { exact: true })).toBeVisible();
-  await expect(page.getByText(/high rip current risk/i)).toBeVisible();
+  await expect(page.getByText(/high rip current risk/i).first()).toBeVisible();
   await expect(page.getByRole("img", { name: "Beach flag status: Caution" }).first()).toBeVisible();
 });
 
 test("detail page has every section", async ({ page }) => {
   await page.goto("/beaches/lido-key");
   for (const h of [
-    "Should you go today?",
-    "Best time to go",
+    "Why this score",
     "Sun, tides and waves",
-    "Weather",
     "In the water",
     "Amenities",
     "Check before you go",
@@ -51,6 +49,19 @@ test("Back returns to the Beach Finder", async ({ page }) => {
   await expect(page).toHaveURL(/\/beaches\/venice-beach$/);
   await page.getByRole("button", { name: "← Back" }).click();
   await expect(page).toHaveURL(/\/beach-finder$/);
+});
+
+test("the first screen shows the score gauge and six meters", async ({ page }) => {
+  await page.goto("/beaches/siesta-key");
+  const glance = page.getByRole("region", { name: "Today at a glance" });
+  await expect(glance.getByText(/^\d{1,3}$/).first()).toBeVisible();
+  await expect(glance.getByText("Beach score of 100")).toBeVisible();
+  const meters = glance.getByRole("list", { name: "Today's conditions" }).getByRole("listitem");
+  await expect(meters).toHaveCount(6);
+  await expect(meters.first()).toContainText("Stay out of the water");
+  // The verdict is on screen without scrolling, on laptops and phones.
+  const box = await glance.boundingBox();
+  expect(box.y).toBeLessThan(page.viewportSize().height);
 });
 
 test("compare link sits at the top of the beach page", async ({ page }) => {
