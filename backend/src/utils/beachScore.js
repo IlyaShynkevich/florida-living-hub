@@ -6,7 +6,8 @@
  * Inputs are mixed-provenance: uvIndex, airTemperature, windSpeed,
  * weatherCondition, waveHeightFt and rainChanceRestOfDay are LIVE (Open-Meteo,
  * via services/weatherService.js); ripCurrentRisk/ripCurrentStatus and alerts
- * are LIVE (NWS, via services/alertsService.js); redTideStatus is still demo.
+ * are LIVE (NWS, via services/alertsService.js); redTideStatus is LIVE from FWC
+ * samples (services/redTideService.js) and null when there is no recent sample.
  *
  * When a live weather input is missing (null), it is NOT defaulted – the factor
  * is skipped, a visible warning is added, and the label is capped at "Caution"
@@ -24,7 +25,7 @@ function calculateBeachScore(beach) {
     alerts = [], // active NWS alerts (normalized, see alertsService.js)
     waveHeightFt,
     rainChanceRestOfDay,
-    redTideStatus, // 'None' | 'Low' | 'Medium' | 'High'
+    redTideStatus, // 'None' | 'Low' | 'Medium' | 'High' | null (no recent FWC sample)
     weatherCondition, // 'Sunny' | 'Partly Cloudy' | 'Cloudy' | 'Rainy' | 'Stormy'
     windSpeed,
     parkingNotes,
@@ -86,18 +87,20 @@ function calculateBeachScore(beach) {
   if (redTideStatus === "High") {
     score -= 40;
     warnings.push(
-      "High red tide – respiratory irritation likely near the water. Most people should avoid the beach area."
+      "Red tide at medium or high levels in FWC samples nearby – breathing irritation likely near the water. Most people should avoid the beach."
     );
   } else if (redTideStatus === "Medium") {
     score -= 22;
     warnings.push(
-      "Medium red tide detected – sensitive individuals may experience irritation. Check local advisories."
+      "Low red tide levels in FWC samples nearby – people with asthma or breathing problems may feel irritation. Check local advisories."
     );
   } else if (redTideStatus === "Low") {
     score -= 10;
-    warnings.push("Low red tide levels – sensitive individuals should take precautions.");
+    warnings.push(
+      "Very low red tide levels in FWC samples nearby – sensitive people may notice irritation."
+    );
   } else if (redTideStatus === "None") {
-    positives.push("No red tide listed (demo data – confirm with FWC).");
+    positives.push("No red tide in recent FWC samples nearby.");
   }
 
   // --- Weather ---
@@ -207,7 +210,7 @@ function calculateBeachScore(beach) {
   if (score >= 70) {
     label = "Go";
     explanation =
-      "Conditions look favorable for a beach day based on live weather, NWS alerts and demo red tide data. Confirm with official local sources before going.";
+      "Conditions look favorable for a beach day based on live weather, NWS alerts and FWC red tide samples. Confirm with official local sources before going.";
   } else if (score >= 40) {
     label = "Caution";
     explanation =

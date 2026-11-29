@@ -4,6 +4,16 @@ const beaches = require("../data/beaches");
 const { calculateBeachScore } = require("../utils/beachScore");
 const weatherService = require("../services/weatherService");
 const alertsService = require("../services/alertsService");
+const redTideService = require("../services/redTideService");
+
+// The first red tide fetch after boot may be slow; never hold a page for it.
+const RED_TIDE_WAIT_MS = 4000;
+function redTideReady() {
+  return Promise.race([
+    redTideService.ensureReady(),
+    new Promise((resolve) => setTimeout(resolve, RED_TIDE_WAIT_MS).unref()),
+  ]);
+}
 const { officialSourcesFor } = require("../data/officialSources");
 const { amenitiesFor } = require("../data/beachAmenities");
 const { buildTimeline } = require("../utils/beachDayTimeline");
@@ -66,6 +76,7 @@ const LIVE_FIELDS = [
 function enrichBeach(beach, now = new Date()) {
   const live = weatherService.getConditions(beach.id);
   const nws = alertsService.getBeachAlerts(beach.id);
+  const redTide = redTideService.getBeachRedTide(beach.id);
   const today = buildToday(live, now);
 
   const conditions = {};
@@ -79,6 +90,9 @@ function enrichBeach(beach, now = new Date()) {
     ripCurrentRisk: nws.ripCurrent.risk,
     ripCurrentStatus: nws.ripCurrent.status,
     alerts: nws.alerts,
+    // Live from FWC samples: None | Low | Medium | High, or null when there is
+    // no recent sample nearby or the feed is down (never a guessed "None").
+    redTideStatus: redTide.scoreStatus,
     waveHeightFt: today ? today.waveHeightFt : null,
     rainChanceRestOfDay: today ? today.rainOutlook.maxChanceRestOfDay : null,
   };
@@ -147,7 +161,6 @@ function enrichBeach(beach, now = new Date()) {
     dataStatus = "degraded";
     liveDataError = `Open-Meteo did not return: ${missingFields.join(", ")}.`;
   } else {
-    // Weather is live; red tide is still demo.
     dataStatus = "live-weather";
   }
 
@@ -169,6 +182,11 @@ function enrichBeach(beach, now = new Date()) {
       feedStatus: nws.status,
     },
     alertsStatus: nws.status,
+    redTide: {
+      ...redTide,
+      source: "FWC Fish and Wildlife Research Institute",
+      sourceUrl: "https://myfwc.com/research/redtide/statewide/",
+    },
     officialSources: officialSourcesFor(beach),
     amenities: amenitiesFor(beach.id),
     beachScore: score,
@@ -189,14 +207,18 @@ router.get("/", async (req, res, next) => {
   try {
     // Waits only for the very first refresh attempt after boot; afterwards this
     // resolves immediately and the cached snapshot is served.
-    await Promise.all([weatherService.ensureReady(), alertsService.ensureReady()]);
+    await Promise.all([weatherService.ensureReady(), alertsService.ensureReady(), redTideReady()]);
     const now = new Date();
     const enriched = beaches.map((b) => enrichBeach(b, now));
     res.set("Cache-Control", CACHE_CONTROL);
     res.json({
       success: true,
       data: enriched,
-      meta: { liveData: weatherService.getStatus(), alertsData: alertsService.getStatus() },
+      meta: {
+        liveData: weatherService.getStatus(),
+        alertsData: alertsService.getStatus(),
+        redTideData: redTideService.getStatus(),
+      },
     });
   } catch (err) {
     next(err);
@@ -206,7 +228,7 @@ router.get("/", async (req, res, next) => {
 // GET /api/beaches/:id
 router.get("/:id", async (req, res, next) => {
   try {
-    await Promise.all([weatherService.ensureReady(), alertsService.ensureReady()]);
+    await Promise.all([weatherService.ensureReady(), alertsService.ensureReady(), redTideReady()]);
     const beach = beaches.find((b) => b.id === req.params.id);
     if (!beach) {
       return res.status(404).json({ success: false, message: "Beach not found" });
@@ -215,7 +237,11 @@ router.get("/:id", async (req, res, next) => {
     res.json({
       success: true,
       data: enrichBeach(beach),
-      meta: { liveData: weatherService.getStatus(), alertsData: alertsService.getStatus() },
+      meta: {
+        liveData: weatherService.getStatus(),
+        alertsData: alertsService.getStatus(),
+        redTideData: redTideService.getStatus(),
+      },
     });
   } catch (err) {
     next(err);

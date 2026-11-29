@@ -194,6 +194,17 @@
   background: var(--sand-dark);
 }
 
+.wide {
+  grid-column: 1 / -1;
+}
+.steps4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.tideNote {
+  font-size: 0.8rem;
+  color: var(--text-mid);
+}
+
 /* ---- Source line and data problems ---- */
 .source {
   font-size: 0.8rem;

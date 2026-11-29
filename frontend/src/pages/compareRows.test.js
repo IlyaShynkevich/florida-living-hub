@@ -31,9 +31,18 @@ describe('compare highlights', () => {
     expect(rowMarks(row('Wind'), [{ windSpeed: 7 }, { windSpeed: 7 }])).toEqual([null, null])
     expect(rowMarks(row('Wind'), [{ windSpeed: null }, { windSpeed: 7 }])).toEqual([null, null])
     expect(rowMarks(row('Sunrise'), [{}, {}])).toEqual([null, null])
+    const tide = (status, level) => ({ redTide: { status, level } })
     expect(
-      rowMarks(row('Red tide (demo data)'), [{ redTideStatus: 'None' }, { redTideStatus: 'High' }])
+      rowMarks(row('Red tide (FWC)'), [tide('no-recent-sample'), tide('sampled', 'high')])
     ).toEqual([null, null])
+  })
+
+  it('marks red tide only between sampled beaches, lower level is better', () => {
+    const tide = (level) => ({ redTide: { status: 'sampled', level } })
+    expect(rowMarks(row('Red tide (FWC)'), [tide('not-present'), tide('medium')])).toEqual([
+      'better',
+      'worse',
+    ])
   })
 
   it('ranks flags, rip current, parking and amenities sensibly', () => {

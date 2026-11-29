@@ -1,6 +1,8 @@
+import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AtAGlance from '../AtAGlance/AtAGlance'
 import FavoriteButton from '../FavoriteButton/FavoriteButton'
+import ShareButton from '../ShareButton/ShareButton'
 import NearbySection from '../NearbySection/NearbySection'
 import TodayAtBeach from '../TodayAtBeach/TodayAtBeach'
 import BeachDayTimeline from '../BeachDayTimeline/BeachDayTimeline'
@@ -8,10 +10,20 @@ import BeachAlerts from '../BeachAlerts/BeachAlerts'
 import OfficialSources from '../OfficialSources/OfficialSources'
 import BeachAmenities from '../BeachAmenities/BeachAmenities'
 import { formatBeachTime } from '../../utils/formatTime'
+import { redTideView } from '../../utils/redTide'
 import styles from './BeachDetails.module.css'
 
 export default function BeachDetails({ beach, notice = null }) {
   const navigate = useNavigate()
+
+  // The tab title (and bookmarks) name the beach.
+  useEffect(() => {
+    const previous = document.title
+    document.title = `${beach.name} – Florida Living Hub`
+    return () => {
+      document.title = previous
+    }
+  }, [beach.name])
 
   const parkingDifficulty = beach.parkingDifficulty
 
@@ -30,6 +42,7 @@ export default function BeachDetails({ beach, notice = null }) {
         : 'riskLow'
 
   const rec = beach.recommendation
+  const tide = redTideView(beach.redTide)
   const rip = beach.ripCurrent || {}
   const ripClass = rip.risk === 'High' ? 'riskHigh' : rip.risk === 'Moderate' ? 'riskModerate' : ''
 
@@ -56,6 +69,11 @@ export default function BeachDetails({ beach, notice = null }) {
           <p className={styles.description}>{beach.shortDescription}</p>
           <div className={styles.heroActions}>
             <FavoriteButton beachId={beach.id} beachName={beach.name} />
+            <ShareButton
+              title={`${beach.name} – Florida Living Hub`}
+              text={`${beach.name}: today's flag is ${beach.status ?? 'not set yet'}.`}
+              url={`${window.location.origin}/beaches/${beach.id}`}
+            />
           </div>
         </div>
       </div>
@@ -97,8 +115,8 @@ export default function BeachDetails({ beach, notice = null }) {
             )}
 
             <p className={styles.recFooter}>
-              Scored from live Open-Meteo weather and waves, live NWS alerts and a{' '}
-              <strong>demo</strong> red tide value.
+              Scored from live Open-Meteo weather and waves, live NWS alerts and FWC red tide
+              samples.
             </p>
           </section>
 
@@ -109,7 +127,7 @@ export default function BeachDetails({ beach, notice = null }) {
           <section className={styles.section}>
             <div className={styles.recHeader}>
               <h2 className={styles.sectionTitle}>In the water</h2>
-              <span className={styles.demoTag}>Rip current live from NWS</span>
+              <span className={styles.demoTag}>NWS and FWC</span>
             </div>
             <ul className={styles.detailList}>
               <li>
@@ -117,12 +135,8 @@ export default function BeachDetails({ beach, notice = null }) {
                 <strong className={styles[ripClass]}>{rip.label ?? '–'}</strong>
               </li>
               <li>
-                <span>
-                  Red tide <span className={styles.inlineDemo}>(demo)</span>
-                </span>
-                <strong className={styles[`tide${beach.redTideStatus}`]}>
-                  {beach.redTideStatus ?? '–'}
-                </strong>
+                <span>Red tide</span>
+                <strong className={styles[`tideTone_${tide.tone}`]}>{tide.short}</strong>
               </li>
             </ul>
             <p className={styles.sourceNote}>
@@ -141,7 +155,7 @@ export default function BeachDetails({ beach, notice = null }) {
               {rip.status === 'unavailable' && (
                 <>NWS alerts could not be reached. Check the beach flags before swimming. </>
               )}
-              Red tide is demo data – see FWC under “Check before you go”.
+              Red tide: {tide.detail}
             </p>
             {beach.cautionNotes && <div className={styles.cautionBox}>{beach.cautionNotes}</div>}
           </section>
@@ -225,8 +239,8 @@ export default function BeachDetails({ beach, notice = null }) {
           <strong>
             Rip current and weather alerts are live from the National Weather Service.
           </strong>{' '}
-          <strong>Red tide status is demo / illustrative data</strong> – it is not connected to any
-          live feed and does not reflect current real-world conditions.
+          <strong>Red tide comes from FWC water samples</strong> taken within about 5 miles in the
+          last two weeks. Samples are not taken every day, so conditions can change between them.
         </p>
         {beach.liveDataError && (
           <p className={styles.disclaimerText} role="alert">
@@ -236,7 +250,10 @@ export default function BeachDetails({ beach, notice = null }) {
         <ul className={styles.disclaimerList}>
           <li>Always check official local sources before swimming or visiting.</li>
           <li>Observe posted beach safety flags and follow lifeguard instructions.</li>
-          <li>Red tide data shown here is demo data and is not accurate for today. Check FWC.</li>
+          <li>
+            Red tide shows the latest FWC sample nearby, with its date. If you smell it or cough at
+            the beach, leave the water area and check FWC.
+          </li>
           <li>
             “No NWS warning” means no statement was issued – not that rip currents are absent.
           </li>

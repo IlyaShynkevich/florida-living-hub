@@ -1,5 +1,14 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import fs from 'node:fs'
+import path from 'node:path'
+import {
+  beachPreview,
+  pageWithPreview,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_IMAGE,
+  DEFAULT_TITLE,
+} from './src/utils/linkPreview.js'
 
 // Opens the connection to the backend while the page is still loading, so the
 // first API call skips the DNS + TLS handshake (about 100-300 ms on phones).
@@ -19,10 +28,55 @@ function preconnectApi(apiOrigin) {
   }
 }
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), 'VITE_')
+// Link previews: the home page gets site-wide preview tags, and every beach
+// gets dist/beaches/<id>.html with its own title, description and photo
+// (Vercel serves it for /beaches/<id> thanks to cleanUrls in vercel.json).
+// Crawlers need absolute image URLs: SITE_URL, else Vercel's production domain.
+const beachMeta = JSON.parse(
+  fs.readFileSync(new URL('./src/data/shareMeta.json', import.meta.url), 'utf8')
+)
+
+function linkPreviews(siteUrl) {
+  let outDir = 'dist'
   return {
-    plugins: [react(), preconnectApi(env.VITE_API_BASE_URL)],
+    name: 'link-previews',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir)
+    },
+    transformIndexHtml(html) {
+      return pageWithPreview(
+        html,
+        { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, image: DEFAULT_IMAGE, path: '/' },
+        siteUrl
+      )
+    },
+    writeBundle() {
+      const index = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8')
+      const dir = path.join(outDir, 'beaches')
+      fs.mkdirSync(dir, { recursive: true })
+      for (const beach of beachMeta) {
+        fs.writeFileSync(
+          path.join(dir, `${beach.id}.html`),
+          pageWithPreview(index, beachPreview(beach), siteUrl)
+        )
+      }
+    },
+  }
+}
+
+function siteUrlFrom(env) {
+  if (env.SITE_URL) return env.SITE_URL
+  if (process.env.SITE_URL) return process.env.SITE_URL
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL)
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  return ''
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), ['VITE_', 'SITE_URL'])
+  return {
+    plugins: [react(), preconnectApi(env.VITE_API_BASE_URL), linkPreviews(siteUrlFrom(env))],
     build: {
       rollupOptions: {
         output: {

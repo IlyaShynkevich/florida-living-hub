@@ -252,17 +252,17 @@
 .riskHigh {
   color: var(--red);
 }
-.tideNone {
+.tideTone_good {
   color: var(--green);
 }
-.tideLow {
+.tideTone_caution {
   color: var(--amber-text);
 }
-.tideMedium {
-  color: #b34700;
-}
-.tideHigh {
+.tideTone_danger {
   color: var(--red);
+}
+.tideTone_none {
+  color: var(--text-mid);
 }
 
 .tipsList li {

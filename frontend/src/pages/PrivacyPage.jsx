@@ -95,6 +95,10 @@ export default function PrivacyPage() {
               alerts and backup forecasts.
             </li>
             <li>
+              <strong>Florida Fish and Wildlife Conservation Commission (FWC)</strong>: red tide
+              water sample results.
+            </li>
+            <li>
               <strong>NOAA</strong>: long-term typical conditions used when live data is temporarily
               unavailable.
             </li>

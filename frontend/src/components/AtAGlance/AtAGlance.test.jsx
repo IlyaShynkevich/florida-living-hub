@@ -28,10 +28,17 @@ describe('AtAGlance', () => {
     const meters = within(screen.getByRole('list', { name: "Today's conditions" })).getAllByRole(
       'listitem'
     )
-    expect(meters).toHaveLength(6)
+    expect(meters).toHaveLength(7)
     expect(meters[0]).toHaveTextContent(/Rip current\s*High\s*Stay out of the water/)
     expect(meters[1]).toHaveTextContent(/UV index\s*4\.6\s*Moderate/)
     expect(meters[2]).toHaveTextContent(/Wind\s*7 mph\s*Calm/)
+    expect(meters[6]).toHaveTextContent(/Red tide\s*Not present\s*FWC sample from/)
+  })
+
+  it('says when FWC has no recent sample instead of claiming no red tide', () => {
+    show({ ...beach('clearwater-beach'), redTide: { status: 'no-recent-sample' } })
+    expect(screen.getByText('No recent sample')).toBeInTheDocument()
+    expect(screen.queryByText('Not present')).toBeNull()
   })
 
   it('shows dashes and no score when live weather is missing', () => {

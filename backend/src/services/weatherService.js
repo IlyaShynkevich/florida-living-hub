@@ -750,7 +750,7 @@ function getStatus() {
       "rainOutlook",
       "tides",
     ],
-    demoFields: ["redTideStatus"],
+    demoFields: [],
     error: lastError,
     rateLimitedUntil:
       rateLimitedUntil > Date.now() ? new Date(rateLimitedUntil).toISOString() : null,
