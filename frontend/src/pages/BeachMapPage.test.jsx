@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { Route, Routes } from 'react-router-dom'
 import BeachMapPage from './BeachMapPage'
 import { fixture, mockApi, renderAt } from '../test/utils'
@@ -19,25 +19,28 @@ function renderMap() {
 }
 
 // jsdom has no layout, so every element is 0x0 and Leaflet cannot place the
-// map. Give elements a phone-sized box for these tests.
-beforeAll(() => {
+// map. Give elements a phone-sized box for every test (the config restores
+// mocks after each test, so this must be beforeEach, not beforeAll).
+beforeEach(() => {
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(400)
   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500)
 })
-afterAll(() => vi.restoreAllMocks())
 
 describe('BeachMapPage', () => {
   it('puts one pin per beach on the map, colored by its flag', async () => {
     mockApi()
     const { container } = renderMap()
     expect(screen.getByRole('heading', { level: 1, name: 'Beach map' })).toBeInTheDocument()
-    await screen.findByRole('navigation', { name: 'Beaches by flag' })
-    const pins = container.querySelectorAll('[data-beach-id]')
-    expect(pins).toHaveLength(fixture.data.length)
-    const siesta = container.querySelector('[data-beach-id="siesta-key"]')
+    // Pins are drawn by Leaflet after React renders the list: wait for them.
+    await waitFor(() =>
+      expect(container.querySelectorAll('[data-beach-id]')).toHaveLength(fixture.data.length)
+    )
     const expected = fixture.data.find((b) => b.id === 'siesta-key').status
-    expect(siesta.dataset.flag).toBe(expected)
-    expect(siesta).toHaveAttribute('aria-label', `Siesta Key Beach: ${expected}`)
+    await waitFor(() => {
+      const siesta = container.querySelector('[data-beach-id="siesta-key"]')
+      expect(siesta.dataset.flag).toBe(expected)
+      expect(siesta).toHaveAttribute('aria-label', `Siesta Key Beach: ${expected}`)
+    })
   })
 
   it('shows how many beaches fly each flag', async () => {
