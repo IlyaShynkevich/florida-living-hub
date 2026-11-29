@@ -82,6 +82,55 @@ Then open **http://localhost:5173** in your browser.
 
 ---
 
+## Testing
+
+The whole site has automated tests. Nothing calls the real weather APIs: Open-Meteo and the
+National Weather Service are replaced with fixed fake data, so the tests give the same result
+every time, even offline.
+
+| Layer | Tool | Where | What it covers |
+|---|---|---|---|
+| Backend | `node:test` | `backend/test/` | Beach Day Score rules, all API routes, weather fallback chain (live → GitHub mirror → NWS → last known → typical), NWS alerts, CORS, security headers, rate limits, calculator math, beach data and photos |
+| Frontend | Vitest + Testing Library | `frontend/src/**/*.test.jsx` | Every component and page, routing, loading and error states, keyboard use |
+| End-to-end | Playwright | `e2e/tests/` | The real built site in Chrome, on desktop and on a phone screen: every page, beach picker, Beach Finder filters and flip cards, beach details, amenities, calculator, legal pages, contact, navigation, API outages |
+
+### Run everything
+
+```bash
+cd backend && npm ci && npm test
+```
+
+```bash
+cd frontend && npm ci && npm test
+```
+
+```bash
+cd e2e && npm ci && npx playwright install chromium && npx playwright test
+```
+
+The E2E run builds the frontend and starts it on port 4173, plus a mock backend on port 3001
+(`e2e/mock-backend.js`: the real backend code with fake weather). Stop anything already using
+those ports first. Add `--headed` to watch the browser, or open the last report with
+`npx playwright show-report`.
+
+### Other commands
+
+- `npm run test:watch` in `frontend/` reruns component tests as you edit.
+- `npm run test:coverage` in `backend/` prints a coverage table.
+- `npm run smoke:live` in `backend/` calls the **real** NWS and Open-Meteo once.
+- `npm run fixture` in `backend/` rebuilds `frontend/src/test/fixtures/beaches.json` (saved API
+  response the frontend tests use). A backend test fails when the API shape changes and this
+  file is out of date.
+
+### CI
+
+`.github/workflows/ci.yml` runs on every pull request and every push to `main`: backend tests,
+frontend tests + build, E2E tests, and the live API smoke test. **Every PR must be green
+before it is merged.** If E2E fails, the Playwright report (screenshots and traces) is attached
+to the run under **Artifacts**.
+
+---
+
 ## Deployment
 
 Deployed as two separate services:
@@ -219,7 +268,9 @@ Parking difficulty is derived from parking notes text.
 
 ```
 Florida Living Hub/
+├── e2e/                    Playwright end-to-end tests + mock backend
 ├── backend/
+│   ├── test/               node:test suites (helpers/fakeUpstream.js = fake weather APIs)
 │   └── src/
 │       ├── server.js
 │       ├── data/           beaches.js, utilityRates.js

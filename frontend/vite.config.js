@@ -12,5 +12,14 @@ export default defineConfig({
         changeOrigin: true
       }
     }
-  }
+  },
+  // Component tests (Vitest + Testing Library). Run with: npm test
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./src/test/setup.js'],
+    include: ['src/**/*.test.{js,jsx}'],
+    css: { modules: { classNameStrategy: 'non-scoped' } },
+    restoreMocks: true,
+  },
 })

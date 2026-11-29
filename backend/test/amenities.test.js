@@ -39,5 +39,5 @@ test("unknown beach ids return every field as unknown", () => {
 });
 
 test("amenity text never uses an em dash", () => {
-  assert.ok(!JSON.stringify(amenities).includes("—"));
+  assert.ok(!JSON.stringify(amenities).includes("\u2014"));
 });
