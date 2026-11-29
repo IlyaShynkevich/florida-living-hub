@@ -1,0 +1,65 @@
+name: Weather refresh loop
+
+# Backup for GitHub's scheduler. On 2026-11-29 none of this repo's cron
+# schedules (weather snapshot, keep-warm, uptime) fired for hours, so the live
+# site's weather file went stale. This workflow does not need the scheduler:
+# each run refreshes the weather if it is old, keeps the backend awake while
+# it waits, then starts the next run itself. Runs started by GITHUB_TOKEN with
+# workflow_dispatch are allowed to trigger new runs, and public repos get
+# free Actions minutes.
+#
+# It starts on its own when this file lands on main. If the chain ever stops
+# (for example a GitHub outage), the cron below restarts it whenever GitHub's
+# scheduler does fire, or start it by hand: Actions tab > Weather refresh
+# loop > Run workflow.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/weather-refresh-loop.yml"
+
+permissions:
+  actions: write
+  contents: read
+
+# One run at a time. A second start waits as "pending" and GitHub keeps only
+# one pending run, so duplicate chains merge back into one.
+concurrency:
+  group: weather-refresh-loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BACKEND: https://florida-living-hub-api.onrender.com/
+    steps:
+      - name: Refresh the weather file if it is older than 20 minutes
+        run: |
+          url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/weather-data/weather-snapshot.json"
+          fetched=$(curl -sf -m 30 "$url?t=$(date +%s)" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).fetchedAt||"")}catch{console.log("")}})' || true)
+          age=999
+          if [ -n "$fetched" ]; then age=$(( ( $(date +%s) - $(date -d "$fetched" +%s) ) / 60 )); fi
+          echo "weather file fetched at '${fetched:-never}' (${age} min ago)"
+          if [ "$age" -ge 20 ]; then
+            gh workflow run weather-snapshot.yml --repo "$GITHUB_REPOSITORY" --ref main
+            echo "started a weather snapshot run"
+          fi
+
+      - name: Keep the backend awake for 27 minutes
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 120 "$BACKEND" || echo 000)
+            echo "backend answered $code"
+            sleep 540
+          done
+
+      - name: Start the next run
+        if: success() || failure()
+        run: gh workflow run weather-refresh-loop.yml --repo "$GITHUB_REPOSITORY" --ref main
