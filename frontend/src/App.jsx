@@ -8,6 +8,9 @@ import BeachDetailPage from './pages/BeachDetailPage'
 import UtilityCalculatorPage from './pages/UtilityCalculatorPage'
 import AboutPage from './pages/AboutPage'
 import BeachFinderPage from './pages/BeachFinderPage'
+import PrivacyPage from './pages/PrivacyPage'
+import TermsPage from './pages/TermsPage'
+import SafetyPage from './pages/SafetyPage'
 
 export default function App() {
   return (
@@ -25,6 +28,9 @@ export default function App() {
             <Route path="/beaches/:id" element={<BeachDetailPage />} />
             <Route path="/calculator" element={<UtilityCalculatorPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/safety" element={<SafetyPage />} />
           </Routes>
         </main>
         <Footer />
