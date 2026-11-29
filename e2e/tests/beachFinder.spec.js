@@ -12,7 +12,7 @@ test("lists all 17 beaches in four regions", async ({ page }) => {
   for (const region of ["Sarasota Area", "Charlotte County Area", "Tampa Bay Area", "Southwest Florida / Naples Area"]) {
     await expect(page.getByRole("heading", { level: 2, name: new RegExp(region) })).toBeVisible();
   }
-  await expect(page.getByText("Gulf Coast Beta · 17 beaches")).toBeVisible();
+  await expect(page.getByText(/^17 Gulf Coast beaches/)).toBeVisible();
 });
 
 test("region filter shows only that region", async ({ page }) => {
@@ -20,7 +20,7 @@ test("region filter shows only that region", async ({ page }) => {
   await filters.getByRole("button", { name: "Southwest Florida / Naples Area" }).click();
   await expect(cards(page)).toHaveCount(4);
   await expect(page.getByRole("heading", { level: 2, name: /Sarasota Area/ })).toHaveCount(0);
-  await filters.getByRole("button", { name: "All Regions" }).click();
+  await filters.getByRole("button", { name: "All regions" }).click();
   await expect(cards(page)).toHaveCount(17);
 });
 
@@ -50,9 +50,9 @@ test("every beach photo loads", async ({ page }) => {
   }
 });
 
-test("View Details opens the beach page", async ({ page }) => {
+test("View details opens the beach page", async ({ page }) => {
   const card = page.getByRole("button", { name: /^Naples Pier/ });
-  await card.getByRole("link", { name: /View Details/ }).first().click();
+  await card.getByRole("link", { name: /View details/ }).first().click();
   await expect(page).toHaveURL(/\/beaches\/naples-pier$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Naples");
 });

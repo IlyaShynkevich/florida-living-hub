@@ -4,7 +4,7 @@ const { test, expect } = require("./fixtures");
 test("default form: Tampa, Studio, 1 person, internet = $173/mo", async ({ page }) => {
   await page.goto("/calculator");
   await page.getByRole("button", { name: "Calculate Estimate" }).click();
-  await expect(page.getByText("Estimated Monthly Utilities – Tampa, Studio")).toBeVisible();
+  await expect(page.getByText("Monthly estimate for Tampa, Studio")).toBeVisible();
   // 80 electricity + (20 + 1 × 8) water + 65 internet
   await expect(page.getByText("$173/mo")).toBeVisible();
 });

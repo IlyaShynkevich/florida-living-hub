@@ -26,7 +26,7 @@ export default function BeachAlerts({ alerts = [], status }) {
           className={`${styles.banner} ${styles[LEVEL[a.severity] || 'minor']}`}
         >
           <summary className={styles.summary}>
-            <span className={styles.event}>⚠️ {a.event}</span>
+            <span className={styles.event}>{a.event}</span>
             {a.ends && <span className={styles.until}>until {formatBeachDateTime(a.ends)}</span>}
           </summary>
           {a.headline && <p className={styles.headline}>{a.headline}</p>}

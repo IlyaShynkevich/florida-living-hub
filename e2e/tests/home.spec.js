@@ -41,7 +41,14 @@ test("'See all 17 beaches' opens the Beach Finder", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Beach Finder");
 });
 
-test("feature card opens the calculator", async ({ page }) => {
-  await page.getByText("Utility Cost Calculator", { exact: true }).click();
-  await expect(page).toHaveURL(/\/calculator$/);
+test("each feature card opens its page", async ({ page }) => {
+  for (const [name, url] of [
+    [/Open Beach Finder/, /\/beach-finder$/],
+    [/Compare beaches/, /\/compare$/],
+    [/Estimate costs/, /\/calculator$/],
+  ]) {
+    await page.goto("/");
+    await page.getByRole("main").getByRole("link", { name }).click();
+    await expect(page).toHaveURL(url);
+  }
 });

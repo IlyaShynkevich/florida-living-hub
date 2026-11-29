@@ -5,7 +5,7 @@ export default function OfficialSources({ sources = [] }) {
   if (!sources.length) return null
   return (
     <section className={styles.card}>
-      <h2 className={styles.title}>Check Before You Go</h2>
+      <h2 className={styles.title}>Check before you go</h2>
       <p className={styles.intro}>Official, free sources for the things this page can’t promise.</p>
       <ul className={styles.list}>
         {sources.map((s) => (

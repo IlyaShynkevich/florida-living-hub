@@ -24,7 +24,7 @@ test("compare two beaches from Beach Finder, then add a third", async ({ page })
 
 test("a beach page links to the comparison with that beach chosen", async ({ page }) => {
   await page.goto("/beaches/siesta-key");
-  await page.getByRole("link", { name: "Compare Siesta Key Beach with other beaches" }).click();
+  await page.getByRole("link", { name: "Compare with other beaches" }).click();
   await expect(page.getByLabel("First beach")).toHaveValue("siesta-key");
   await expect(page.getByText("Choose at least two beaches to compare them.")).toBeVisible();
 });

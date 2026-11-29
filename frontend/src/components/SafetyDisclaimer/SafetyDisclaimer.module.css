@@ -1,109 +1,77 @@
+/* A quiet note, not a warning box. A big yellow banner on every page trains
+   people to skip it (banner blindness); real warnings, like an active rip
+   current statement, keep their color so they still stand out. */
 .wrapper {
-  background: var(--yellow-light);
-  border: 1px solid #f9a825;
-  border-left: 4px solid var(--yellow);
-  border-radius: var(--radius);
-  padding: 14px 16px;
+  background: var(--white);
+  border: 1px solid rgba(11, 48, 87, 0.1);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  /* Spans the page's content width and starts on its left edge, like every
-     other block, instead of a centered 900px box that sat off the grid. */
+  gap: var(--space-1);
   margin: 0 0 var(--space-6);
   width: 100%;
 }
 
-.disclaimer {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.icon {
-  font-size: 1rem;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
 .text {
   font-size: 0.875rem;
-  color: var(--text-dark);
+  color: var(--text-mid);
   line-height: 1.5;
-  /* the box is page-wide now; keep each line readable (WCAG 1.4.8: 80 max) */
   max-width: 80ch;
 }
 
 .text strong {
-  color: #7b4f00;
+  color: var(--text-dark);
+  font-weight: 600;
 }
 
 .dataStatus {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding-left: 26px;
-  max-width: calc(80ch + 26px);
+  gap: var(--space-2);
+  max-width: 80ch;
 }
 
 .dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #e65100;
   flex-shrink: 0;
-  animation: pulse 2s ease-in-out infinite;
-  margin-top: 4px;
+  margin-top: 6px;
   align-self: flex-start;
 }
 
 /* green = live feed healthy, red = feed stale or down */
 .dotLive {
-  background: #2e7d32;
+  background: var(--green);
 }
 .dotBroken {
-  background: #c62828;
+  background: var(--red);
 }
 
 .dataStatusBroken .statusText {
-  color: #b71c1c;
+  color: var(--red);
   font-weight: 600;
 }
 
 .statusText {
-  font-size: 0.78rem;
-  color: #7b4f00;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
-
-@media (max-width: 660px) {
-  .wrapper {
-    border-radius: 8px;
-    margin-bottom: 16px;
-    padding: 12px 14px;
-  }
-  .text {
-    font-size: 0.82rem;
-  }
-  .statusText {
-    font-size: 0.75rem;
-  }
+  font-size: 0.8rem;
+  color: var(--text-light);
 }
 
 .more {
-  color: inherit;
+  color: var(--blue);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
   white-space: nowrap;
+}
+
+@media (max-width: 660px) {
+  .wrapper {
+    margin-bottom: var(--space-4);
+  }
+  .text {
+    font-size: 0.82rem;
+  }
 }

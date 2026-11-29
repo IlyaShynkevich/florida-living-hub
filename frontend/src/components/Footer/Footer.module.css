@@ -32,10 +32,7 @@
 }
 
 .beta {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.5);
 }
 

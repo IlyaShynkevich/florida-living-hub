@@ -43,7 +43,7 @@ describe('BeachFinderPage', () => {
     expect(
       screen.queryByRole('heading', { level: 2, name: /Sarasota Area/ })
     ).not.toBeInTheDocument()
-    await user.click(within(filters).getByRole('button', { name: 'All Regions' }))
+    await user.click(within(filters).getByRole('button', { name: 'All regions' }))
     expect(screen.getAllByRole('button', { name: /showing the overview/ })).toHaveLength(17)
   })
 
@@ -67,13 +67,13 @@ describe('BeachDetailPage', () => {
       await screen.findByRole('heading', { level: 1, name: 'Siesta Key Beach' })
     ).toBeInTheDocument()
     for (const h of [
-      'Beach Day Recommendation',
-      'Best Time To Go',
-      'Today at the Beach',
-      'Weather Conditions',
-      'Safety Information',
+      'Should you go today?',
+      'Best time to go',
+      'Sun, tides and waves',
+      'Weather',
+      'In the water',
       'Amenities',
-      'Check Before You Go',
+      'Check before you go',
     ]) {
       expect(screen.getByRole('heading', { level: 2, name: h })).toBeInTheDocument()
     }
@@ -96,14 +96,19 @@ describe('BeachDetailPage', () => {
 })
 
 describe('HomePage', () => {
-  it('feature cards and roadmap are shown', async () => {
+  it('links to each part of the site and to the plan', async () => {
     mockApi()
     renderAt(<HomePage />)
-    expect(screen.getByRole('heading', { level: 2, name: /Plan the day/ })).toBeInTheDocument()
-    expect(screen.getByText('Gulf Coast Beach Finder')).toBeInTheDocument()
-    expect(screen.getByText('Utility Cost Calculator')).toBeInTheDocument()
-    for (const phase of ['Now', 'Next', 'Later'])
-      expect(screen.getByText(phase)).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'What you can do here' })
+    ).toBeInTheDocument()
+    for (const [name, href] of [
+      [/Open Beach Finder/, '/beach-finder'],
+      [/Compare beaches/, '/compare'],
+      [/Estimate costs/, '/calculator'],
+      ['See the plan', '/about#roadmap'],
+    ])
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href)
     await screen.findByAltText(/Siesta Key Beach/)
   })
 })
@@ -122,7 +127,7 @@ describe('Legal pages', () => {
   it.each([
     [PrivacyPage, 'Privacy Policy', 'Cookies, analytics and tracking'],
     [TermsPage, 'Terms of Use', 'Information only, not advice'],
-    [SafetyPage, 'Beach Safety Disclaimer', 'Conditions change fast'],
+    [SafetyPage, 'Beach safety disclaimer', 'Conditions change fast'],
   ])('%#: renders its title and key section', (Page, title, section) => {
     renderAt(<Page />)
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument()

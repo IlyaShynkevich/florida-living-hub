@@ -7,11 +7,11 @@ const PAGES = [
   { path: "/beach-finder", h1: "Beach Finder" },
   { path: "/beaches/siesta-key", h1: "Siesta Key Beach" },
   { path: "/compare?beaches=siesta-key,lido-key,clearwater-beach", h1: "Compare beaches" },
-  { path: "/calculator", h1: "Florida Utility Cost Calculator" },
-  { path: "/about", h1: "A calm, honest guide to the Gulf Coast" },
+  { path: "/calculator", h1: "Florida utility costs" },
+  { path: "/about", h1: "About Florida Living Hub" },
   { path: "/privacy", h1: "Privacy Policy" },
   { path: "/terms", h1: "Terms of Use" },
-  { path: "/safety", h1: "Beach Safety Disclaimer" },
+  { path: "/safety", h1: "Beach safety disclaimer" },
   { path: "/contact", h1: "Contact us" },
 ];
 

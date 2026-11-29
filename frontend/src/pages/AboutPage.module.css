@@ -5,151 +5,108 @@
 }
 
 .header {
-  margin-bottom: 2.25rem;
+  margin-bottom: var(--space-12);
 }
-.header .eyebrow {
-  margin-bottom: 0.85rem;
-}
-
 .title {
   font-size: clamp(2rem, 4.5vw, 2.9rem);
   font-weight: 600;
   color: var(--blue-dark);
   letter-spacing: -0.025em;
   line-height: 1.1;
-  margin-bottom: 0.85rem;
+  margin-bottom: var(--space-4);
 }
 
 .lede {
   font-size: 1.15rem;
   color: var(--text-mid);
   line-height: 1.6;
-  max-width: 34rem;
-}
-
-.content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-}
-/* Laptop and up: the three short cards sit in one row, the long ones span the
-   page. Paragraph text keeps a readable line length (--measure). */
-@media (min-width: 1024px) {
-  .content {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .wide {
-    grid-column: 1 / -1;
-  }
-}
-.section p {
   max-width: var(--measure);
 }
 
-.section {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 1.6rem 1.75rem;
-  box-shadow: var(--shadow);
-  border: 1px solid rgba(11, 48, 87, 0.06);
-}
-
-.section h2 {
+.sectionTitle {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 600;
   color: var(--blue-dark);
   letter-spacing: -0.01em;
-  margin-bottom: 0.8rem;
+  margin-bottom: var(--space-4);
 }
 
-.section p {
-  color: var(--text-mid);
-  line-height: 1.7;
-  font-size: 0.97rem;
+/* ---- The plan: three columns on a laptop, stacked on a phone ---- */
+.planSection {
+  margin-bottom: var(--space-12);
+  scroll-margin-top: calc(64px + var(--space-6));
+}
+.plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+@media (min-width: 1024px) {
+  .plan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.section ul {
+.step {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: var(--space-6);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(11, 48, 87, 0.06);
+}
+/* Not built yet: same card, no lift, so it reads as further away */
+.later {
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--sand-dark);
+}
+
+.stepTitle {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+  margin-bottom: var(--space-3);
+}
+
+.step ul {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: var(--space-2);
 }
-
-.section ul li {
-  font-size: 0.95rem;
-  color: var(--text-mid);
-  padding-left: 1rem;
+.step li {
   position: relative;
+  padding-left: var(--space-4);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-mid);
 }
-
-.section ul li::before {
+.step li::before {
   content: '–';
   position: absolute;
   left: 0;
-  color: var(--blue);
-}
-
-.platformGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: var(--space-2);
-}
-
-.platformCard {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.7rem 0.85rem;
-  background: var(--sand);
-  border-radius: 8px;
-}
-
-.platformIcon {
-  font-size: 1.15rem;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.platformBody {
-  flex: 1;
-  min-width: 0;
-}
-
-.platformHeader {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.15rem;
-  flex-wrap: wrap;
-}
-
-.platformTitle {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-dark);
-}
-
-.platformNote {
-  font-size: 0.8rem;
-  color: var(--text-mid);
-  line-height: 1.4;
-}
-
-.plannedTag {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  background: var(--sand-dark);
   color: var(--text-light);
-  border-radius: 4px;
-  padding: 2px 6px;
-  white-space: nowrap;
-  flex-shrink: 0;
+}
+
+/* ---- Data notice ---- */
+.section p {
+  max-width: var(--measure);
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+.section p + p {
+  margin-top: var(--space-3);
+}
+.section a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 660px) {
   .page {
-    padding: 1.5rem 1rem;
+    padding: var(--space-6) var(--space-4);
   }
 }

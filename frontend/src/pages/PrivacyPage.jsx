@@ -9,7 +9,6 @@ export default function PrivacyPage() {
   return (
     <div className={styles.page}>
       <div className={styles.header}>
-        <span className="eyebrow">Privacy</span>
         <h1 className={styles.title}>Privacy Policy</h1>
         <p className={styles.lede}>
           The short version: we don&rsquo;t ask who you are, we don&rsquo;t use cookies, and we

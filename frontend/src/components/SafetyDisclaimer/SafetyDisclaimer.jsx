@@ -49,19 +49,13 @@ export default function SafetyDisclaimer({ showDataStatus = true, liveData = nul
 
   return (
     <aside className={styles.wrapper} role="note" aria-label="Safety disclaimer">
-      <div className={styles.disclaimer}>
-        <span className={styles.icon} aria-hidden="true">
-          ⚠️
-        </span>
-        <p className={styles.text}>
-          <strong>Florida Living Hub provides decision-support information only.</strong> Conditions
-          can change quickly. Always follow official beach warnings, posted flags, lifeguard
-          instructions, county alerts, and weather advisories.{' '}
-          <Link to="/safety" className={styles.more}>
-            Read the full safety disclaimer
-          </Link>
-        </p>
-      </div>
+      <p className={styles.text}>
+        <strong>A planning aid, not a safety service.</strong> Conditions change fast. Follow posted
+        flags, lifeguards and official warnings.{' '}
+        <Link to="/safety" className={styles.more}>
+          Read the full safety disclaimer
+        </Link>
+      </p>
 
       {showDataStatus && (
         <div className={`${styles.dataStatus} ${broken ? styles.dataStatusBroken : ''}`}>

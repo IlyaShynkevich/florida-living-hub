@@ -4,7 +4,7 @@ const { test, expect } = require("./fixtures");
 test("Siesta Key shows its rip current alert and Caution", async ({ page }) => {
   await page.goto("/beaches/siesta-key");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Siesta Key Beach");
-  await expect(page.getByText("⚠️ Rip Current Statement")).toBeVisible();
+  await expect(page.getByText("Rip Current Statement", { exact: true })).toBeVisible();
   await expect(page.getByText(/high rip current risk/i)).toBeVisible();
   await expect(page.getByRole("img", { name: "Beach flag status: Caution" }).first()).toBeVisible();
 });
@@ -12,13 +12,13 @@ test("Siesta Key shows its rip current alert and Caution", async ({ page }) => {
 test("detail page has every section", async ({ page }) => {
   await page.goto("/beaches/lido-key");
   for (const h of [
-    "Beach Day Recommendation",
-    "Best Time To Go",
-    "Today at the Beach",
-    "Weather Conditions",
-    "Safety Information",
+    "Should you go today?",
+    "Best time to go",
+    "Sun, tides and waves",
+    "Weather",
+    "In the water",
     "Amenities",
-    "Check Before You Go",
+    "Check before you go",
   ]) {
     await expect(page.getByRole("heading", { level: 2, name: h })).toBeVisible();
   }
@@ -47,10 +47,16 @@ test("official source links open in a new tab", async ({ page }) => {
 
 test("Back returns to the Beach Finder", async ({ page }) => {
   await page.goto("/beach-finder");
-  await page.getByRole("button", { name: /^Venice Beach/ }).getByRole("link", { name: /View Details/ }).first().click();
+  await page.getByRole("button", { name: /^Venice Beach/ }).getByRole("link", { name: /View details/ }).first().click();
   await expect(page).toHaveURL(/\/beaches\/venice-beach$/);
   await page.getByRole("button", { name: "← Back" }).click();
   await expect(page).toHaveURL(/\/beach-finder$/);
+});
+
+test("compare link sits at the top of the beach page", async ({ page }) => {
+  await page.goto("/beaches/siesta-key");
+  await page.getByRole("link", { name: "Compare with other beaches" }).click();
+  await expect(page).toHaveURL(/\/compare\?beaches=siesta-key$/);
 });
 
 test("an unknown beach shows a clear error", async ({ page }) => {

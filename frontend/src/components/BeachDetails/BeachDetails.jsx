@@ -1,6 +1,5 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import StatusBadge from '../StatusBadge/StatusBadge'
-import BeachScore from '../BeachScore/BeachScore'
 import BestTimeToGo from '../BestTimeToGo/BestTimeToGo'
 import NearbySection from '../NearbySection/NearbySection'
 import TodayAtBeach from '../TodayAtBeach/TodayAtBeach'
@@ -11,7 +10,7 @@ import BeachAmenities from '../BeachAmenities/BeachAmenities'
 import { formatBeachTime } from '../../utils/formatTime'
 import styles from './BeachDetails.module.css'
 
-export default function BeachDetails({ beach }) {
+export default function BeachDetails({ beach, notice = null }) {
   const navigate = useNavigate()
 
   const parkingDifficulty = beach.parkingDifficulty
@@ -36,25 +35,34 @@ export default function BeachDetails({ beach }) {
 
   return (
     <div className={styles.wrapper}>
-      <button className={styles.back} onClick={() => navigate(-1)}>
-        ← Back
-      </button>
+      <div className={styles.topBar}>
+        <button className={styles.back} onClick={() => navigate(-1)}>
+          ← Back
+        </button>
+        <Link
+          className={styles.compareLink}
+          to={`/compare?beaches=${encodeURIComponent(beach.id)}`}
+        >
+          Compare with other beaches
+        </Link>
+      </div>
 
       <div className={styles.hero}>
         <div>
-          <span className="eyebrow">
-            {beach.cityOrArea} &middot; {beach.region}
-          </span>
           <h1 className={styles.name}>{beach.name}</h1>
+          <p className={styles.place}>
+            {beach.cityOrArea}, {beach.region}
+          </p>
           <p className={styles.description}>{beach.shortDescription}</p>
         </div>
         <div className={styles.heroRight}>
           <StatusBadge status={beach.status} />
-          <BeachScore score={beach.beachScore} />
         </div>
       </div>
 
       <BeachAlerts alerts={beach.alerts} status={beach.alertsStatus} />
+
+      {notice}
 
       {/* Laptop and up: the day's answer and conditions on the left, planning
           extras in a narrower column on the right. Phones keep this exact
@@ -63,8 +71,8 @@ export default function BeachDetails({ beach }) {
         <div className={styles.column}>
           <section className={`${styles.section} ${styles.recSection}`}>
             <div className={styles.recHeader}>
-              <h2 className={styles.sectionTitle}>Beach Day Recommendation</h2>
-              <span className={styles.demoTag}>Live weather + NWS alerts</span>
+              <h2 className={styles.sectionTitle}>Should you go today?</h2>
+              <span className={styles.demoTag}>Live weather and NWS alerts</span>
             </div>
 
             <div className={styles.recTop}>
@@ -101,10 +109,8 @@ export default function BeachDetails({ beach }) {
             )}
 
             <p className={styles.recFooter}>
-              This score combines live weather and waves from Open-Meteo, live National Weather
-              Service alerts (including rip current statements), and a <strong>demo</strong> red
-              tide value. It is decision-support information – not a safety guarantee. Always check
-              official local warnings before swimming and follow posted beach flags.
+              Scored from live Open-Meteo weather and waves, live NWS alerts and a{' '}
+              <strong>demo</strong> red tide value.
             </p>
           </section>
 
@@ -124,13 +130,13 @@ export default function BeachDetails({ beach }) {
           <div className={styles.grid}>
             <section className={styles.section}>
               <div className={styles.recHeader}>
-                <h2 className={styles.sectionTitle}>Weather Conditions</h2>
+                <h2 className={styles.sectionTitle}>Weather</h2>
                 <span className={styles.demoTag}>
                   {{
-                    'backup-weather': 'Live · National Weather Service',
+                    'backup-weather': 'Live from the National Weather Service',
                     'last-known': 'Last known reading',
                     typical: `Typical for ${beach.typicalMonth}`,
-                  }[beach.dataStatus] ?? 'Live · Open-Meteo'}
+                  }[beach.dataStatus] ?? 'Live from Open-Meteo'}
                 </span>
               </div>
               <ul className={styles.detailList}>
@@ -139,25 +145,25 @@ export default function BeachDetails({ beach }) {
                   <strong>{beach.weatherCondition ?? '–'}</strong>
                 </li>
                 <li>
-                  <span>Air Temperature</span>
+                  <span>Air temperature</span>
                   <strong>{beach.airTemperature ?? '–'}°F</strong>
                 </li>
                 <li>
-                  <span>Water Temperature</span>
+                  <span>Water temperature</span>
                   <strong>{beach.waterTemperature ?? '–'}°F</strong>
                 </li>
                 <li>
-                  <span>Wind Speed</span>
+                  <span>Wind</span>
                   <strong>{beach.windSpeed ?? '–'} mph</strong>
                 </li>
                 <li>
-                  <span>UV Index</span>
+                  <span>UV index</span>
                   <strong>{beach.uvIndex ?? '–'}</strong>
                 </li>
               </ul>
               {beach.liveDataError && (
                 <div className={styles.cautionBox} role="alert">
-                  ⚠️ {beach.liveDataError}
+                  {beach.liveDataError}
                   {['degraded', 'unavailable', 'backup-weather'].includes(beach.dataStatus) &&
                     ' Missing values are shown as “–” rather than estimated.'}
                 </div>
@@ -166,17 +172,17 @@ export default function BeachDetails({ beach }) {
 
             <section className={styles.section}>
               <div className={styles.recHeader}>
-                <h2 className={styles.sectionTitle}>Safety Information</h2>
-                <span className={styles.demoTag}>Rip current live · NWS</span>
+                <h2 className={styles.sectionTitle}>In the water</h2>
+                <span className={styles.demoTag}>Rip current live from NWS</span>
               </div>
               <ul className={styles.detailList}>
                 <li>
-                  <span>Rip Current</span>
+                  <span>Rip current</span>
                   <strong className={styles[ripClass]}>{rip.label ?? '–'}</strong>
                 </li>
                 <li>
                   <span>
-                    Red Tide <em className={styles.inlineDemo}>(demo)</em>
+                    Red tide <span className={styles.inlineDemo}>(demo)</span>
                   </span>
                   <strong className={styles[`tide${beach.redTideStatus}`]}>
                     {beach.redTideStatus ?? '–'}
@@ -201,9 +207,7 @@ export default function BeachDetails({ beach }) {
                 )}
                 Red tide is demo data – see FWC under “Check before you go”.
               </p>
-              {beach.cautionNotes && (
-                <div className={styles.cautionBox}>⚠️ {beach.cautionNotes}</div>
-              )}
+              {beach.cautionNotes && <div className={styles.cautionBox}>{beach.cautionNotes}</div>}
             </section>
           </div>
 
@@ -212,7 +216,7 @@ export default function BeachDetails({ beach }) {
 
         <div className={`${styles.column} ${styles.aside}`}>
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Parking & Access</h2>
+            <h2 className={styles.sectionTitle}>Parking and getting there</h2>
             <ul className={styles.detailList}>
               <li>
                 <span>Parking difficulty</span>
@@ -239,7 +243,7 @@ export default function BeachDetails({ beach }) {
 
           {beach.bestFor && beach.bestFor.length > 0 && (
             <section className={styles.section}>
-              <h2 className={styles.sectionTitle}>Best For</h2>
+              <h2 className={styles.sectionTitle}>Good for</h2>
               <div className={styles.tagList}>
                 {beach.bestFor.map((tag) => (
                   <span key={tag} className={styles.tag}>
@@ -257,7 +261,7 @@ export default function BeachDetails({ beach }) {
 
           {beach.tips && beach.tips.length > 0 && (
             <section className={styles.section}>
-              <h2 className={styles.sectionTitle}>Local Tips</h2>
+              <h2 className={styles.sectionTitle}>Local tips</h2>
               <ul className={styles.tipsList}>
                 {beach.tips.map((tip, i) => (
                   <li key={i}>{tip}</li>
@@ -271,7 +275,7 @@ export default function BeachDetails({ beach }) {
       </div>
 
       <section className={`${styles.section} ${styles.disclaimerSection}`}>
-        <h2 className={`${styles.sectionTitle} ${styles.disclaimerTitle}`}>⚠️ Safety Disclaimer</h2>
+        <h2 className={styles.sectionTitle}>About this data</h2>
         <p className={styles.disclaimerText}>
           Condition data on this page comes from two different places.{' '}
           <strong>
@@ -291,7 +295,7 @@ export default function BeachDetails({ beach }) {
         </p>
         {beach.liveDataError && (
           <p className={styles.disclaimerText} role="alert">
-            <strong>⚠ Live weather is not current for this beach.</strong> {beach.liveDataError}
+            <strong>Live weather is not current for this beach.</strong> {beach.liveDataError}
           </p>
         )}
         <ul className={styles.disclaimerList}>

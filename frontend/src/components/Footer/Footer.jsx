@@ -22,19 +22,19 @@ export default function Footer() {
           </svg>
           Florida Living Hub
         </p>
-        <p className={styles.beta}>Beach Day Planner – Gulf Coast Beta</p>
+        <p className={styles.beta}>Beach day planner for the Gulf Coast, in beta</p>
         <nav className={styles.links} aria-label="Footer navigation">
           <Link to="/beach-finder">Beach Finder</Link>
-          <Link to="/compare">Compare Beaches</Link>
-          <Link to="/calculator">Utility Calculator</Link>
+          <Link to="/compare">Compare beaches</Link>
+          <Link to="/calculator">Utility costs</Link>
           <Link to="/about">About</Link>
-          <a href="/about#roadmap">Roadmap</a>
+          <Link to="/about#roadmap">What&rsquo;s next</Link>
           <Link to="/contact">Contact</Link>
         </nav>
         <nav className={styles.links} aria-label="Legal">
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>
-          <Link to="/safety">Beach Safety</Link>
+          <Link to="/safety">Beach safety</Link>
         </nav>
         <p className={styles.copy}>
           Weather, UV, waves and tides are live from Open-Meteo. Rip current and weather alerts are

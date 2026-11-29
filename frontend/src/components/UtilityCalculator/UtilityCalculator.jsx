@@ -98,7 +98,7 @@ export default function UtilityCalculator() {
       {/* One output column: the error, the result, or a quiet placeholder, so
           the space beside the form is never just empty on a laptop. */}
       <div className={styles.output} aria-live="polite">
-        {error && <p className={styles.error}>⚠️ {error}</p>}
+        {error && <p className={styles.error}>{error}</p>}
 
         {!error && !result && (
           <div className={styles.empty}>
@@ -113,20 +113,20 @@ export default function UtilityCalculator() {
         {result && (
           <div className={styles.results}>
             <h3 className={styles.resultsTitle}>
-              Estimated Monthly Utilities – {result.city}, {result.apartmentSize}
+              Monthly estimate for {result.city}, {result.apartmentSize}
             </h3>
             <ul className={styles.breakdown}>
               <li>
-                <span>⚡ Electricity</span>
+                <span>Electricity</span>
                 <strong>${result.estimates.electricity}</strong>
               </li>
               <li>
-                <span>💧 Water</span>
+                <span>Water</span>
                 <strong>${result.estimates.water}</strong>
               </li>
               {result.estimates.internet > 0 && (
                 <li>
-                  <span>🌐 Internet</span>
+                  <span>Internet</span>
                   <strong>${result.estimates.internet}</strong>
                 </li>
               )}
@@ -135,7 +135,7 @@ export default function UtilityCalculator() {
                 <strong>${result.estimates.total}/mo</strong>
               </li>
             </ul>
-            <p className={styles.disclaimer}>⚠️ {result.disclaimer}</p>
+            <p className={styles.disclaimer}>{result.disclaimer}</p>
           </div>
         )}
       </div>

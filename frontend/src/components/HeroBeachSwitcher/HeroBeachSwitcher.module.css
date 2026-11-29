@@ -90,22 +90,15 @@
   border: none;
   border-radius: 999px;
   font-size: 1.05rem;
-  font-weight: 700;
-  box-shadow: 0 10px 24px rgba(199, 68, 43, 0.42);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    background 0.15s ease;
+  font-weight: 600;
+  transition: background 0.15s ease;
 }
 .cta:hover {
   background: var(--coral);
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(199, 68, 43, 0.5);
 }
 .cta:active {
   transform: scale(var(--tap-press));
   background: var(--coral-strong);
-  box-shadow: 0 4px 12px rgba(199, 68, 43, 0.42);
   transition-duration: var(--tap-dur);
 }
 
@@ -205,7 +198,7 @@
   border-radius: 999px;
   border: 1px dashed var(--text-light);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-mid);
   white-space: nowrap;
 }
@@ -232,7 +225,7 @@
 }
 .statValue {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--blue-dark);
 }
 .statMissing {
@@ -291,7 +284,7 @@
   background: var(--white);
   color: var(--blue-dark);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .retry:active {
   transform: scale(var(--tap-press));

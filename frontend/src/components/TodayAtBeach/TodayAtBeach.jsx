@@ -10,8 +10,8 @@ export default function TodayAtBeach({ today }) {
     return (
       <section className={styles.card}>
         <div className={styles.header}>
-          <h2 className={styles.title}>Today at the Beach</h2>
-          <span className={styles.tag}>Live · Open-Meteo</span>
+          <h2 className={styles.title}>Sun, tides and waves</h2>
+          <span className={styles.tag}>Live from Open-Meteo</span>
         </div>
         <p className={styles.empty} role="alert">
           Live sun, wave and tide data is unavailable right now. Check the official sources below.
@@ -27,40 +27,34 @@ export default function TodayAtBeach({ today }) {
       : `${today.waveHeightFt} ft${today.wavePeriodSeconds ? ` · every ${today.wavePeriodSeconds}s` : ''}`
 
   const items = [
-    { icon: '🌅', label: 'Sunrise', value: formatBeachTime(today.sunrise) },
-    { icon: '🌇', label: 'Sunset', value: formatBeachTime(today.sunset) },
-    { icon: '🌊', label: 'Waves', value: waves },
+    { label: 'Sunrise', value: formatBeachTime(today.sunrise) },
+    { label: 'Sunset', value: formatBeachTime(today.sunset) },
+    { label: 'Waves', value: waves },
     {
-      icon: '⬆️',
       label: 'Next high tide',
       value: today.nextHighTide ? `${formatBeachTime(today.nextHighTide.at)}` : '–',
     },
     {
-      icon: '⬇️',
       label: 'Next low tide',
       value: today.nextLowTide ? `${formatBeachTime(today.nextLowTide.at)}` : '–',
     },
     {
-      icon: '🌧️',
       label: 'Rain chance (rest of day)',
       value: rain.maxChanceRestOfDay == null ? '–' : `${rain.maxChanceRestOfDay}%`,
     },
-    { icon: '☀️', label: 'Peak UV today', value: today.uvIndexMax ?? '–' },
+    { label: 'Peak UV today', value: today.uvIndexMax ?? '–' },
   ]
 
   return (
     <section className={styles.card}>
       <div className={styles.header}>
-        <h2 className={styles.title}>Today at the Beach</h2>
-        <span className={styles.tag}>Live · Open-Meteo</span>
+        <h2 className={styles.title}>Sun, tides and waves</h2>
+        <span className={styles.tag}>Live from Open-Meteo</span>
       </div>
 
       <ul className={styles.grid}>
         {items.map((it) => (
           <li key={it.label} className={styles.item}>
-            <span className={styles.icon} aria-hidden="true">
-              {it.icon}
-            </span>
             <span className={styles.label}>{it.label}</span>
             <strong className={`${styles.value} tnum`}>{it.value}</strong>
           </li>

@@ -9,7 +9,7 @@ describe('BeachFlipCard', () => {
     renderAt(<BeachFlipCard beach={b} />)
     expect(screen.getAllByRole('heading', { name: b.name })).toHaveLength(2)
     expect(screen.getByAltText(`${b.name} shoreline`)).toHaveAttribute('src', b.imageUrl)
-    const links = screen.getAllByRole('link', { name: /View Details/ })
+    const links = screen.getAllByRole('link', { name: /View details/ })
     for (const l of links) expect(l).toHaveAttribute('href', '/beaches/lido-key')
     expect(screen.getByText('Live Weather')).toBeInTheDocument()
   })
@@ -31,7 +31,7 @@ describe('BeachFlipCard', () => {
 
   it('shows rip current alerts on the back', () => {
     renderAt(<BeachFlipCard beach={beach('siesta-key')} />)
-    expect(screen.getByText(/Rip Current: High/)).toBeInTheDocument()
+    expect(screen.getByText(/Rip current: High/)).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent('Rip Current Statement')
   })
 

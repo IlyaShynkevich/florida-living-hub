@@ -34,7 +34,7 @@
   padding: var(--space-1) var(--space-3);
   border-radius: 999px;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .tallyItem strong {
   font-size: 1.25rem;
@@ -142,7 +142,7 @@
 .rowScore {
   font-variant-numeric: tabular-nums;
   color: var(--text-mid);
-  font-weight: 700;
+  font-weight: 600;
 }
 .noFlag {
   display: inline-flex;
@@ -153,5 +153,5 @@
   border-radius: 999px;
   background: var(--sand);
   color: var(--text-mid);
-  font-weight: 800;
+  font-weight: 600;
 }

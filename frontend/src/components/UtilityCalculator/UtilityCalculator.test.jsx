@@ -30,9 +30,7 @@ describe('UtilityCalculator', () => {
     await user.click(screen.getByLabelText(/Include Internet/))
     await user.click(screen.getByRole('button', { name: 'Calculate Estimate' }))
 
-    expect(
-      await screen.findByText(/Estimated Monthly Utilities – Miami, 2 Bedroom/)
-    ).toBeInTheDocument()
+    expect(await screen.findByText(/Monthly estimate for Miami, 2 Bedroom/)).toBeInTheDocument()
     expect(screen.getByText('$217/mo')).toBeInTheDocument()
     expect(screen.queryByText(/Internet$/)).not.toBeInTheDocument()
 
