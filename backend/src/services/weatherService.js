@@ -5,6 +5,13 @@
  *   - air temperature, wind speed, UV index, weather code  (api.open-meteo.com/v1/forecast)
  *   - sea surface temperature                              (marine-api.open-meteo.com/v1/marine)
  *
+ * Plus "extras" from the same two calls (no extra HTTP requests):
+ *   - sunrise / sunset, today's max UV, today's rain chance  (forecast: daily + hourly)
+ *   - wave height + period                                   (marine: current)
+ *   - approximate high / low tide times                      (marine: hourly sea_level_height_msl)
+ * Extras are optional: if one is missing it is left null and noted, but it does
+ * NOT mark the beach's core weather as degraded.
+ *
  * Both endpoints accept comma-separated coordinate lists, so a full refresh of
  * all 17 beaches costs exactly 2 HTTP calls. At the default 60-minute interval
  * that is ~48 calls/day.
@@ -168,6 +175,135 @@ function readNumber(current, field, beachId, issues) {
   return value;
 }
 
+const METERS_TO_FEET = 3.28084;
+
+/** Like readNumber, but for optional "extras": a gap is logged, never counted as degraded weather. */
+function optionalNumber(value) {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+/**
+ * Open-Meteo returns local wall-clock strings ("2026-11-29T07:02") plus the
+ * location's utc_offset_seconds. Converts one to a real ISO-8601 UTC timestamp
+ * so the frontend can format it without guessing the zone.
+ */
+function localToIso(localString, utcOffsetSeconds) {
+  if (typeof localString !== "string") return null;
+  const ms = Date.parse(`${localString}Z`);
+  if (!Number.isFinite(ms)) return null;
+  return new Date(ms - (utcOffsetSeconds || 0) * 1000).toISOString();
+}
+
+/**
+ * Finds high and low tides in an hourly sea-level series. Each turning point is
+ * refined with a parabola through its neighbours, so times land between hours
+ * instead of snapping to the top of the hour.
+ */
+function findTideExtremes(times, levels, utcOffsetSeconds) {
+  if (!Array.isArray(times) || !Array.isArray(levels)) return [];
+  const events = [];
+  for (let i = 1; i < levels.length - 1; i++) {
+    const a = optionalNumber(levels[i - 1]);
+    const b = optionalNumber(levels[i]);
+    const c = optionalNumber(levels[i + 1]);
+    if (a === null || b === null || c === null) continue;
+    let type = null;
+    if (b >= a && b > c) type = "high";
+    else if (b <= a && b < c) type = "low";
+    if (!type) continue;
+
+    const denom = a - 2 * b + c;
+    const offsetHours = denom === 0 ? 0 : Math.max(-0.5, Math.min(0.5, (0.5 * (a - c)) / denom));
+    const baseIso = localToIso(times[i], utcOffsetSeconds);
+    if (!baseIso) continue;
+    const at = new Date(Date.parse(baseIso) + offsetHours * 3600 * 1000).toISOString();
+    events.push({ type, at, heightFt: Math.round(b * METERS_TO_FEET * 10) / 10 });
+  }
+  return events;
+}
+
+/** Hourly rain chance for today as [{ at (UTC ISO), chance }]. */
+function readRainHours(fLoc) {
+  const hourly = fLoc && fLoc.hourly;
+  if (!hourly || !Array.isArray(hourly.time) || !Array.isArray(hourly.precipitation_probability)) {
+    return [];
+  }
+  return hourly.time
+    .map((t, i) => ({
+      at: localToIso(t, fLoc.utc_offset_seconds),
+      chance: optionalNumber(hourly.precipitation_probability[i]),
+    }))
+    .filter((h) => h.at && h.chance !== null);
+}
+
+/**
+ * Rain outlook for the REST of today, worked out at request time so it never
+ * talks about hours that have already passed: the highest remaining chance, and
+ * the first stretch of hours at or above 40% (Florida's classic afternoon storm
+ * window).
+ */
+function rainOutlook(rainHours, now = new Date()) {
+  const nowMs = now.getTime();
+  const upcoming = (rainHours || []).filter((h) => Date.parse(h.at) + 3600 * 1000 > nowMs);
+  if (upcoming.length === 0) return { maxChanceRestOfDay: null, wetWindow: null };
+
+  const maxChanceRestOfDay = Math.max(...upcoming.map((h) => h.chance));
+  let wetWindow = null;
+  for (const h of upcoming) {
+    if (h.chance >= 40) {
+      if (!wetWindow) wetWindow = { start: h.at, end: h.at, peakChance: h.chance };
+      wetWindow.end = h.at;
+      wetWindow.peakChance = Math.max(wetWindow.peakChance, h.chance);
+    } else if (wetWindow) {
+      break;
+    }
+  }
+  if (wetWindow) {
+    // `end` is the start of the last wet hour; the window runs to the end of it.
+    wetWindow.end = new Date(Date.parse(wetWindow.end) + 3600 * 1000).toISOString();
+  }
+  return { maxChanceRestOfDay, wetWindow };
+}
+
+function buildExtras(fLoc, mLoc, beachId) {
+  const daily = fLoc && fLoc.daily;
+  const fOffset = fLoc && fLoc.utc_offset_seconds;
+  const mCurrent = mLoc && mLoc.current;
+  const mHourly = mLoc && mLoc.hourly;
+
+  const waveHeightM = optionalNumber(mCurrent && mCurrent.wave_height);
+  const wavePeriodS = optionalNumber(mCurrent && mCurrent.wave_period);
+  const tides = findTideExtremes(
+    mHourly && mHourly.time,
+    mHourly && mHourly.sea_level_height_msl,
+    mLoc && mLoc.utc_offset_seconds
+  );
+
+  const extras = {
+    sunrise: localToIso(daily && daily.sunrise && daily.sunrise[0], fOffset),
+    sunset: localToIso(daily && daily.sunset && daily.sunset[0], fOffset),
+    uvIndexMax: optionalNumber(daily && daily.uv_index_max && daily.uv_index_max[0]),
+    waveHeightFt: waveHeightM === null ? null : Math.round(waveHeightM * METERS_TO_FEET * 10) / 10,
+    wavePeriodSeconds: wavePeriodS === null ? null : Math.round(wavePeriodS),
+    rainChanceMaxToday: optionalNumber(
+      daily && daily.precipitation_probability_max && daily.precipitation_probability_max[0]
+    ),
+    rainHours: readRainHours(fLoc),
+    tides,
+  };
+
+  const missing = [];
+  if (!extras.sunrise || !extras.sunset) missing.push("sunrise/sunset");
+  if (extras.waveHeightFt === null) missing.push("wave height");
+  if (tides.length === 0) missing.push("tides");
+  if (extras.rainHours.length === 0) missing.push("rain chance");
+  if (missing.length > 0) {
+    logWarn(`${beachId}: optional extras missing from Open-Meteo: ${missing.join(", ")}`);
+  }
+  extras.missing = missing;
+  return extras;
+}
+
 function buildUrl(base, params) {
   const qs = new URLSearchParams({
     latitude: beaches.map((b) => b.latitude).join(","),
@@ -186,10 +322,17 @@ async function refreshNow() {
 
   const forecastUrl = buildUrl(FORECAST_URL, {
     current: "temperature_2m,wind_speed_10m,uv_index,weather_code",
+    daily: "sunrise,sunset,uv_index_max,precipitation_probability_max",
+    hourly: "precipitation_probability",
+    forecast_days: "1",
     wind_speed_unit: "mph",
   });
   const marineUrl = buildUrl(MARINE_URL, {
-    current: "sea_surface_temperature",
+    current: "sea_surface_temperature,wave_height,wave_period",
+    // Sea level including tides. Two days so "next high/low" still works late
+    // in the evening.
+    hourly: "sea_level_height_msl",
+    forecast_days: "2",
   });
 
   // Both endpoints must succeed. A partial refresh would mean quietly mixing
@@ -236,6 +379,8 @@ async function refreshNow() {
 
     if (issues.length > 0) beachesWithIssues += 1;
 
+    const extras = buildExtras(forecast[i], marine[i], beach.id);
+
     next.set(beach.id, {
       airTemperature: airTemperature === null ? null : Math.round(airTemperature),
       waterTemperature: waterTemperature === null ? null : Math.round(waterTemperature),
@@ -244,6 +389,7 @@ async function refreshNow() {
       weatherCondition,
       observedAt: (fCurrent && fCurrent.time) || null,
       issues,
+      extras,
     });
   });
 
@@ -367,7 +513,8 @@ function getStatus() {
     ageMinutes: ageMs === null ? null : Math.round(ageMs / 60000),
     refreshIntervalMinutes: REFRESH_MINUTES,
     liveFields: ["airTemperature", "waterTemperature", "windSpeed", "uvIndex", "weatherCondition"],
-    demoFields: ["ripCurrentRisk", "redTideStatus"],
+    liveExtras: ["sunrise", "sunset", "uvIndexMax", "waveHeightFt", "wavePeriodSeconds", "rainOutlook", "tides"],
+    demoFields: ["redTideStatus"],
     error: lastError,
   };
 }
@@ -390,4 +537,8 @@ module.exports = {
   getStatus,
   getConditions,
   weatherCodeToCondition,
+  // exported for tests
+  findTideExtremes,
+  localToIso,
+  rainOutlook,
 };

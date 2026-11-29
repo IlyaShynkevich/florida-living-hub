@@ -6,7 +6,7 @@ import styles from './HomePage.module.css'
 const features = [
   { icon: '🏖️', title: 'Gulf Coast Beach Finder', description: '17 Gulf Coast beaches with conditions, scores, and local tips to help you pick the right one.', to: '/beach-finder' },
   { icon: '🌤️', title: 'Weather & UV Info', description: 'Live UV index, wind speed, air and water temperature per beach, refreshed from Open-Meteo.', to: '/beach-finder' },
-  { icon: '⚠️', title: 'Safety Conditions', description: 'Rip current risk and red tide status per beach. Still demo data — always verify with official local sources before swimming.', to: '/beach-finder' },
+  { icon: '⚠️', title: 'Safety Conditions', description: 'Live NWS rip current and weather alerts per beach. Red tide is still demo data — always verify with official local sources before swimming.', to: '/beach-finder' },
   { icon: '🏠', title: 'Utility Cost Calculator', description: 'Estimate monthly electricity, water, and internet costs for Florida cities. Demo estimates only.', to: '/calculator' },
 ]
 
@@ -18,6 +18,8 @@ const timeline = [
     heading: 'Gulf Coast beach planner',
     items: [
       'Live weather, UV and water temperature for 17 Gulf Coast beaches',
+      'Live NWS rip current statements and weather alerts per beach',
+      'Waves, tide times, sunrise/sunset and rain chance for today',
       'Best Time To Go guidance and parking difficulty per beach',
       'Monthly utility cost estimator for Florida cities',
     ],
@@ -27,7 +29,7 @@ const timeline = [
     state: 'soon',
     heading: 'Deeper, live beach data',
     items: [
-      'NOAA rip current & red tide feeds replacing the last demo fields',
+      'Live red tide data from FWC replacing the last demo field',
       'Interactive Gulf Coast beach map with condition overlays',
       'East Coast and South Florida beach regions',
     ],

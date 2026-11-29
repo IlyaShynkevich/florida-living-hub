@@ -337,3 +337,12 @@
   border-color: var(--blue);
   transition-duration: var(--tap-dur);
 }
+
+.inlineDemo { font-style: normal; font-size: 0.75rem; color: var(--text-light); }
+
+.sourceNote {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-mid);
+  line-height: 1.5;
+}

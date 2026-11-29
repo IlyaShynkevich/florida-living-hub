@@ -4,8 +4,10 @@ import styles from './SafetyDisclaimer.module.css'
  * Data-provenance + safety banner.
  *
  * Condition data is deliberately mixed, and the wording says so:
- *   - LIVE: air/water temperature, wind, UV index, weather condition (Open-Meteo)
- *   - DEMO: rip current risk and red tide status
+ *   - LIVE: air/water temperature, wind, UV index, weather condition, waves,
+ *     tides, sun times, rain chance (Open-Meteo)
+ *   - LIVE: rip current statements + weather alerts (NWS)
+ *   - DEMO: red tide status
  *
  * `liveData` is the `meta.liveData` block from /api/beaches. When the live
  * pipeline is stale or down, this banner says that outright rather than letting
@@ -21,20 +23,20 @@ export default function SafetyDisclaimer({ showDataStatus = true, liveData = nul
     const age = liveData.ageMinutes
     const freshness =
       age === 0 ? 'updated just now' : age === 1 ? 'updated 1 min ago' : `updated ${age} min ago`
-    statusText = `Live weather, UV and water temperature from Open-Meteo (${freshness}). Rip current and red tide are demo data — not live.`
+    statusText = `Live weather, UV and water temperature from Open-Meteo (${freshness}). Rip current and alerts live from NWS. Red tide is demo data — not live.`
   } else if (status === 'stale') {
     broken = true
     statusText = `Live weather feed is not refreshing — showing the last values received${
       liveData.lastSuccessAt ? ` (${new Date(liveData.lastSuccessAt).toLocaleString()})` : ''
-    }. They may be out of date. Rip current and red tide are demo data.`
+    }. They may be out of date. Red tide is demo data.`
   } else if (status === 'unavailable') {
     broken = true
     statusText =
-      'Live weather feed is unavailable — temperature, wind and UV are missing for this session. Rip current and red tide are demo data.'
+      'Live weather feed is unavailable — temperature, wind and UV are missing for this session. Red tide is demo data.'
   } else {
     // No meta from the API (e.g. still loading, or an older endpoint).
     statusText =
-      'Weather, UV and water temperature are live from Open-Meteo. Rip current and red tide are demo data — not live.'
+      'Weather, UV and water temperature are live from Open-Meteo. Rip current and alerts live from NWS. Red tide is demo data — not live.'
   }
 
   return (
