@@ -177,6 +177,28 @@ Two things worth knowing:
 
 Point platform health checks and uptime monitors at `/`, which returns 200 unconditionally. Do **not** use `/api/live-data-status` – it returns 503 by design when the weather feed goes stale, which would make the platform restart an otherwise healthy server.
 
+### Speed
+
+How the site stays fast on phones and laptops, even when the free backend is asleep:
+
+- **Beach data shows before the backend answers.** The frontend uses, in order: data
+  already loaded on this visit, the last good copy saved in the browser, and a copy of the
+  live API that `.github/workflows/weather-snapshot.yml` saves to the `weather-data` branch
+  every 30 minutes (`beaches-api.json`). Saved data is always labeled with its age, and live
+  data replaces it as soon as it arrives. Code: `frontend/src/data/beachStore.js`.
+- **The backend is kept awake.** `.github/workflows/keep-warm.yml` pings Render every 10
+  minutes so visitors don't hit a cold start.
+- **Small downloads.** Pages other than Home load on demand, React is cached in its own
+  file, fonts are self-hosted (no Google Fonts request), photos are WebP sized for the
+  screen, and the API is gzipped.
+- **No blank screens.** Grey skeleton shapes hold the layout while content loads.
+- **Measure it.** `.github/workflows/lighthouse.yml` runs Lighthouse (phone + laptop) on every
+  frontend PR and on demand from the Actions tab. Results are in the run's Summary.
+
+After adding or replacing a beach photo, make its WebP copies:
+
+```bash
+cd frontend && npm run images
 ### Uptime alerts
 
 `.github/workflows/uptime.yml` checks the website, the backend, the weather data and the NWS

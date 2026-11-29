@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import BeachImage from '../BeachImage/BeachImage'
 import { Link } from 'react-router-dom'
 import StatusBadge from '../StatusBadge/StatusBadge'
 import BeachScore from '../BeachScore/BeachScore'
@@ -59,15 +60,13 @@ export default function BeachFlipCard({ beach }) {
         {/* ---------- FRONT: overview ---------- */}
         <div className={`${styles.face} ${styles.front}`}>
           <div className={styles.media}>
-            <img
+            <BeachImage
               className={styles.image}
               src={beach.imageUrl}
+              sizes="(max-width: 640px) 100vw, 400px"
               alt={`${beach.name} shoreline`}
               loading="lazy"
-              onError={(e) => {
-                e.currentTarget.onerror = null
-                e.currentTarget.src = '/images/placeholder-beach.svg'
-              }}
+              fallbackSrc="/images/placeholder-beach.svg"
             />
             <div className={styles.mediaBadges}>
               <StatusBadge status={beach.status} />
